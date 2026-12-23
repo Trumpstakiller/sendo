@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.23.1", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.23.2", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -283,6 +283,9 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
 .rsa{display:grid;gap:2px;font-weight:700}
 .rsa select{width:auto;max-width:150px;min-height:40px;padding:0 6px;font-size:16px}
 .rsx{margin:6px 0 0;font-size:13px;line-height:1.4}
+.rsx .btn{margin:6px 0 0}
+.rsx summary{min-height:36px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.rsx ol{margin:0 0 4px;padding-left:20px}
 .tbar{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .tbar[hidden]{display:none}
 .tbar>i{position:absolute;left:0;top:0;bottom:0;width:0;background:#dfe5ff;transition:width .25s linear}
@@ -333,7 +336,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
     <div id="lg-head" class="lgh"><div class="lgs"><b id="lg-name"></b><small id="lg-sub"></small></div><span class="lgw"><span class="lgc" aria-hidden="true">Cambia ▾</span><select id="lg-sel" aria-label="Cambia la seduta da registrare"></select></span></div>
     <div id="lg-rest" class="rst"><span id="rest-l">Recupero tra le serie</span><button data-a="rest" data-d="-1" aria-label="15 secondi in meno">−</button><output id="rest-v" aria-labelledby="rest-l">2:00</output><button data-a="rest" data-d="1" aria-label="15 secondi in più">+</button><button class="btn sm" data-a="tm-go">Avvia</button></div>
     <div id="rest-h" class="rsh mut"><span>Parte da solo con ✓, tranne dopo l'ultima serie di un esercizio.</span><label class="rsa">Alla fine <select id="rest-m"><option value="suono">Sveglia</option><option value="notifica">Con notifica</option><option value="muto">Muto</option></select></label></div>
-    <p id="rest-x" class="rsx mut" hidden></p>
+    <div id="rest-x" class="rsx mut" hidden></div>
     <div id="lg-conf" class="lgx" role="alert" hidden></div>
     <p id="lg-cal" class="mut"></p>
     <div id="lg-none" hidden><button class="btn pri" data-a="go-plan">Crea la tua scheda</button></div>
@@ -1880,6 +1883,8 @@ function medWav(quiet){const sr=8000,nq=Math.round(quiet*sr),nr=RING_S*sr,n=nq+n
   w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
   const one=new Int16Array(sr);for(let i=0;i<sr;i++)one[i]=Math.round(32000*ringAt(i/sr));
   for(let i=0;i<nr;i++){const x=one[i%sr];if(x)v.setInt16(44+(nq+i)*2,x,true);}
+  /* 30 Hz a −58 dB: non si sente, ma il browser considera la pagina "in riproduzione" e non ne rallenta gli orologi a schermo spento */
+  const lo=new Int16Array(sr);for(let i=0;i<sr;i++)lo[i]=Math.round(41*Math.sin(2*Math.PI*30*i/sr));for(let i=0;i<nq;i++)v.setInt16(44+i*2,lo[i%sr],true);
   return new Blob([b],{type:"audio/wav"});}
 function medOn(){return!!(med.el&&!med.el.paused&&!med.el.ended);}
 function medStart(left){try{medFree();if(!med.el){med.el=new Audio();med.el.preload="auto";med.el.addEventListener("timeupdate",()=>{if(tmr&&med.want)tmrTick();});}
@@ -1895,15 +1900,23 @@ function medInfo(force){const ms=navigator.mediaSession;if(!ms||!med.want||!tmr)
   if(!force&&t===med.last)return;med.last=t;
   try{if(window.MediaMetadata)ms.metadata=new MediaMetadata({title:t,artist:tmr.lab||"Prossima serie",album:"Sendō",artwork:medPic()?[{src:medPic(),sizes:"256x256",type:"image/png"}]:[]});ms.playbackState="playing";
     if(ms.setPositionState&&!tmr.fired)ms.setPositionState({duration:tmr.dur,playbackRate:1,position:Math.max(0,Math.min(tmr.dur,tmr.dur-left))});}catch(e){}}
-function tmrAdj(d){if(!tmr||tmr.fired)return;tmr.end=Math.max(Date.now()+1000,tmr.end+d*1000);tmr.dur=Math.max(tmr.dur,(tmr.end-Date.now())/1000);tmrKeep();medSync(true);tmrTick();}
+function tmrAdj(d){if(!tmr||tmr.fired)return;tmr.end=Math.max(Date.now()+1000,tmr.end+d*1000);tmr.dur=Math.max(tmr.dur,(tmr.end-Date.now())/1000);tmrKeep();medSync(true);noteSend();tmrTick();}
 try{if(navigator.mediaSession){const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
   h("play",()=>{if(med.want&&med.el)med.el.play().catch(()=>{});});h("pause",()=>tmrStop());h("stop",()=>tmrStop());h("seekbackward",()=>tmrAdj(-15));h("seekforward",()=>tmrAdj(15));
   h("seekto",d=>{if(tmr&&!tmr.fired&&d&&d.seekTime>=0)tmrAdj(tmr.dur-d.seekTime-(tmr.end-Date.now())/1000);});}}catch(e){}
-function alarmOff(){ringStop();if(tmr&&tmr.fired){medStop();try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}}
+function alarmOff(){ringStop();if(tmr&&tmr.fired){medStop();if(noteOk())swMsg({t:"rest-x"});try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}}
 /* a sveglia partita, il primo tocco ovunque nell'app la zittisce */
 document.addEventListener("pointerdown",()=>{if(tmr&&tmr.fired)alarmOff();},{capture:true,passive:true});
-function tmrStart(sec,lab){sec=sec||restOf();clearTimeout(tmrDoneT);ringStop();medStop();tmr={end:Date.now()+sec*1000,dur:sec,fired:false,lab:lab||""};tmrKeep();if(restMode()==="notifica")medStart(sec);tmrRun();}
-function tmrStop(){clearTimeout(tmrDoneT);ringStop();medStop();tmr=null;tmrKeep();tmrRun();}
+/* notifica vera, solo nella versione installata: la mostra il service worker, anche a schermo spento */
+const canNote=()=>!!APP&&"Notification" in window&&"serviceWorker" in navigator;
+const noteOk=()=>canNote()&&Notification.permission==="granted";
+let ntfT=0;
+function swMsg(o){try{navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage(o);}).catch(()=>{});}catch(e){}}
+function noteSend(){if(!tmr||tmr.fired||restMode()!=="notifica"||!noteOk())return;ntfT=Date.now();swMsg({t:"rest",end:tmr.end,lab:tmr.lab||""});}
+function noteAsk(){if(!canNote()||Notification.permission!=="default")return;try{Notification.requestPermission().then(()=>{restHint();noteSend();}).catch(()=>{});}catch(e){}}
+if(APP&&"serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.t==="rest-ok"&&tmr)tmrStop();});
+function tmrStart(sec,lab){sec=sec||restOf();clearTimeout(tmrDoneT);ringStop();medStop();tmr={end:Date.now()+sec*1000,dur:sec,fired:false,lab:lab||""};tmrKeep();if(restMode()==="notifica"){medStart(sec);noteAsk();noteSend();}tmrRun();}
+function tmrStop(){const had=!!tmr;clearTimeout(tmrDoneT);ringStop();medStop();tmr=null;tmrKeep();tmrRun();if(had&&noteOk())swMsg({t:"rest-x"});}
 function tmrRun(){clearInterval(tmrI);tmrI=null;if(tmr&&!tmr.fired)tmrI=setInterval(tmrTick,250);wakeSet(!!tmr&&!tmr.fired);tmrTick();}
 async function wakeSet(on){try{if(on&&!wLock&&navigator.wakeLock&&!document.hidden){wLock=await navigator.wakeLock.request("screen");wLock.addEventListener("release",()=>{wLock=null;});}else if(!on&&wLock){const w=wLock;wLock=null;await w.release();}}catch(e){wLock=null;}}
 function tmrTick(){const el=$("#tbar");if(!el)return;
@@ -1912,9 +1925,10 @@ function tmrTick(){const el=$("#tbar");if(!el)return;
   if(left<-60){tmrStop();return;}
   if(left<=0&&!tmr.fired){const on=medOn();tmr.fired=true;tmrKeep();clearInterval(tmrI);tmrI=null;wakeSet(false);
     if(restMode()!=="muto"&&!on){medStop();ringStart();}
+    if(document.hidden&&restMode()==="notifica"&&noteOk())swMsg({t:"rest-now",end:tmr.end,lab:tmr.lab||""});
     medInfo(true);if(sfxOn()||restMode()!=="muto")try{navigator.vibrate&&navigator.vibrate(Array(8).fill([400,600]).flat())}catch(e){}
     tmrDoneT=setTimeout(()=>{if(tmr&&tmr.fired)tmrStop();},RING_S*1000);}
-  else if(!tmr.fired)medInfo(false);
+  else if(!tmr.fired){medInfo(false);if(Date.now()-ntfT>60000)noteSend();}
   $("#tb-x").textContent=tmr.fired?"Ferma":"✕";
   el.hidden=false;document.body.classList.add("tmr-on");el.classList.toggle("end",!!tmr.fired);
   $("#tb-l").textContent=tmr.fired?"Recupero finito":"Recupero";
@@ -1922,7 +1936,12 @@ function tmrTick(){const el=$("#tbar");if(!el)return;
   $("#tb-i").style.width=Math.max(0,Math.min(100,(1-left/tmr.dur)*100))+"%";}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tmr){if(!tmr.fired)medSync(false);tmrRun();}});
 function restHint(){const m=restMode(),x=$("#rest-x"),s=$("#rest-m");if(!x||!s)return;if(document.activeElement!==s)s.value=m;const off=!lg.sel||lg.sel==="hiit";x.hidden=off||m!=="notifica";
-  x.textContent="Il timer compare tra le notifiche e suona anche a schermo spento. Mentre corre, la musica delle altre app si ferma."+(inApp()?" Nell'app Claude la notifica può non comparire: apri Sendō da Chrome.":"");}
+  if(m!=="notifica")return;const base="Il timer compare tra le notifiche e suona anche a schermo spento. Mentre corre, la musica delle altre app si ferma.";
+  if(!canNote()){x.textContent=base+(inApp()?" Nell'app Claude la notifica può non comparire: apri Sendō da Chrome.":"");return;}
+  const pm=Notification.permission,k=pm+isIos();if(x.dataset.k===k)return;x.dataset.k=k;
+  x.innerHTML=pm==="default"?`${base}<br><button class="btn sm" data-a="ntf-ask">Permetti le notifiche</button>`
+    :pm==="denied"?`${base} <b>L'avviso finale è bloccato:</b> attivalo nelle impostazioni del telefono, App → Sendō → Notifiche.`
+    :`${base} Alla fine arriva anche una notifica.${isIos()?"":`<details><summary>Non vibra o lo schermo resta spento?</summary><ol><li>Apri le impostazioni del telefono → App → Sendō → Notifiche.</li><li>Tocca la categoria «Generale» e attiva suono, vibrazione, popup e schermata di blocco.</li><li>Nelle impostazioni dello schermo o della schermata di blocco attiva, se c'è, l'accensione dello schermo per le nuove notifiche.</li></ol>Una pagina web non può cambiare queste voci al posto tuo.</details>`}`;}
 function lastRir(key){for(let i=logs.length-1;i>=0;i--){const l=logs[i];if(l.kind!=="plan"||!Array.isArray(l.ex))continue;const e=l.ex.find(x=>x.key===key&&(x.rir===0||x.rir===1||x.rir===2));if(e)return e.rir;}return 0;}
 async function saveLogNow(){
   const tm=$("#lg-time");const T=lg.edited?parseDT(tm.value):Date.now();
@@ -2277,6 +2296,7 @@ document.addEventListener("click",async ev=>{
     case"rest":{st.restS=Math.max(REST_MIN,Math.min(REST_MAX,restOf()+(+b.dataset.d)*REST_STEP));$("#rest-v").textContent=mmss(restOf());
       $("[data-a=rest][data-d='-1']").disabled=restOf()<=REST_MIN;$("[data-a=rest][data-d='1']").disabled=restOf()>=REST_MAX;clearTimeout(restT);restT=setTimeout(()=>saveState(),700);break;}
     case"tm-go":audioCtx();tmrStart();break;
+    case"ntf-ask":noteAsk();break;
     case"tm-adj":tmrAdj(+b.dataset.d);break;
     case"tm-stop":tmrStop();break;
     case"lg-ask-x":lgAsk=null;renderLog();break;
@@ -2359,7 +2379,8 @@ document.addEventListener("click",async ev=>{
 const WAITX=new Set(["ana-ok","chk-save","rest","lg-discard","plan-save","add-reps","skin","k-man","k-reset","log-del","lg-save"]);
 document.addEventListener("change",ev=>{const t=ev.target;
   if(t.id==="rest-m"){try{localStorage.setItem(MK,t.value)}catch(e){}t.blur();restHint();
-    if(tmr&&!tmr.fired){medStop();if(t.value==="notifica")medStart(Math.max(1,(tmr.end-Date.now())/1000));}
+    if(t.value==="notifica")noteAsk();else if(tmr&&noteOk())swMsg({t:"rest-x"});
+    if(tmr&&!tmr.fired){medStop();if(t.value==="notifica"){medStart(Math.max(1,(tmr.end-Date.now())/1000));noteSend();}}
     else if(t.value!=="muto"){ringStart(0.95);}return;}
   if(t.id!=="lg-sel")return;const v=t.value;if(v===lg.sel)return;
   if(liveHas()){lgAsk=v;t.value=lg.sel;renderLog();$("#lg-conf").scrollIntoView({block:"nearest",behavior:"smooth"});return;}
