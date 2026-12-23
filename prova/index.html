@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.23.4", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.23.5", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -581,7 +581,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
     <p class="mut">Il tuo miglior set per esercizio, misurato col massimale stimato da kg, ripetizioni e RIR.</p>
     <div id="hof"></div>
   </div>
-  <div class="panel" id="ana-p">
+  <div class="panel" id="ana-p" hidden>
     <h2>Analisi</h2>
     <p class="mut">Descrive i tuoi dati e non cambia i calcoli del recupero. Una tendenza compare solo quando una situazione si è ripetuta più di 6 volte.</p>
     <div id="ana"></div>
@@ -2162,7 +2162,9 @@ function analyze(){
     cons:{done:r30.length,exp:plan.sessions.length*span/cycOf(plan),per,perExp:span/cycOf(plan),span,hi:logs.filter(l=>l.kind==="hiit"&&l.t>now-30*D).length,
       wk:Object.entries(sets).map(([m,v])=>[m,v/wspan]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),slp:{n:c14.length,avg:c14.length?aMean(c14.map(c=>c.sleep)):null,short:c14.filter(c=>c.sleep<=6).length}}};
 }
-function renderAna(){
+/* sezione nascosta finché non è matura: i calcoli restano e ogni seduta continua a salvare il suo contesto. Per mostrarla: true */
+const SHOW_ANA=false;
+function renderAna(){$("#ana-p").hidden=!SHOW_ANA;if(!SHOW_ANA)return;
   const el=$("#ana");if(!el)return;const open=new Set([...el.querySelectorAll("details[open]")].map(d=>d.dataset.k));
   const A=analyze(),pc=v=>(v>0?"+":v<0?"−":"")+nf(Math.abs(v*100),1)+"%",pl=(n,a,b)=>`${n} ${n===1?a:b}`,dt=t=>fmtT(t).split(",")[0];
   const box=(k,title,sub,body)=>`<details class="ana" data-k="${k}"${open.has(k)?" open":""}><summary><b>${title}</b><small>${sub}</small></summary>${body}</details>`;
