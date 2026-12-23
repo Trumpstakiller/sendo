@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sendō prova</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="App gratuita per la palestra: stima il recupero muscolo per muscolo, consiglia la seduta di oggi e registra scheda, serie e progressi. I dati restano sul telefono.">
+<meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#1538d6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.23.2", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.23.3", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -257,6 +257,7 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
 :root[data-skin=lilla] .boot i{background:var(--soft);border-radius:9px}
 :root[data-skin=lilla] .boot i::after{background:var(--red);border-radius:9px}
 @media (prefers-reduced-motion:reduce){.boot i::after{animation:none;width:100%}}
+.obn{margin:8px 0;padding:8px 10px;border:2px solid var(--red);font-size:15px;line-height:1.4}
 .disc{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--mut)}
 .disc b{color:var(--ink)}
 .app-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -944,6 +945,8 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 <div id="ob" class="pf" role="dialog" aria-modal="true" aria-labelledby="ob-t" hidden><div class="pf-card">
   <h2 id="ob-t">Nuovo giocatore</h2>
   <p id="ob-p">Con questo account, o su questo telefono, non c'è ancora nessun profilo. Crea il tuo: parti da zero, con una scheda vuota che costruisci tu.</p>
+  <p id="ob-i" class="obn" hidden></p>
+  <p id="ob-a" class="mut" hidden></p>
   <div class="fld"><label for="ob-name">Il tuo nome</label><input id="ob-name" maxlength="24" autocomplete="nickname" placeholder="Come ti chiami?"></div>
   <button class="btn pri" data-a="ob-go">Crea il mio profilo</button>
   <p class="mut" id="ob-m">Sedute, scheda, livelli e medaglie restano tuoi: chi usa l'app da un altro telefono o account non li vede, e tu non vedi i suoi.</p>
@@ -1868,7 +1871,8 @@ function tmrLoad(){try{const o=JSON.parse(localStorage.getItem(TK)||"null");tmr=
    "notifica": un file audio fatto di silenzio lungo quanto il recupero e poi della sveglia. Il telefono lo tratta come un brano:
    mostra il riquadro tra le notifiche e lo suona anche a schermo spento. Le notifiche vere sono vietate alle pagine ospitate. */
 const RING_S=30,MK="sendo-prova.tmrm";
-function restMode(){let v=null;try{v=localStorage.getItem(MK)}catch(e){}return v==="suono"||v==="notifica"||v==="muto"?v:sfxOn()?"suono":"muto";}
+const NOTE_ON=!APP||APP.ch==="prova"; /* accantonata: su alcuni telefoni l'avviso a schermo spento non arriva */
+function restMode(){let v=null;try{v=localStorage.getItem(MK)}catch(e){}if(v==="notifica"&&!NOTE_ON)v="suono";return v==="suono"||v==="notifica"||v==="muto"?v:sfxOn()?"suono":"muto";}
 const inApp=()=>/; wv\)|Claude/i.test(navigator.userAgent||"");
 function ringAt(t){const u=t%1;for(let b=0;b<4;b++){const d=u-b*0.16;if(d>=0&&d<0.1){const a=Math.min(1,d/0.004,(0.1-d)/0.012);return a*(0.72*Math.sin(2*Math.PI*1760*t)+0.24*Math.sin(2*Math.PI*3520*t));}}return 0;}
 const ring={src:null,gain:null,buf:null};
@@ -2181,13 +2185,16 @@ function renderApp(){const el=$("#app-b");if(!el)return;
   el.innerHTML=`<p class="mut">Scheda e sedute stanno solo su questo telefono. Se lo cambi o cancelli i dati del browser le perdi: salva ogni tanto un backup.</p>
     <p class="mdn">Ultimo backup: <b>${bk?new Date(bk).toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"}):"mai"}</b></p>
     <div class="app-r"><button class="btn pri" data-a="data-save">Salva un backup</button><button class="btn" data-a="imp-open">Ripristina</button></div>${inst}
-    <p class="mut">Versione ${esc(APP.v)}${APP.ch==="prova"?`<span class="prv">prova</span>`:""} · <a href="privacy.html">Privacy</a></p>`;}
+    <p class="mut">Versione ${esc(APP.v)}<span class="prv">${APP.ch==="prova"?"prova":"alpha"}</span> · <a href="privacy.html">Privacy</a></p>`;}
 /* aggiornamenti: all'apertura il service worker prende sempre l'ultima versione; se l'app resta aperta, qui si controlla ogni tanto */
 let updT=0,updNo="";
 async function updCheck(force){if(!APP||!navigator.onLine||(!force&&Date.now()-updT<300000))return;updT=Date.now();
   try{const r=await fetch("version.json?t="+updT,{cache:"no-store"});if(!r.ok)return;const o=await r.json();if(!o||!o.v||o.v===APP.v||o.v===updNo)return;
     $("#upd").dataset.v=o.v;$("#upd-t").textContent=liveHas()?"Nuova versione pronta. La seduta in corso resta salvata.":"Nuova versione di Sendō pronta.";$("#upd").hidden=false;}catch(e){}}
-function appInit(){if(!APP)return;
+function appInit(){if(!NOTE_ON){const o=$('#rest-m option[value="notifica"]');if(o)o.remove();}
+  if(!APP)return;
+  if(APP.ch==="app"){$("#ob-a").textContent="È una versione alpha, gratuita: può avere errori e cambiare spesso. Ogni tanto salva un backup da Storico → I tuoi dati.";$("#ob-a").hidden=false;}
+  if(isIos()&&!installed()){$("#ob-i").innerHTML="<b>Su iPhone installala prima di iniziare:</b> in Safari tocca Condividi → «Aggiungi alla schermata Home», poi apri Sendō da lì. Quello che inserisci qui in Safari non passa nell'app.";$("#ob-i").hidden=false;}
   $("#ob-p").textContent="Crea il tuo profilo: parti da zero, con una scheda vuota che costruisci tu.";$("#ob-m").textContent="Scheda, sedute, livelli e medaglie restano su questo telefono: nessun altro li vede.";$("#ob-imp").hidden=false;
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEv=e;renderInst();if(view==="storico")renderApp();});
   window.addEventListener("appinstalled",()=>{instEv=null;renderInst();renderApp();keepStore();});
