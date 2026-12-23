@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.23.3", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.23.4", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -279,15 +279,8 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
 .rst button:not(.btn){flex:none;width:40px;height:40px;border:2px solid var(--ink);background:#fff;font-size:18px;font-weight:700;line-height:1;color:var(--ink)}
 .rst output{min-width:3em;text-align:center;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .rst .btn{margin-left:auto;flex:none}
-.rsh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:4px 0 0;font-size:12px;line-height:1.35}
-.rsh[hidden]{display:none}
-.rsa{display:grid;gap:2px;font-weight:700}
-.rsa select{width:auto;max-width:150px;min-height:40px;padding:0 6px;font-size:16px}
-.rsx{margin:6px 0 0;font-size:13px;line-height:1.4}
-.rsx .btn{margin:6px 0 0}
-.rsx summary{min-height:36px;display:flex;align-items:center;font-weight:700;cursor:pointer}
-.rsx ol{margin:0 0 4px;padding-left:20px}
-.tbar{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px 6px 6px 12px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.rsh{margin:4px 0 0;font-size:12px;line-height:1.35}
+.tbar{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .tbar[hidden]{display:none}
 .tbar>i{position:absolute;left:0;top:0;bottom:0;width:0;background:#dfe5ff;transition:width .25s linear}
 .tbar>:not(i){position:relative}
@@ -296,7 +289,66 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
 .tbj{display:flex;gap:6px}
 .tbar button{min-width:44px;height:44px;padding:0 6px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:14px;color:var(--ink)}
 .tbar.end{background:var(--yel)}
-.tbar.end>i,.tbar.end .tbj{display:none}
+.tbar.end>i,.tbar.end .tbj,.tbar.end #tb-o{display:none}
+.tbar.end{grid-template-columns:minmax(0,1fr) auto;padding-left:12px}
+.tbar button svg{display:block;margin:auto}
+/* timer a tutto schermo */
+body.tfs-on{overflow:hidden}
+body.tfs-on #toast{z-index:46;bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.tfs{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(26px + env(safe-area-inset-bottom,0px));color:#fff;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000024 3px 5px),repeating-linear-gradient(118deg,#1538d6 0 46px,#1b41e6 46px 92px)}
+.tfs[hidden]{display:none}
+.tfm{align-self:flex-start;width:52px;height:52px;display:grid;place-items:center;padding:0;border:3px solid #0b0b12;background:#fff;color:#0b0b12;box-shadow:4px 4px 0 #0b0b12;cursor:pointer}
+.tfc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
+.tfl{margin:0 0 18px;font:400 14px/1 "Press Start 2P",monospace;color:#ffd000;text-shadow:3px 3px 0 #0b0b12}
+.tft{font:400 min(21vw,15vh,132px)/1 "Press Start 2P",monospace;text-shadow:6px 6px 0 #0b0b12;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:-.12em}
+.tfs.low .tft{color:#ffd000}
+.tfb{width:min(100%,420px);height:30px;margin-top:34px;border:4px solid #0b0b12;background:#fff;box-shadow:5px 5px 0 #0b0b12}
+.tfb i{display:block;height:100%;width:0;background:linear-gradient(#ff6a5a,#ff2a2a 45%,#c90f0f);transition:width .25s linear}
+.tfs.low .tfb i{background:linear-gradient(#ffe46b,#ffd000 45%,#d9a900)}
+.tfn{margin:34px 0 0;font-size:19px;line-height:1.3;max-width:24em}
+.tfn[hidden]{display:none}
+.tfn b{text-wrap:balance}
+.tfn small{display:block;font-size:14px;opacity:.85}
+.tfj{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;width:min(100%,460px);margin:0 auto}
+.tfj button{min-height:60px;border:3px solid #0b0b12;background:#fff;color:#0b0b12;box-shadow:4px 4px 0 #0b0b12;font:700 19px/1 "Chakra Petch",system-ui,sans-serif;cursor:pointer}
+.tfj .tfx{background:#ffd000}
+.tfs button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0b0b12}
+.tfs button:focus-visible{outline:3px solid #ffd000;outline-offset:3px}
+/* fine recupero: FIGHT! */
+.fgt{position:fixed;inset:0;z-index:47;overflow:hidden;display:grid;place-items:center;align-content:center;gap:26px;padding:20px;background:#0b0b12f0;cursor:pointer;color:#fff;text-align:center}
+.fgt[hidden]{display:none}
+.fgr{position:absolute;left:50%;top:46%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(#ff2a2a 0 7deg,#c20d14 7deg 15deg);animation:fgRay 14s linear infinite}
+.fgt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0000002e 3px 5px)}
+.fgt::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff;opacity:0;animation:fgFlash .26s linear .3s}
+.fgt.lite::before{display:none}
+.fgw{position:relative;font:400 min(24vw,170px)/1 Bungee,sans-serif;color:#ffd000;-webkit-text-stroke:.09em #0b0b12;paint-order:stroke fill;text-shadow:.05em .06em 0 #0b0b12,.09em .1em 0 #0b0b12;transform:rotate(-5deg);animation:fgIn .32s cubic-bezier(.5,0,.9,.6) both,fgShake .4s .32s linear,fgPulse .9s .9s steps(2) infinite}
+.fgn{position:relative;margin:0;font-size:19px;font-weight:700;line-height:1.35;text-shadow:2px 2px 0 #0b0b12;animation:fgSub .2s .75s both}
+.fgn span{display:block;text-wrap:balance}
+.fgn small{display:block;margin-top:10px;font-size:15px}
+.fgt.lite{pointer-events:none;background:none;animation:fgOut .3s 1.35s forwards}
+.fgt.lite .fgn{display:none}
+.fgt.lite .fgr{opacity:.88}
+@keyframes fgIn{from{transform:rotate(-14deg) scale(5);opacity:0}60%{opacity:1}to{transform:rotate(-5deg) scale(1)}}
+@keyframes fgShake{0%,100%{translate:0 0}20%{translate:-12px 7px}40%{translate:10px -8px}60%{translate:-7px -4px}80%{translate:5px 4px}}
+@keyframes fgPulse{50%{filter:brightness(1.25) saturate(.6)}}
+@keyframes fgFlash{from{opacity:.85}to{opacity:0}}
+@keyframes fgSub{from{opacity:0}}
+@keyframes fgOut{to{opacity:0}}
+@keyframes fgRay{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fgr,.fgw,.fgn,.fgt.lite{animation:none}.fgt::before{display:none}}
+:root[data-skin=lilla] .tfs{background:linear-gradient(170deg,#f8f4fe,#e9e0fa);color:var(--ink)}
+:root[data-skin=lilla] .tfm,:root[data-skin=lilla] .tfj button{border:1px solid var(--bd);border-radius:16px;box-shadow:none;color:var(--ink);font-family:inherit}
+:root[data-skin=lilla] .tfj .tfx{background:var(--red);border-color:var(--red);color:#fff}
+:root[data-skin=lilla] .tfl{font:700 17px/1 inherit;font-family:inherit;color:var(--mut);text-shadow:none}
+:root[data-skin=lilla] .tft{font-family:inherit;font-weight:700;font-size:min(34vw,24vh,190px);letter-spacing:-.03em;text-shadow:none;margin:0}
+:root[data-skin=lilla] .tfs.low .tft{color:var(--red)}
+:root[data-skin=lilla] .tfb{height:14px;border:0;border-radius:99px;box-shadow:none;overflow:hidden;background:#fff}
+:root[data-skin=lilla] .tfb i,:root[data-skin=lilla] .tfs.low .tfb i{background:var(--red);border-radius:99px}
+:root[data-skin=lilla] .tfs button:focus-visible{outline-color:var(--blue)}
+:root[data-skin=lilla] .fgr{background:repeating-conic-gradient(#7c5cc4 0 7deg,#6a4bb0 7deg 15deg)}
+:root[data-skin=lilla] body #fgt .fgw{font-family:Bungee,sans-serif!important;font-weight:400;color:#fff;-webkit-text-stroke-color:#2b2340;text-shadow:.05em .06em 0 #2b2340!important}
+:root[data-skin=lilla] .fgn{text-shadow:none}
+
 .tbar.end #tb-t{font-size:13px}
 body.tmr-on{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
@@ -336,8 +388,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
     <span id="combo" aria-live="polite" hidden>COMBO ×<b>0</b><small id="combo-xp"></small></span>
     <div id="lg-head" class="lgh"><div class="lgs"><b id="lg-name"></b><small id="lg-sub"></small></div><span class="lgw"><span class="lgc" aria-hidden="true">Cambia ▾</span><select id="lg-sel" aria-label="Cambia la seduta da registrare"></select></span></div>
     <div id="lg-rest" class="rst"><span id="rest-l">Recupero tra le serie</span><button data-a="rest" data-d="-1" aria-label="15 secondi in meno">−</button><output id="rest-v" aria-labelledby="rest-l">2:00</output><button data-a="rest" data-d="1" aria-label="15 secondi in più">+</button><button class="btn sm" data-a="tm-go">Avvia</button></div>
-    <div id="rest-h" class="rsh mut"><span>Parte da solo con ✓, tranne dopo l'ultima serie di un esercizio.</span><label class="rsa">Alla fine <select id="rest-m"><option value="suono">Sveglia</option><option value="notifica">Con notifica</option><option value="muto">Muto</option></select></label></div>
-    <div id="rest-x" class="rsx mut" hidden></div>
+    <p id="rest-h" class="rsh mut">Parte da solo con ✓, tranne dopo l'ultima serie di un esercizio. Compare anche tra le notifiche; mentre corre, la musica di altre app si ferma.</p>
     <div id="lg-conf" class="lgx" role="alert" hidden></div>
     <p id="lg-cal" class="mut"></p>
     <div id="lg-none" hidden><button class="btn pri" data-a="go-plan">Crea la tua scheda</button></div>
@@ -911,7 +962,13 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 :root[data-skin=lilla] .ko-card h2{font-size:20px;font-weight:650}
 :root[data-skin=lilla] .ko-rec{color:var(--red)}
 </style>
-<div id="tbar" class="tbar" role="timer" aria-label="Recupero tra le serie" hidden><i id="tb-i"></i><span class="tbc"><small id="tb-l">Recupero</small><b id="tb-t">2:00</b></span><span class="tbj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></span><button id="tb-x" data-a="tm-stop" aria-label="Ferma il timer">✕</button></div>
+<div id="tfs" class="tfs" role="dialog" aria-modal="true" aria-label="Recupero tra le serie" hidden>
+  <button class="tfm" data-a="tm-min" aria-label="Riduci il timer"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  <div class="tfc"><p class="tfl">Recupero</p><div id="tf-t" class="tft" role="timer">2:00</div><div class="tfb" aria-hidden="true"><i id="tf-i"></i></div><p class="tfn" id="tf-n" hidden><small>Dopo</small><b id="tf-l"></b></p></div>
+  <div class="tfj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button class="tfx" data-a="tm-stop">Salta</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></div>
+</div>
+<div id="fgt" class="fgt" data-a="tm-stop" role="alert" hidden><div class="fgr" aria-hidden="true"></div><b class="fgw">FIGHT!</b><p class="fgn"><span id="fg-l"></span><small>Tocca per continuare</small></p></div>
+<div id="tbar" class="tbar" role="timer" aria-label="Recupero tra le serie" hidden><i id="tb-i"></i><button id="tb-o" data-a="tm-max" aria-label="Timer a tutto schermo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><span class="tbc"><small id="tb-l">Recupero</small><b id="tb-t">2:00</b></span><span class="tbj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></span><button id="tb-x" data-a="tm-stop" aria-label="Ferma il timer">✕</button></div>
 <nav class="tabs" aria-label="Sezioni"><div class="in">
   <button data-v="oggi" aria-current="page">Oggi</button>
   <button data-v="registra" aria-current="false">Registra</button>
@@ -1562,11 +1619,12 @@ const SND={
   rec:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,0.1,{at:i*0.07})),
   medal:()=>{[523,659,784].forEach((f,i)=>tone(f,0.12,{at:i*0.11}));tone(1047,0.4,{at:0.36,type:"triangle"});},
   full:()=>{tone(880,0.09,{type:"triangle"});tone(1319,0.2,{at:0.09,type:"triangle"});},
+  fight:()=>{tone(160,0.18,{to:620,vol:0.07});noise(0.32,{at:0.17,vol:0.24});tone(110,0.5,{at:0.17,to:52,vol:0.1});[392,587,784].forEach(f=>tone(f,0.42,{at:0.2,vol:0.035}));tone(1175,0.25,{at:0.62,type:"triangle",vol:0.07});},
   lvup:()=>{[392,523,659,784,1047].forEach((f,i)=>tone(f,0.1,{at:i*0.08}));tone(1568,0.45,{at:0.42,type:"triangle"});}
 };
 function play(n,...a){try{SND[n](...a)}catch(e){}}
 function buzz(p){if(!sfxOn())return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-document.addEventListener("pointerdown",()=>{if(sfxOn()||restMode()!=="muto")audioCtx();},{passive:true});
+document.addEventListener("pointerdown",()=>{if(sfxOn())audioCtx();},{passive:true});
 function syncSfx(){const b=$("#sfx");if(!b)return;const on=sfxOn();b.setAttribute("aria-pressed",String(on));b.textContent=on?"Sì":"No";}
 
 const num=v=>parseFloat(String(v??"").replace(",","."))||0;
@@ -1832,7 +1890,7 @@ function renderLog(){
   if(lg.sel===null||(lg.sel==="hiit"&&!hasHiit(plan))||(lg.sel!=="hiit"&&!S.some(s=>s.id===lg.sel))){lg.sel=lastPick||(RC&&RC.n?RC.S[RC.nx].id:null)||(S[0]&&S[0].id)||(hasHiit(plan)?"hiit":null);buildLg();}
   const busy=liveHas(),hn=(plan.hiit&&plan.hiit.name)||"HIIT",sj=S.findIndex(s=>s.id===lg.sel);
   $("#lg-head").hidden=!lg.sel;
-  {const off=!lg.sel||lg.sel==="hiit";$("#lg-rest").hidden=off;$("#rest-h").hidden=off;restHint();$("#rest-v").textContent=mmss(restOf());
+  {const off=!lg.sel||lg.sel==="hiit";$("#lg-rest").hidden=off;$("#rest-h").hidden=off;$("#rest-v").textContent=mmss(restOf());
    $("[data-a=rest][data-d='-1']").disabled=restOf()<=REST_MIN;$("[data-a=rest][data-d='1']").disabled=restOf()>=REST_MAX;}
   if(lg.sel){
     $("#lg-name").textContent=lg.sel==="hiit"?hn:S[sj].name;
@@ -1867,13 +1925,9 @@ const mmss=x=>{x=Math.max(0,Math.ceil(x));return`${Math.floor(x/60)}:${String(x%
 let tmr=null,tmrI=null,tmrDoneT=null,wLock=null,restT=null;
 function tmrKeep(){try{tmr?localStorage.setItem(TK,JSON.stringify(tmr)):localStorage.removeItem(TK);}catch(e){}}
 function tmrLoad(){try{const o=JSON.parse(localStorage.getItem(TK)||"null");tmr=o&&o.end>Date.now()-60e3&&!o.fired?o:null;}catch(e){tmr=null}tmrRun();}
-/* sveglia di fine recupero. "suono": Web Audio, si mescola alla musica ma vive solo con l'app aperta.
-   "notifica": un file audio fatto di silenzio lungo quanto il recupero e poi della sveglia. Il telefono lo tratta come un brano:
-   mostra il riquadro tra le notifiche e lo suona anche a schermo spento. Le notifiche vere sono vietate alle pagine ospitate. */
-const RING_S=30,MK="sendo-prova.tmrm";
-const NOTE_ON=!APP||APP.ch==="prova"; /* accantonata: su alcuni telefoni l'avviso a schermo spento non arriva */
-function restMode(){let v=null;try{v=localStorage.getItem(MK)}catch(e){}if(v==="notifica"&&!NOTE_ON)v="suono";return v==="suono"||v==="notifica"||v==="muto"?v:sfxOn()?"suono":"muto";}
-const inApp=()=>/; wv\)|Claude/i.test(navigator.userAgent||"");
+/* Il recupero è un "brano": silenzio lungo quanto la pausa e poi la sveglia. Il telefono lo mostra tra le notifiche con il conto alla rovescia
+   e lo suona anche se l'app non è in primo piano. Con i suoni dell'app spenti il brano resta muto. */
+const RING_S=30;
 function ringAt(t){const u=t%1;for(let b=0;b<4;b++){const d=u-b*0.16;if(d>=0&&d<0.1){const a=Math.min(1,d/0.004,(0.1-d)/0.012);return a*(0.72*Math.sin(2*Math.PI*1760*t)+0.24*Math.sin(2*Math.PI*3520*t));}}return 0;}
 const ring={src:null,gain:null,buf:null};
 function ringStart(sec=RING_S){const c=audioCtx();if(!c)return;ringStop();const go=()=>{try{
@@ -1883,9 +1937,9 @@ function ringStart(sec=RING_S){const c=audioCtx();if(!c)return;ringStop();const 
 function ringStop(){if(ring.src){try{ring.src.stop()}catch(e){}ring.src=null;}}
 /* brano per la notifica */
 const med={el:null,url:null,quiet:0,want:false,last:""};
-function medWav(quiet){const sr=8000,nq=Math.round(quiet*sr),nr=RING_S*sr,n=nq+nr,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+function medWav(quiet){const sr=8000,nq=Math.round(quiet*sr),nr=(sfxOn()?RING_S:1)*sr,n=nq+nr,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
   w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
-  const one=new Int16Array(sr);for(let i=0;i<sr;i++)one[i]=Math.round(32000*ringAt(i/sr));
+  const one=new Int16Array(sr);if(sfxOn())for(let i=0;i<sr;i++)one[i]=Math.round(32000*ringAt(i/sr));
   for(let i=0;i<nr;i++){const x=one[i%sr];if(x)v.setInt16(44+(nq+i)*2,x,true);}
   /* 30 Hz a −58 dB: non si sente, ma il browser considera la pagina "in riproduzione" e non ne rallenta gli orologi a schermo spento */
   const lo=new Int16Array(sr);for(let i=0;i<sr;i++)lo[i]=Math.round(41*Math.sin(2*Math.PI*30*i/sr));for(let i=0;i<nq;i++)v.setInt16(44+i*2,lo[i%sr],true);
@@ -1904,48 +1958,43 @@ function medInfo(force){const ms=navigator.mediaSession;if(!ms||!med.want||!tmr)
   if(!force&&t===med.last)return;med.last=t;
   try{if(window.MediaMetadata)ms.metadata=new MediaMetadata({title:t,artist:tmr.lab||"Prossima serie",album:"Sendō",artwork:medPic()?[{src:medPic(),sizes:"256x256",type:"image/png"}]:[]});ms.playbackState="playing";
     if(ms.setPositionState&&!tmr.fired)ms.setPositionState({duration:tmr.dur,playbackRate:1,position:Math.max(0,Math.min(tmr.dur,tmr.dur-left))});}catch(e){}}
-function tmrAdj(d){if(!tmr||tmr.fired)return;tmr.end=Math.max(Date.now()+1000,tmr.end+d*1000);tmr.dur=Math.max(tmr.dur,(tmr.end-Date.now())/1000);tmrKeep();medSync(true);noteSend();tmrTick();}
+function tmrAdj(d){if(!tmr||tmr.fired)return;tmr.end=Math.max(Date.now()+1000,tmr.end+d*1000);tmr.dur=Math.max(tmr.dur,(tmr.end-Date.now())/1000);tmrKeep();medSync(true);tmrTick();}
 try{if(navigator.mediaSession){const h=(a,f)=>{try{navigator.mediaSession.setActionHandler(a,f)}catch(e){}};
   h("play",()=>{if(med.want&&med.el)med.el.play().catch(()=>{});});h("pause",()=>tmrStop());h("stop",()=>tmrStop());h("seekbackward",()=>tmrAdj(-15));h("seekforward",()=>tmrAdj(15));
   h("seekto",d=>{if(tmr&&!tmr.fired&&d&&d.seekTime>=0)tmrAdj(tmr.dur-d.seekTime-(tmr.end-Date.now())/1000);});}}catch(e){}
-function alarmOff(){ringStop();if(tmr&&tmr.fired){medStop();if(noteOk())swMsg({t:"rest-x"});try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}}
+function alarmOff(){ringStop();if(tmr&&tmr.fired){medStop();try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}}
 /* a sveglia partita, il primo tocco ovunque nell'app la zittisce */
-document.addEventListener("pointerdown",()=>{if(tmr&&tmr.fired)alarmOff();},{capture:true,passive:true});
-/* notifica vera, solo nella versione installata: la mostra il service worker, anche a schermo spento */
-const canNote=()=>!!APP&&"Notification" in window&&"serviceWorker" in navigator;
-const noteOk=()=>canNote()&&Notification.permission==="granted";
-let ntfT=0;
-function swMsg(o){try{navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage(o);}).catch(()=>{});}catch(e){}}
-function noteSend(){if(!tmr||tmr.fired||restMode()!=="notifica"||!noteOk())return;ntfT=Date.now();swMsg({t:"rest",end:tmr.end,lab:tmr.lab||""});}
-function noteAsk(){if(!canNote()||Notification.permission!=="default")return;try{Notification.requestPermission().then(()=>{restHint();noteSend();}).catch(()=>{});}catch(e){}}
-if(APP&&"serviceWorker" in navigator)navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.t==="rest-ok"&&tmr)tmrStop();});
-function tmrStart(sec,lab){sec=sec||restOf();clearTimeout(tmrDoneT);ringStop();medStop();tmr={end:Date.now()+sec*1000,dur:sec,fired:false,lab:lab||""};tmrKeep();if(restMode()==="notifica"){medStart(sec);noteAsk();noteSend();}tmrRun();}
-function tmrStop(){const had=!!tmr;clearTimeout(tmrDoneT);ringStop();medStop();tmr=null;tmrKeep();tmrRun();if(had&&noteOk())swMsg({t:"rest-x"});}
+document.addEventListener("pointerdown",()=>{if(tmr&&tmr.fired){tmr.seen=true;alarmOff();}},{capture:true,passive:true});
+/* riaperta l'app a metà recupero, il browser fa ripartire il brano solo dopo un tocco */
+document.addEventListener("click",()=>{if(tmr&&!tmr.fired&&!med.want)medStart(Math.max(1,(tmr.end-Date.now())/1000));});
+let ringT=null,liteT=null;
+function tmrStart(sec,lab){sec=sec||restOf();clearTimeout(tmrDoneT);clearTimeout(ringT);ringStop();medStop();tmr={end:Date.now()+sec*1000,dur:sec,fired:false,lab:lab||"",min:false};tmrKeep();medStart(sec);tmrRun();}
+function tmrStop(){clearTimeout(tmrDoneT);clearTimeout(ringT);ringStop();medStop();tmr=null;tmrKeep();tmrRun();}
+function tmrMin(on){if(!tmr||tmr.fired)return;tmr.min=on;tmrKeep();tmrTick();}
+/* fine recupero sullo schermo: colpo e FIGHT!, poi la sveglia finché non tocchi */
+function tmrFight(){if(document.hidden){if(!medOn()){medStop();if(sfxOn())ringStart();}return;}
+  medStop();play("fight");if(sfxOn())ringT=setTimeout(()=>{if(tmr&&tmr.fired&&!tmr.seen)ringStart(RING_S-1);},1500);}
 function tmrRun(){clearInterval(tmrI);tmrI=null;if(tmr&&!tmr.fired)tmrI=setInterval(tmrTick,250);wakeSet(!!tmr&&!tmr.fired);tmrTick();}
 async function wakeSet(on){try{if(on&&!wLock&&navigator.wakeLock&&!document.hidden){wLock=await navigator.wakeLock.request("screen");wLock.addEventListener("release",()=>{wLock=null;});}else if(!on&&wLock){const w=wLock;wLock=null;await w.release();}}catch(e){wLock=null;}}
-function tmrTick(){const el=$("#tbar");if(!el)return;
-  if(!tmr){el.hidden=true;document.body.classList.remove("tmr-on");return;}
+function tmrTick(){const el=$("#tbar"),big=$("#tfs"),fg=$("#fgt"),B=document.body.classList;if(!el)return;
+  if(!tmr){el.hidden=big.hidden=true;if(!fg.classList.contains("lite"))fg.hidden=true;B.remove("tmr-on","tfs-on");return;}
   const left=(tmr.end-Date.now())/1000;
   if(left<-60){tmrStop();return;}
-  if(left<=0&&!tmr.fired){const on=medOn();tmr.fired=true;tmrKeep();clearInterval(tmrI);tmrI=null;wakeSet(false);
-    if(restMode()!=="muto"&&!on){medStop();ringStart();}
-    if(document.hidden&&restMode()==="notifica"&&noteOk())swMsg({t:"rest-now",end:tmr.end,lab:tmr.lab||""});
-    medInfo(true);if(sfxOn()||restMode()!=="muto")try{navigator.vibrate&&navigator.vibrate(Array(8).fill([400,600]).flat())}catch(e){}
+  if(left<=0&&!tmr.fired){tmr.fired=true;tmrKeep();clearInterval(tmrI);tmrI=null;wakeSet(false);
+    tmrFight();medInfo(true);if(sfxOn())try{navigator.vibrate&&navigator.vibrate(Array(8).fill([400,600]).flat())}catch(e){}
+    if(tmr.min){fg.classList.add("lite");fg.hidden=false;clearTimeout(liteT);liteT=setTimeout(()=>{fg.hidden=true;fg.classList.remove("lite");},1700);}
     tmrDoneT=setTimeout(()=>{if(tmr&&tmr.fired)tmrStop();},RING_S*1000);}
-  else if(!tmr.fired){medInfo(false);if(Date.now()-ntfT>60000)noteSend();}
-  $("#tb-x").textContent=tmr.fired?"Ferma":"✕";
-  el.hidden=false;document.body.classList.add("tmr-on");el.classList.toggle("end",!!tmr.fired);
+  else if(!tmr.fired)medInfo(false);
+  const w=Math.max(0,Math.min(100,(1-left/tmr.dur)*100))+"%";
+  el.hidden=!tmr.min;B.toggle("tmr-on",!!tmr.min);B.toggle("tfs-on",!tmr.min);
+  big.hidden=tmr.min||tmr.fired;
+  if(tmr.fired&&!tmr.min){fg.classList.remove("lite");$("#fg-l").textContent=tmr.lab||"Prossima serie";fg.hidden=false;}
+  if(!big.hidden){$("#tf-t").textContent=mmss(left);$("#tf-i").style.width=w;big.classList.toggle("low",left<=10);$("#tf-n").hidden=!tmr.lab;$("#tf-l").textContent=tmr.lab||"";}
+  $("#tb-x").textContent=tmr.fired?"Ferma":"✕";el.classList.toggle("end",!!tmr.fired);
   $("#tb-l").textContent=tmr.fired?"Recupero finito":"Recupero";
   $("#tb-t").textContent=tmr.fired?"Prossima serie!":mmss(left);
-  $("#tb-i").style.width=Math.max(0,Math.min(100,(1-left/tmr.dur)*100))+"%";}
+  $("#tb-i").style.width=w;}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&tmr){if(!tmr.fired)medSync(false);tmrRun();}});
-function restHint(){const m=restMode(),x=$("#rest-x"),s=$("#rest-m");if(!x||!s)return;if(document.activeElement!==s)s.value=m;const off=!lg.sel||lg.sel==="hiit";x.hidden=off||m!=="notifica";
-  if(m!=="notifica")return;const base="Il timer compare tra le notifiche e suona anche a schermo spento. Mentre corre, la musica delle altre app si ferma.";
-  if(!canNote()){x.textContent=base+(inApp()?" Nell'app Claude la notifica può non comparire: apri Sendō da Chrome.":"");return;}
-  const pm=Notification.permission,k=pm+isIos();if(x.dataset.k===k)return;x.dataset.k=k;
-  x.innerHTML=pm==="default"?`${base}<br><button class="btn sm" data-a="ntf-ask">Permetti le notifiche</button>`
-    :pm==="denied"?`${base} <b>L'avviso finale è bloccato:</b> attivalo nelle impostazioni del telefono, App → Sendō → Notifiche.`
-    :`${base} Alla fine arriva anche una notifica.${isIos()?"":`<details><summary>Non vibra o lo schermo resta spento?</summary><ol><li>Apri le impostazioni del telefono → App → Sendō → Notifiche.</li><li>Tocca la categoria «Generale» e attiva suono, vibrazione, popup e schermata di blocco.</li><li>Nelle impostazioni dello schermo o della schermata di blocco attiva, se c'è, l'accensione dello schermo per le nuove notifiche.</li></ol>Una pagina web non può cambiare queste voci al posto tuo.</details>`}`;}
 function lastRir(key){for(let i=logs.length-1;i>=0;i--){const l=logs[i];if(l.kind!=="plan"||!Array.isArray(l.ex))continue;const e=l.ex.find(x=>x.key===key&&(x.rir===0||x.rir===1||x.rir===2));if(e)return e.rir;}return 0;}
 async function saveLogNow(){
   const tm=$("#lg-time");const T=lg.edited?parseDT(tm.value):Date.now();
@@ -2191,8 +2240,7 @@ let updT=0,updNo="";
 async function updCheck(force){if(!APP||!navigator.onLine||(!force&&Date.now()-updT<300000))return;updT=Date.now();
   try{const r=await fetch("version.json?t="+updT,{cache:"no-store"});if(!r.ok)return;const o=await r.json();if(!o||!o.v||o.v===APP.v||o.v===updNo)return;
     $("#upd").dataset.v=o.v;$("#upd-t").textContent=liveHas()?"Nuova versione pronta. La seduta in corso resta salvata.":"Nuova versione di Sendō pronta.";$("#upd").hidden=false;}catch(e){}}
-function appInit(){if(!NOTE_ON){const o=$('#rest-m option[value="notifica"]');if(o)o.remove();}
-  if(!APP)return;
+function appInit(){if(!APP)return;
   if(APP.ch==="app"){$("#ob-a").textContent="È una versione alpha, gratuita: può avere errori e cambiare spesso. Ogni tanto salva un backup da Storico → I tuoi dati.";$("#ob-a").hidden=false;}
   if(isIos()&&!installed()){$("#ob-i").innerHTML="<b>Su iPhone installala prima di iniziare:</b> in Safari tocca Condividi → «Aggiungi alla schermata Home», poi apri Sendō da lì. Quello che inserisci qui in Safari non passa nell'app.";$("#ob-i").hidden=false;}
   $("#ob-p").textContent="Crea il tuo profilo: parti da zero, con una scheda vuota che costruisci tu.";$("#ob-m").textContent="Scheda, sedute, livelli e medaglie restano su questo telefono: nessun altro li vede.";$("#ob-imp").hidden=false;
@@ -2303,7 +2351,8 @@ document.addEventListener("click",async ev=>{
     case"rest":{st.restS=Math.max(REST_MIN,Math.min(REST_MAX,restOf()+(+b.dataset.d)*REST_STEP));$("#rest-v").textContent=mmss(restOf());
       $("[data-a=rest][data-d='-1']").disabled=restOf()<=REST_MIN;$("[data-a=rest][data-d='1']").disabled=restOf()>=REST_MAX;clearTimeout(restT);restT=setTimeout(()=>saveState(),700);break;}
     case"tm-go":audioCtx();tmrStart();break;
-    case"ntf-ask":noteAsk();break;
+    case"tm-min":tmrMin(true);break;
+    case"tm-max":tmrMin(false);break;
     case"tm-adj":tmrAdj(+b.dataset.d);break;
     case"tm-stop":tmrStop();break;
     case"lg-ask-x":lgAsk=null;renderLog();break;
@@ -2385,10 +2434,6 @@ document.addEventListener("click",async ev=>{
 });
 const WAITX=new Set(["ana-ok","chk-save","rest","lg-discard","plan-save","add-reps","skin","k-man","k-reset","log-del","lg-save"]);
 document.addEventListener("change",ev=>{const t=ev.target;
-  if(t.id==="rest-m"){try{localStorage.setItem(MK,t.value)}catch(e){}t.blur();restHint();
-    if(t.value==="notifica")noteAsk();else if(tmr&&noteOk())swMsg({t:"rest-x"});
-    if(tmr&&!tmr.fired){medStop();if(t.value==="notifica"){medStart(Math.max(1,(tmr.end-Date.now())/1000));noteSend();}}
-    else if(t.value!=="muto"){ringStart(0.95);}return;}
   if(t.id!=="lg-sel")return;const v=t.value;if(v===lg.sel)return;
   if(liveHas()){lgAsk=v;t.value=lg.sel;renderLog();$("#lg-conf").scrollIntoView({block:"nearest",behavior:"smooth"});return;}
   lgAsk=null;lg.sel=v;buildLg();liveSave(true);renderLog();});
@@ -2431,7 +2476,9 @@ document.addEventListener("keydown",backGuard,{capture:true,once:true});
 window.addEventListener("popstate",e=>{
   if(!e.state||e.state.sendo!==0)return;
   popT=Date.now();let home=false;
-  if(!$("#cat").hidden){closeCat();renderPlan();}
+  if(tmr&&tmr.fired&&!tmr.min)tmrStop();
+  else if(tmr&&!tmr.min)tmrMin(true);
+  else if(!$("#cat").hidden){closeCat();renderPlan();}
   else if(!$("#pf").hidden)closePf();
   else if(!$("#ko").hidden)closeKO();
   else if(!$("#imp").hidden)impClose();
