@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.23.5", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.24.1", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -188,13 +188,15 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
 </style>
 
 <section id="v-oggi" class="view">
-  <div class="hero">
+  <div class="hero" id="hero">
+    <div class="emb" aria-hidden="true"></div>
     <div class="htop"><h1 class="brand">Sendō <small class="prv">prova</small></h1><button id="pchip" class="pchip" data-a="pf-open" aria-label="Il tuo profilo"><b id="pnum">1P</b><span id="pname">Giocatore 1</span></button></div>
     <div class="hud"><span class="p1">1P</span><button id="lv" class="lv" data-a="go-xp" aria-label="Livello ed esperienza">LV 1</button><div class="life" aria-hidden="true"><i id="life" class="ok" style="width:100%"></i></div><span class="kanji" aria-hidden="true">回復</span></div>
     <div class="xpb" aria-hidden="true"><i id="xpb-i"></i></div><p id="xp-t" class="xpt"></p>
     <p class="lab">Prontezza generale</p>
-    <div class="srow"><p class="num"><span id="score">100</span><small>%</small></p><p id="verdict" class="verdict ok">Pronto</p></div>
+    <div class="srow"><p class="num"><span id="score">100</span><small>%</small><b id="sc-d" class="scd" aria-hidden="true"></b></p><p id="verdict" class="verdict ok">Pronto</p></div>
     <div id="parts" class="parts"></div>
+    <div id="tick" class="tick" aria-hidden="true"></div>
   </div>
 
   <div class="panel todo">
@@ -608,7 +610,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
       <button class="skin" data-a="skin" data-s="arcade" aria-pressed="true"><span class="sw sw-arcade" aria-hidden="true"><i></i><i></i><i></i></span>Arcade<small>Picchiaduro anni '90</small></button>
       <button class="skin" data-a="skin" data-s="lilla" aria-pressed="false"><span class="sw sw-lilla" aria-hidden="true"><i></i><i></i><i></i></span>Lilla<small>Semplice e chiaro</small></button>
     </div>
-    <div class="mrow"><span>Sfondo in movimento<small>Si ferma da solo se sul telefono è attivo "Riduci movimento".</small></span><button id="motion" class="tog" data-a="motion" aria-pressed="true">Sì</button></div>
+    <div class="mrow"><span>Animazioni<small>Sfondo e home. Si fermano da sole se sul telefono è attivo "Riduci movimento".</small></span><button id="motion" class="tog" data-a="motion" aria-pressed="true">Sì</button></div>
     <div class="mrow"><span>Suoni 8-bit<small>Anche la vibrazione, dove il telefono la permette.</small></span><button id="sfx" class="tog" data-a="sfx" aria-pressed="true">Sì</button></div>
   </div>
   <div class="panel" id="k-p">
@@ -770,7 +772,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 @keyframes recflash{0%,100%{transform:none}15%{transform:scale(1.06)}30%{transform:scale(.98)}45%{transform:scale(1.03)}}
 .live{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:13px;color:var(--mut);font-weight:700}
 .liveo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 10px;border:3px solid var(--ink);background:var(--yel);font-size:14px;font-weight:700}
-.liveo .btn{box-shadow:none;min-height:38px;padding:4px 12px}
+.liveo .btn{flex:none;box-shadow:none;min-height:38px;padding:4px 12px}
 .full{margin:8px 0 0;padding:8px 10px;border:3px solid var(--ink);background:var(--yel);font-weight:700;font-size:14px}
 .full b{font:400 13px/1 "Press Start 2P",monospace;color:var(--red);margin-right:6px}
 .full.go{animation:fullIn .6s cubic-bezier(.2,1.6,.4,1)}
@@ -967,6 +969,110 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
   <div class="tfc"><p class="tfl">Recupero</p><div id="tf-t" class="tft" role="timer">2:00</div><div class="tfb" aria-hidden="true"><i id="tf-i"></i></div><p class="tfn" id="tf-n" hidden><small>Dopo</small><b id="tf-l"></b></p></div>
   <div class="tfj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button class="tfx" data-a="tm-stop">Salta</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></div>
 </div>
+<style>
+/* Home viva: lampeggia solo ciò che c'è da fare adesso. Mai più di 2 lampi al secondo. Tutto fermo con "Riduci movimento" o Animazioni: No */
+#v-oggi>.panel{animation:hmIn .34s cubic-bezier(.2,1.3,.4,1) backwards}
+#v-oggi>.panel:nth-of-type(2){animation-delay:.05s}
+#v-oggi>#check{animation-delay:.1s}
+#v-oggi>.panel:last-child{animation-delay:.15s}
+@keyframes hmIn{from{transform:translateY(26px) scale(.97);opacity:0}}
+.hero>.emb{position:absolute;z-index:0;left:0;right:0;top:0;bottom:-150px;pointer-events:none;opacity:.55;background:linear-gradient(#ffd000 4px,#0000 0) 9% 20px/4px 150px repeat-y,linear-gradient(#ff9b5a 3px,#0000 0) 31% 96px/3px 150px repeat-y,linear-gradient(#ffd000 3px,#0000 0) 52% 58px/3px 150px repeat-y,linear-gradient(#ffb08a 4px,#0000 0) 71% 122px/4px 150px repeat-y,linear-gradient(#ffd000 3px,#0000 0) 86% 40px/3px 150px repeat-y,linear-gradient(#ff9b5a 4px,#0000 0) 96% 104px/4px 150px repeat-y;animation:emb 7s linear infinite}
+@keyframes emb{to{transform:translateY(-150px)}}
+.kanji{animation:neon 5.2s steps(1) infinite}
+@keyframes neon{0%,86%,94%{background:var(--yel);color:var(--ink)}90%,98%{background:var(--ink);color:var(--yel)}}
+.life{position:relative}
+.life.ch::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--w,0)*1%);width:8px;background:var(--yel);animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+.num{position:relative}
+.scd{position:absolute;left:100%;top:0;margin-left:-22px;font:400 20px/1 "Press Start 2P",monospace;color:#7dff9a;text-shadow:2px 2px 0 var(--ink);opacity:0;pointer-events:none;white-space:nowrap}
+.scd.dn{color:#ffd000}
+.scd.go{animation:scd 1.1s ease-out}
+@keyframes scd{0%{opacity:0;transform:translateY(16px) scale(.6)}18%{opacity:1;transform:none}65%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+#score.hit{display:inline-block;animation:scHit .3s}
+@keyframes scHit{35%{transform:scale(1.16)}}
+.verdict{position:relative;overflow:hidden}
+.verdict.slam{animation:vSlam .3s .72s cubic-bezier(.5,0,.8,.5) backwards}
+@keyframes vSlam{from{transform:skewX(-10deg) scale(2.6);opacity:0}}
+.verdict.ok::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 35%,#fffffff0 50%,#fff0 65%);transform:translateX(-110%);animation:shine 4.6s 1.6s linear infinite}
+@keyframes shine{0%{transform:translateX(-110%)}16%,100%{transform:translateX(110%)}}
+#hero.hit>:not(.emb){animation:hHit .26s 1s}
+@keyframes hHit{25%{transform:translate(-4px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-2px,-1px)}}
+.lv.near{animation:lvNear 1.1s steps(1) infinite}
+@keyframes lvNear{50%{background:#4df0ff;color:var(--ink)}}
+.xpt.pop{animation:xpPop .5s 2}
+@keyframes xpPop{50%{color:var(--yel);transform:scale(1.12)}}
+.xpt{transform-origin:right center}
+.tick{display:flex;align-items:center;gap:8px;height:30px;margin-top:10px;padding:0 9px;border:3px solid var(--ink);background:#0b0b12;color:#ffd000;font:700 14px/1 "Chakra Petch",system-ui,sans-serif;overflow:hidden}
+.tick:empty{display:none}
+.tick::before{content:"";flex:none;width:8px;height:8px;background:var(--red);animation:blk 1.2s steps(1) infinite}
+.tkw{position:relative;flex:1;min-width:0;height:100%;overflow:hidden}
+.tkw span{position:absolute;inset:0;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkw .o{transform:translateY(-110%);animation:tkO .3s ease-in}
+.tkw .n{animation:tkN .3s ease-out}
+@keyframes tkO{from{transform:none}}
+@keyframes tkN{from{transform:translateY(110%)}}
+/* prossima seduta: luci che corrono e START */
+#v-oggi .q.nx.go{position:relative;margin:9px 8px;outline:0}
+#v-oggi .q.nx.lit::after{content:"";position:absolute;inset:-9px;pointer-events:none;outline:2px solid var(--ink);--g:linear-gradient(90deg,var(--red) 50%,var(--yel) 0);--h:linear-gradient(var(--red) 50%,var(--yel) 0);background:var(--g) 0 0/24px 6px repeat-x,var(--g) 0 100%/24px 6px repeat-x,var(--h) 0 0/6px 24px repeat-y,var(--h) 100% 0/6px 24px repeat-y;animation:bulbs .9s steps(4) infinite}
+@keyframes bulbs{to{background-position:24px 0,-24px 100%,0 -24px,100% 24px}}
+.stb{min-width:84px;min-height:46px;margin:5px 0;padding:0 9px;border:3px solid var(--ink);background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--ink);font:400 12px/1 "Press Start 2P",monospace;cursor:pointer}
+.stb .l{display:none}
+.lit .stb{animation:stb 1.1s steps(1) infinite}
+@keyframes stb{50%{background:var(--yel);color:var(--ink)}}
+.stb:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.stb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hbox.now{animation:hbNow 1.1s steps(1) infinite}
+@keyframes hbNow{50%{background:var(--yel)}}
+.liveo.run{animation:lvRun 1.1s steps(1) infinite}
+@keyframes lvRun{50%{border-color:var(--red)}}
+#check.due{animation:hmIn .34s cubic-bezier(.2,1.3,.4,1) .1s backwards,frm 1.1s .5s steps(1) infinite}
+@keyframes frm{50%{border-color:var(--red);box-shadow:6px 6px 0 var(--red)}}
+#check.due>summary .cs{color:var(--red)}
+/* muscoli in recupero: la barra si sta ricaricando */
+.mu:not(.full) .bar.rb i{position:relative;overflow:hidden}
+.mu:not(.full) .bar.rb i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 25%,#ffffff9e 50%,#fff0 75%);transform:translateX(-105%);animation:swp 2.4s linear infinite}
+.mu:nth-child(2n) .bar.rb i::after{animation-delay:.35s}
+.mu:nth-child(3n) .bar.rb i::after{animation-delay:.7s}
+@keyframes swp{0%{transform:translateX(-105%)}55%,100%{transform:translateX(105%)}}
+/* ROUND n: passa sopra Registra senza bloccare i tocchi */
+.rnd{position:fixed;left:-6%;right:-6%;top:34%;z-index:44;padding:18px 0;text-align:center;pointer-events:none;background:#0b0b12;border:solid var(--yel);border-width:5px 0;transform:rotate(-4deg);animation:rnB 1.05s both}
+.rnd b{display:block;font:400 min(15vw,92px)/1 Bungee,sans-serif;color:var(--yel);text-shadow:4px 4px 0 var(--red);animation:rnT 1.05s both}
+@keyframes rnB{0%{transform:rotate(-4deg) scaleY(0)}14%,82%{transform:rotate(-4deg)}100%{transform:rotate(-4deg) scaleY(0)}}
+@keyframes rnT{0%{transform:translateX(-110%)}22%{transform:translateX(3%)}30%,76%{transform:none}100%{transform:translateX(110%)}}
+/* Lilla: stessi segnali, più morbidi */
+:root[data-skin=lilla] .emb,:root[data-skin=lilla] .life.ch::after{display:none}
+:root[data-skin=lilla] .life.ch i{position:relative;overflow:hidden}
+:root[data-skin=lilla] .life.ch i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 25%,#ffffffa6 50%,#fff0 75%);transform:translateX(-105%);animation:swp 2.8s linear infinite}
+:root[data-skin=lilla] .scd{font-family:inherit;font-weight:700;color:#2f8f5b;text-shadow:none;margin-left:-14px}
+:root[data-skin=lilla] .scd.dn{color:var(--red)}
+:root[data-skin=lilla] .verdict.slam{animation:vPop .4s .72s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes vPop{from{transform:scale(.4);opacity:0}}
+:root[data-skin=lilla] #hero.hit>:not(.emb){animation:none}
+:root[data-skin=lilla] .lv.near{animation:soft 1.8s ease-in-out infinite}
+@keyframes soft{50%{opacity:.55}}
+:root[data-skin=lilla] .xpt.pop{animation:none}
+:root[data-skin=lilla] .tick{height:32px;border:0;border-radius:99px;padding:0 14px;background:var(--soft);color:var(--ink);font-family:inherit;font-weight:600}
+:root[data-skin=lilla] .tick::before{border-radius:50%;animation:soft 1.8s ease-in-out infinite}
+:root[data-skin=lilla] .tkw span{line-height:32px}
+:root[data-skin=lilla] #v-oggi .q.nx.go{margin:4px 0;overflow:visible;outline:2px solid var(--red)}
+:root[data-skin=lilla] .q.nx.go>i{border-radius:11px 0 0 11px}
+:root[data-skin=lilla] #v-oggi .q.nx.lit::after{inset:-2px;outline:0;border-radius:14px;background:none;box-shadow:0 0 0 5px #7c5cc43d,0 6px 22px #7c5cc466;animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+:root[data-skin=lilla] .stb{position:relative;overflow:hidden;border:0;border-radius:99px;box-shadow:none;font-family:inherit;font-weight:700;font-size:15px;padding:0 16px}
+:root[data-skin=lilla] .stb .a{display:none}
+:root[data-skin=lilla] .stb .l{display:inline}
+:root[data-skin=lilla] .lit .stb{animation:none}
+:root[data-skin=lilla] .lit .stb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff8c 50%,#fff0 70%);transform:translateX(-110%);animation:shine 3.2s linear infinite}
+:root[data-skin=lilla] .stb:active{transform:scale(.95)}
+:root[data-skin=lilla] .hbox.now,:root[data-skin=lilla] .liveo.run{animation:soft2 2s ease-in-out infinite}
+@keyframes soft2{0%,100%{outline:4px solid #7c5cc400}50%{outline:4px solid #7c5cc466}}
+:root[data-skin=lilla] #check.due{animation:hmIn .34s .1s backwards,soft2 2s .5s ease-in-out infinite}
+:root[data-skin=lilla] .rnd{left:50%;right:auto;top:36%;padding:20px 34px;border:0;border-radius:24px;background:var(--red);transform:translateX(-50%);animation:rnL 1.05s both}
+:root[data-skin=lilla] .rnd b{font-family:inherit;font-weight:800;font-size:44px;white-space:nowrap;color:#fff;text-shadow:none;animation:none}
+@keyframes rnL{0%{transform:translateX(-50%) scale(.5);opacity:0}18%{transform:translateX(-50%) scale(1.06);opacity:1}28%,78%{transform:translateX(-50%);opacity:1}100%{transform:translateX(-50%) scale(1.1);opacity:0}}
+:root[data-still] #v-oggi *,:root[data-still] #v-oggi *::before,:root[data-still] #v-oggi *::after{animation:none!important}
+</style>
+<div id="rnd" class="rnd" aria-hidden="true" hidden><b></b></div>
 <div id="fgt" class="fgt" data-a="tm-stop" role="alert" hidden><div class="fgr" aria-hidden="true"></div><b class="fgw">FIGHT!</b><p class="fgn"><span id="fg-l"></span><small>Tocca per continuare</small></p></div>
 <div id="tbar" class="tbar" role="timer" aria-label="Recupero tra le serie" hidden><i id="tb-i"></i><button id="tb-o" data-a="tm-max" aria-label="Timer a tutto schermo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><span class="tbc"><small id="tb-l">Recupero</small><b id="tb-t">2:00</b></span><span class="tbj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></span><button id="tb-x" data-a="tm-stop" aria-label="Ferma il timer">✕</button></div>
 <nav class="tabs" aria-label="Sezioni"><div class="in">
@@ -1313,7 +1419,7 @@ const store={db:null,base:null,mode:"local",q:{},uid:null,needPlan:false};
 const CK="sendo-prova.cache";let cacheT=null;
 function cacheSave(){if(store.mode!=="db"||!store.uid)return;clearTimeout(cacheT);cacheT=setTimeout(()=>{try{localStorage.setItem(CK,JSON.stringify({v:1,uid:store.uid,p:prof.active,t:Date.now(),plan,st,logs}));}catch(e){try{localStorage.removeItem(CK)}catch(_){}}},800);}
 function cacheLoad(uid){try{const c=JSON.parse(localStorage.getItem(CK)||"null");if(c&&c.v===1&&c.uid===uid&&c.p===prof.active&&c.plan&&Array.isArray(c.plan.sessions)&&c.st&&Array.isArray(c.logs))return c;if(c&&c.uid!==uid)localStorage.removeItem(CK);}catch(e){}return null;}
-function bootDone(){const b=$("#boot");if(b)b.hidden=true;}
+function bootDone(){const b=$("#boot");if(b)b.hidden=true;setTimeout(()=>{if(scNow===null&&scTo!==null&&view==="oggi"){const v=scTo;scTo=null;scoreTo(v);}},0);}
 
 function note(msg){const t=$("#toast");t.textContent=msg;clearTimeout(note.h);note.h=setTimeout(()=>{t.textContent=""},4200);}
 function nxOf(l){
@@ -1396,7 +1502,7 @@ function resetSession(){
   if(kMigPending&&store.mode!=="wait"){kMigPending=false;saveState();}
   chk=freshChk();draft=null;dirty=false;lastPick=null;xpMemo=null;
   lg.sel=null;lg.ex=[];lg.edited=false;lg.time="";lg.rb=null;lg.resumed=null;
-  chkOpen=null;qOpen=false;muOpen=false;hiitOpen=false;animBars=true;checkFull=true;
+  chkOpen=null;qOpen=false;muOpen=false;hiitOpen=false;animBars=true;checkFull=true;scHush=true;xpSeen=null;
   restoreLive();
 }
 let pfBusy=false;
@@ -1548,10 +1654,14 @@ const shortH=h=>h<1?"<1 h":h<48?`${Math.round(h)} h`:`${Math.floor(h/24)} g ${Ma
 let chkOpen=null,qOpen=false,muOpen=false,hiitOpen=false;
 function renderOggi(){
   const T=Date.now(),R=recommend(T),sys=R.sys;lastPick=R.pick>=0?R.S[R.pick].id:null;
-  $("#score").textContent=sys.score;
+  scoreTo(sys.score);
   const v=sys.score>=85?["Pronto","ok"]:sys.score>=75?["Una serie in meno","mid"]:["Giornata leggera","low"];
   const lf=$("#life");lf.style.width=Math.max(2,Math.min(100,sys.score))+"%";lf.className=v[1];
-  const ve=$("#verdict");ve.textContent=v[0];ve.className="verdict "+v[1];
+  const ve=$("#verdict");ve.textContent=v[0];ve.className="verdict "+v[1]+(ve.classList.contains("slam")?" slam":"");
+  {const lb=lf.parentElement;lb.style.setProperty("--w",Math.min(96,sys.score));lb.classList.toggle("ch",sys.score<100);}
+  /* cosa c'è da fare adesso: è l'unica cosa che lampeggia */
+  const lsd=liveHas()&&plan.sessions.find(x=>x.id===lg.sel),dkT=dayKey(T),trT=logs.filter(l=>l.kind==="plan"&&dayKey(l.t)===dkT),hiT=logs.some(l=>l.kind==="hiit"&&dayKey(l.t)===dkT);
+  const goOn=R.pick>=0&&!trT.length&&!lsd,litOn=goOn&&sys.score>=75;
   const eta=sysEta(chk,logs,T);
   $("#parts").innerHTML=(sys.parts.length?sys.parts.map(p=>`<span>${(p[1]<0?"+":"−")+nf(Math.abs(p[1]),Number.isInteger(p[1])?0:1)} ${esc(p[0])}</span>`).join(""):"<span>Nessuna penalità</span>")+(eta!==null?`<span class="eta">piena forma tra ${shortH(eta)}</span>`:"");
   const HC=hasHiit(plan)?hiitCheck(T,R):null;
@@ -1559,7 +1669,7 @@ function renderOggi(){
   $("#rec-t").textContent=R.title;
   $("#rec-d").innerHTML=R.lines.map(l=>`<p>${esc(l)}</p>`).join("");
   const hv=$("#hiit-v"),hd=$("#hiit-d");hv.hidden=!HC;
-  if(HC){hv.textContent=HC.lv===2?"HIIT: non oggi":"HIIT: oggi";hv.className="hbox "+HC.c;hv.setAttribute("aria-expanded",String(hiitOpen));
+  if(HC){hv.textContent=HC.lv===2?"HIIT: non oggi":"HIIT: oggi";hv.className="hbox "+HC.c+(HC.lv===0&&R.pick<0&&!trT.length&&!hiT&&!lsd?" now":"");hv.setAttribute("aria-expanded",String(hiitOpen));
     hd.hidden=!hiitOpen;hd.innerHTML=`<p><b>HIIT: ${esc(HC.label.toLowerCase())}</b></p>`+HC.lines.map(l=>`<p>${esc(l)}</p>`).join("");}
   else hd.hidden=true;
   const word={ok:"pronta",mid:"quasi",low:"ferma"},rank={ok:0,mid:1,low:2};
@@ -1570,7 +1680,7 @@ function renderOggi(){
   const tag=j=>R.done[j]?"":j===R.pick&&j===R.nx?"prossima":j===R.pick?"consigliata":j===R.nx?"in coda":"";
   const show=new Set([R.nx,R.pick].filter(j=>j>=0)),nHid=R.stt.length-show.size;
   $("#queue").innerHTML=(R.order||[]).map(j=>{if(R.done[j])return`<li class="q done${show.has(j)?"":" hid"}"><i></i><span><b>${esc(R.S[j].name)}</b><small>fatta ${agoDays(R.ago[j])} · di nuovo nel prossimo ciclo, ${inDays(R.toEnd)}</small></span><span class="w">fatta</span></li>`;
-    const s=R.stt[j],t=tag(j);const c=dc(s);return`<li class="q ${c}${j===R.pick?" nx":""}${show.has(j)?"":" hid"}"><i></i><span><b>${esc(R.S[j].name)}${t?`<em>${t}</em>`:""}</b><small>${esc(qd(s))}</small></span><span class="w">${word[c]}</span></li>`}).join("");
+    const s=R.stt[j],t=tag(j);const c=dc(s);const go=goOn&&j===R.pick;return`<li class="q ${c}${j===R.pick?" nx":""}${go?" go":""}${go&&litOn?" lit":""}${show.has(j)?"":" hid"}"><i></i><span><b>${esc(R.S[j].name)}${t&&!go?`<em>${t}</em>`:""}</b><small>${esc(qd(s))}</small></span>${go?`<button class="stb" data-a="go-start" data-id="${esc(R.S[j].id)}" aria-label="Inizia la seduta ${esc(R.S[j].name)}"><span class="a">START</span><span class="l">Inizia</span></button>`:`<span class="w">${word[c]}</span>`}</li>`}).join("");
   const qm=$("#q-more");qm.hidden=nHid<=0;$("#queue").classList.toggle("all",qOpen);qm.setAttribute("aria-expanded",String(qOpen));
   qm.textContent=qOpen?"Nascondi le altre sedute":`Mostra le altre ${nHid===1?"seduta":nHid+" sedute"}`;
   $("#sleep").textContent=String(+(+chk.sleep).toFixed(2)).replace(".",",");
@@ -1584,6 +1694,7 @@ function renderOggi(){
   const aw=Math.floor(sys.awake);
   const dPend=renderChkDoms(T);
   $("#chk-sum").textContent=(dPend?"DOMS da segnare · ":"")+(fresh?`Salvato alle ${new Date(st.check.t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})}`:st.check.t?"Da aggiornare":"Da compilare")+(aw>=WAKE0?` · sveglio da ${aw} h`:"");
+  $("#check").classList.toggle("due",!fresh);
   if(chkOpen===null)chkOpen=!fresh;
   const ck=$("#check");if(ck.open!==chkOpen)ck.open=chkOpen;
   const rows=MU.map(m=>({k:m[0],l:m[1],...R.M[m[0]]})).sort((a,b)=>a.pct-b.pct||a.l.localeCompare(b.l));
@@ -1596,13 +1707,56 @@ function renderOggi(){
   $("#mus").innerHTML=rows.map(r=>`<details class="mu${r.pct>=100?" full":""}" data-k="${r.k}"${openMu.has(r.k)?" open":""}><summary><span class="mn"><span class="mnl">${esc(r.l)}</span>${r.doms>1?`<small>DOMS ${r.doms}</small>`:""}</span><span class="bar rb"><i style="width:${Math.max(3,r.disp)}%;--c:hsl(${Math.round(recHue(r.pct))} 78% 46%)"></i><span class="bt">${r.disp}%${r.left>0?` · ${shortH(r.left)}`:""}</span></span></summary><div class="doms" role="group" aria-label="Indolenzimento ${esc(r.l)}"><span>DOMS</span>${[1,2,3,4,5].map(n=>`<button data-a="doms" data-k="${r.k}" data-v="${n}" aria-pressed="${r.doms===n}">${n}</button>`).join("")}</div><p class="dl">${DOMS_TXT[r.doms]}${r.doms>=4?" Allenarlo non fa danni, ma oggi renderesti meno.":""}</p></details>`).join("");
   const ws=$$("#mus .mnl").map(e=>e.scrollWidth).filter(w=>w>0);
   if(ws.length)$("#mus").style.setProperty("--mn",Math.ceil(Math.max(...ws))+2+"px");
-  const ls=liveHas()&&plan.sessions.find(x=>x.id===lg.sel);
+  const ls=lsd;
   $("#noplan").hidden=plan.sessions.length>0;
-  $("#live-o").innerHTML=ls?`<div class="liveo"><span>Seduta in corso: ${esc(ls.name)} · ${doneCount()} serie fatte</span><button class="btn sm" data-a="go-live">Riprendi</button></div>`:"";
-  {const X=xpCalc();$("#lv").textContent="LV "+X.lv.L;$("#xpb-i").style.width=Math.max(1,X.lv.into/X.lv.need*100)+"%";$("#xp-t").textContent=`${X.lv.into} / ${X.lv.need} XP`;}
+  $("#live-o").innerHTML=ls?`<div class="liveo run"><span>Seduta in corso: ${esc(ls.name)} · ${doneTxt()}</span><button class="btn sm" data-a="go-live">Riprendi</button></div>`:"";
+  {const X=xpCalc();$("#lv").textContent="LV "+X.lv.L;$("#xpb-i").style.width=Math.max(1,X.lv.into/X.lv.need*100)+"%";$("#xp-t").textContent=`${X.lv.into} / ${X.lv.need} XP`;
+    $("#lv").classList.toggle("near",X.lv.need-X.lv.into<=X.lv.need*.12);
+    if(xpSeen!==null&&X.total>xpSeen)reGo($("#xp-t"),"pop");xpSeen=X.total;
+    tickSet(tickItems({T,R,X,lsd,trT,hiT,dkT}));}
   if(animBars){animBars=false;refillBars();if(gameReady&&$("#ko").hidden)gameSync();}
   if(checkFull&&store.mode!=="wait"){checkFull=false;const fl=fullCheck(R.M);if(fl.length)showFull(fl);}
 }
+
+/* ---------- Home viva: punteggio che sale, tabellone, ROUND ---------- */
+const doneTxt=()=>{const n=doneCount();return n===1?"1 serie fatta":n+" serie fatte";};
+const calm=()=>"still" in document.documentElement.dataset||matchMedia("(prefers-reduced-motion:reduce)").matches;
+function reGo(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}
+let scNow=null,scTo=null,scRaf=0,scHush=false,xpSeen=null;
+const bootOn=()=>{const b=$("#boot");return!!b&&!b.hidden;};
+function scoreTo(v){
+  const el=$("#score"),put=n=>{scNow=n;el.textContent=n;};
+  if(bootOn()){el.textContent=v;scTo=v;return;}
+  if(scNow!==null&&v===scTo)return;
+  const first=scNow===null,from=first?0:scNow,old=scTo;scTo=v;cancelAnimationFrame(scRaf);
+  if(calm()||document.hidden||(scHush&&!first)){scHush=false;put(v);return;}
+  scHush=false;
+  if(first){reGo($("#verdict"),"slam");reGo($("#hero"),"hit");setTimeout(()=>{$("#verdict").classList.remove("slam");$("#hero").classList.remove("hit");},1500);}
+  else{const d=$("#sc-d"),k=v-old;d.textContent=(k>0?"+":"−")+Math.abs(k);d.classList.toggle("dn",k<0);reGo(d,"go");}
+  const t0=performance.now(),D=first?720:Math.min(600,220+Math.abs(v-from)*25);
+  const step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/D));put(Math.round(from+(v-from)*(1-Math.pow(1-q,3))));if(q<1)scRaf=requestAnimationFrame(step);else reGo(el,"hit");};
+  put(from);scRaf=requestAnimationFrame(step);
+}
+function tickItems(o){
+  const{T,R,X,lsd,trT,hiT,dkT}=o,a=[],ck=(st.checks||[]).find(c=>c.d===dkT);
+  if(!plan.sessions.length)return a;
+  if(lsd)a.push(`Seduta in corso: ${doneTxt()}`);
+  else if(trT.length)a.push(`Round di oggi chiuso: +${trT.reduce((s,l)=>s+(X.per[l.id]||0),0)} XP`);
+  else if(R.pick>=0)a.push(`In palio: fino a ${totSets(R.S[R.pick])*XP.set[0]+XP.pick} XP + record`);
+  else if(ck&&ck.rest&&!hiT)a.push(`Se oggi riposi: +${XP.restAdv} XP`);
+  if(!ck)a.push(`Controllo di oggi: +${XP.check} XP`);
+  a.push(`Livello ${X.lv.L+1} tra ${X.lv.need-X.lv.into} XP`);
+  const nm=medalNext();if(nm)a.push(`${nm.n}: ${nf(Math.min(nm.val,nm.t),0)} su ${nm.t}`);
+  if(R.cur)a.push(`Ciclo: giorno ${dDiff(R.cur.s,T)+1} di ${R.C}, sedute ${R.done.filter(Boolean).length} su ${R.n}`);
+  const n30=recordBook(logs).events.filter(e=>T-e.t<30*24*H).length;if(n30)a.push(`Record in 30 giorni: ${n30}`);
+  return a;
+}
+let tkA=[],tkN=0,tkF=null;
+function tickSet(a){const cur=tkA[tkN%(tkA.length||1)];tkA=a;const el=$("#tick");if(!a.length){el.innerHTML="";return;}
+  const i=a[0]===tkF?a.indexOf(cur):-1;tkF=a[0];tkN=i>=0?i:0;if(i<0||!el.firstChild)el.innerHTML=`<div class="tkw"><span>${esc(a[tkN])}</span></div>`;}
+setInterval(()=>{if(view!=="oggi"||document.hidden||tkA.length<2||calm()||bootOn())return;const o=tkA[tkN%tkA.length];tkN=(tkN+1)%tkA.length;$("#tick").innerHTML=`<div class="tkw"><span class="o">${esc(o)}</span><span class="n">${esc(tkA[tkN])}</span></div>`;},3600);
+let rndT=0;
+function roundGo(n){if(calm())return;const r=$("#rnd");r.firstChild.textContent="ROUND "+n;r.hidden=true;void r.offsetWidth;r.hidden=false;clearTimeout(rndT);rndT=setTimeout(()=>{r.hidden=true;},1080);}
 
 /* ---------- Gioco: suoni, record, medaglie, seduta dal vivo ---------- */
 const SFX={ctx:null};
@@ -1620,6 +1774,7 @@ const SND={
   medal:()=>{[523,659,784].forEach((f,i)=>tone(f,0.12,{at:i*0.11}));tone(1047,0.4,{at:0.36,type:"triangle"});},
   full:()=>{tone(880,0.09,{type:"triangle"});tone(1319,0.2,{at:0.09,type:"triangle"});},
   fight:()=>{tone(160,0.18,{to:620,vol:0.07});noise(0.32,{at:0.17,vol:0.24});tone(110,0.5,{at:0.17,to:52,vol:0.1});[392,587,784].forEach(f=>tone(f,0.42,{at:0.2,vol:0.035}));tone(1175,0.25,{at:0.62,type:"triangle",vol:0.07});},
+  coin:()=>{tone(988,0.07);tone(1319,0.32,{at:0.07});},
   lvup:()=>{[392,523,659,784,1047].forEach((f,i)=>tone(f,0.1,{at:i*0.08}));tone(1568,0.45,{at:0.42,type:"triangle"});}
 };
 function play(n,...a){try{SND[n](...a)}catch(e){}}
@@ -1674,6 +1829,7 @@ function medalStats(){
   x.rest=new Set((st.checks||[]).filter(c=>c.rest&&c.d<today&&!trained.has(c.d)).map(c=>c.d)).size;
   return x;
 }
+function medalNext(ms){return(ms||medalState()).filter(m=>!m.ok).sort((a,b)=>b.val/b.t-a.val/a.t||(a.t-a.val)-(b.t-b.val))[0];}
 function medalState(){const x=medalStats();return MEDALS.filter(m=>m.id!=="b1"||hasHiit(plan)||x.hiit>0).map(m=>{const val=m.v(x);return{...m,val,ok:val>=m.t};});}
 /* esperienza e livelli: tutto ricavato dai dati, quindi si aggiorna da solo se elimini una seduta */
 const XP={set:[10,7,5],extra:0.5,red:0.5,pick:15,hiit:60,rec:50,check:10,sleep:10,rest:20,restAdv:40,streak7:50,cycle:150};
@@ -1818,7 +1974,7 @@ function refillBars(){
 function renderGame(){
   const ms=medalState(),got=ms.filter(m=>m.ok).length;
   $("#md-n").textContent=`${got} su ${ms.length}`;
-  const nx=ms.filter(m=>!m.ok).sort((a,b)=>b.val/b.t-a.val/a.t||(a.t-a.val)-(b.t-b.val))[0];
+  const nx=medalNext(ms);
   $("#md-next").innerHTML=nx?(()=>{const v=nf(Math.min(nx.val,nx.t),0);return`<p class="mdn">Più vicina: <b>${esc(nx.n)}</b> · ${esc(nx.d)}</p><div class="xpbar" role="img" aria-label="${v} su ${nx.t}, vale ${nx.xp} XP"><i style="width:${Math.max(2,Math.min(100,nx.val/nx.t*100))}%"></i><span class="xbt" aria-hidden="true">${v} / ${nx.t} · +${nx.xp} XP</span></div>`;})():`<p class="mdn">Le hai sbloccate tutte.</p>`;
   $("#medals").innerHTML=ms.map(m=>`<div class="md${m.ok?"":" off"}"><i aria-hidden="true">${m.ok?"★":"☆"}</i><b>${esc(m.n)}</b><small>${esc(m.d)}</small>${m.ok?`<small class="mdok">Sbloccata · +${m.xp} XP</small>`:`<span class="bar" aria-hidden="true"><i style="width:${Math.max(3,Math.min(100,m.val/m.t*100))}%"></i></span><small>${nf(Math.min(m.val,m.t),0)} su ${m.t} · ${m.xp} XP</small>`}</div>`).join("");
   const rb=recordBook(logs),rows=Object.entries(rb.best).sort((a,b)=>b[1].t-a[1].t),wk=Date.now()-7*24*H;
@@ -2361,6 +2517,8 @@ document.addEventListener("click",async ev=>{
     case"lg-discard":clearLive();buildLg();await saveState();note("Seduta scartata.");renderLog();break;
     case"ko-close":closeKO();break;
     case"go-live":go("registra");break;
+    case"go-start":{const id=b.dataset.id;play("coin");buzz(30);if(!liveHas()&&lg.sel!==id&&plan.sessions.some(s=>s.id===id)){lgAsk=null;lg.sel=id;buildLg();liveSave(true);}
+      setHash("registra");go("registra");roundGo(logs.filter(l=>l.kind==="plan").length+1);break;}
     case"pf-open":openPf();break;
     case"go-plan":setHash("scheda");go("scheda");$("#pl-edit").open=true;break;
     case"ob-go":await finishOnboarding();break;
@@ -2427,7 +2585,7 @@ document.addEventListener("click",async ev=>{
     case"plan-import":{try{draft=validPlan(JSON.parse($("#pl-json").value));setDirty(true);openS.clear();openS.add(0);renderPlan();$("#pl-msg").textContent="Scheda caricata dal testo: controllala e premi Salva la scheda.";note("Scheda caricata, ricordati di salvarla.");}catch(e){note(typeof e==="string"?e:"Il testo non è una scheda valida.");}break;}
     case"add-reps":{const n=fillReps(plan);if(draft)fillReps(draft);st.repsDone=true;await savePlan();await saveState();renderPlan();note(n?`Ripetizioni aggiunte a ${n} esercizi e scheda salvata.`:"Le ripetizioni c'erano già.");break;}
     case"add-mag":{if(!draft)draft=clone(plan);const c=addMag(draft);openS.clear();setDirty(c>0||dirty);renderPlan();$("#pl-edit").open=true;$("#pl-msg").textContent=c?`Grande adduttore aggiunto in ${c} punti: controlla e premi Salva la scheda.`:"Non ho trovato squat o stacchi: aggiungilo a mano dove serve.";$("#pl-edit").scrollIntoView();break;}
-    case"motion":{const still=!("still" in document.documentElement.dataset);if(still)document.documentElement.dataset.still="";else delete document.documentElement.dataset.still;try{localStorage.setItem("sendo-prova.still",still?"1":"0")}catch(e){}syncMotion();note(still?"Sfondo fermo.":"Sfondo in movimento.");break;}
+    case"motion":{const still=!("still" in document.documentElement.dataset);if(still)document.documentElement.dataset.still="";else delete document.documentElement.dataset.still;try{localStorage.setItem("sendo-prova.still",still?"1":"0")}catch(e){}syncMotion();note(still?"Animazioni ferme.":"Animazioni attive.");break;}
     case"skin":{const t=b.dataset.s;if(!SKINS.includes(t))break;st.theme=t;applySkin(t);await saveState();note(t==="lilla"?"Tema Lilla attivo.":"Tema Arcade attivo.");break;}
     case"k-man":{const m=b.dataset.k;st.km=st.km||{};const v=Math.round(((st.km[m]||0)+0.1*(+b.dataset.v))*10)/10;st.km[m]=Math.max(-0.4,Math.min(0.4,v));if(!st.km[m])delete st.km[m];st.k[m]=kEff(m);await saveState();renderHist();break;}
     case"k-reset":st.k={...K0};st.kl={};st.km={};await saveState();note("Coefficienti riportati ai valori iniziali.");renderHist();break;
