@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.24.6", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.24.7", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -560,6 +560,11 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
     <div id="pg-evs" class="pgev"></div>
     <div id="pg-via"></div>
     <div id="pg-lab" hidden></div>
+  </div>
+  <div class="panel" id="pg-ob">
+    <h2>Evoluzione</h2>
+    <div id="pg-obl"></div>
+    <details class="xpd"><summary>Tutti gli stadi</summary><ul id="pg-obs"></ul></details>
   </div>
   <div class="panel">
     <h2>Caratteristiche</h2>
@@ -1124,6 +1129,19 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .pgr>b{font-size:15px}
 .pgr>output{font:400 14px/1 "Press Start 2P",monospace;text-align:right}
 .pgr .bar{grid-column:1/-1;height:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.obh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}
+.obh output{font-weight:700;white-space:nowrap}
+.obl{list-style:none;margin:8px 0 10px;padding:0}
+.obl li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:2px dashed var(--line);font-size:15px;line-height:1.3}
+.obl li:first-child{border-top:0}
+.obl i{width:24px;height:24px;border:3px solid var(--ink);background:#fff;font:700 15px/18px system-ui,sans-serif;text-align:center}
+.obl .ok i{background:var(--yel)}
+.obl .ok b{font-weight:500;color:var(--mut)}
+.obl output{font-weight:700;font-size:14px;white-space:nowrap}
+.obb{grid-column:2/-1;height:10px;border:2px solid var(--ink);background:#fff}
+.obb u{display:block;height:100%;background:var(--blue)}
+.obl small{grid-column:2/-1;font-size:13px;color:var(--mut)}
 .pgr .bar{position:relative}
 .pgr .bar s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--yel) 0 4px,#0000 4px 8px);opacity:.75}
 .pgr .bar s+i{position:relative}
@@ -1184,6 +1202,12 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 :root[data-skin=lilla] .pgpv{border:0;border-radius:10px;font-weight:600;color:#fff;background:var(--ink)}
 :root[data-skin=lilla] .pgn b{font-weight:700;font-size:20px}
 :root[data-skin=lilla] .evob{animation:soft2 2s ease-in-out infinite}
+:root[data-skin=lilla] .obl li{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .obl li:first-child{border-top:0}
+:root[data-skin=lilla] .obl i{border:2px solid var(--line);border-radius:99px;line-height:20px;color:#fff}
+:root[data-skin=lilla] .obl .ok i{background:var(--ok);border-color:var(--ok)}
+:root[data-skin=lilla] .obb{border:0;border-radius:99px;height:8px;background:var(--soft)}
+:root[data-skin=lilla] .obb u{border-radius:99px;background:var(--red)}
 :root[data-skin=lilla] .pgr{border-top:1px solid var(--line)}
 :root[data-skin=lilla] .pgr:first-child{border-top:0}
 :root[data-skin=lilla] .pgr>output{font-weight:700;font-size:16px}
@@ -1389,8 +1413,9 @@ let kMigPending=false;
 const newState=()=>({kMig:2,k:{...K0},exp:{},last:{},check:{t:0,sleep:7,wake:"07:00",bed:"",auto:false,stress:1,nap:0,doms:{},score:null}});
 const PG_KEYS=["gorilla","toro","leone","lupo","drago"];
 function pgFix(p){p=p||{};const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0)),via={};for(const k of [3,4,5,6])if(p.via&&PG_KEYS.includes(p.via[k]))via[k]=p.via[k];const l=p.look||{};
-  return{s:Math.max(1,n(p.s,6)),via,look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
-const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-200)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
+  if(+p.rv!==2){p={...p,s:1};for(const k in via)delete via[k];}
+  return{rv:2,s:Math.max(1,n(p.s,6)),via,...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
+const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-600)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(s.ckOld&&typeof s.ckOld==="object"?{ckOld:Object.fromEntries(["n","s","ra","ro","w"].map(k=>[k,Math.max(0,Math.round(+s.ckOld[k])||0)]))}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
 
 /* Catalogo esercizi: [gruppo, nome, muscoli [chiave, quota, allungamento], multiarticolare pesante] */
 const EXDB=[
@@ -2084,7 +2109,7 @@ function pgFx(t,f,W,H,set){const[k,n,vx,vy,bl]=PG_FX[t];for(let i=0;i<n;i++){if(
 const pgSceneOf=(s,v)=>s>=3&&v?PG_VIE[v].sc:"sera";
 
 /* ---------- Lottatore: cosa lo fa crescere ---------- */
-const PG_LV=[1,5,10,20,30,45],pgStage=L=>PG_LV.filter(x=>L>=x).length;
+const PG_LV=[1,10,18,26,35,45],PG_ART=2; /* livelli minimi degli stadi; PG_ART = ultimo stadio che ha già il suo disegno */
 const PG_ZONE={schiena:["Schiena",["dorsali","centro","lombari"]],petto:["Petto",["petto"]],spalle:["Spalle",["delt_ant","delt_lat","delt_post"]],braccia:["Braccia",["bicipiti","tricipiti"]],cosce:["Cosce e glutei",["quad","femorali","glutei","add_mag"]],polpacci:["Polpacci",["polpacci"]],addome:["Addome",["addome"]]};
 const PG_SPL={gorilla:["dorsali","centro","delt_post","bicipiti"],toro:["quad","femorali","glutei","add_mag","polpacci"],leone:["petto","delt_ant","delt_lat","tricipiti"]};
 const PG_WHAT={gorilla:"schiena e bicipiti",toro:"gambe e polpacci",leone:"petto, spalle, tricipiti",lupo:"HIIT",drago:"tutto in equilibrio"};
@@ -2093,6 +2118,13 @@ let pgMemo=null;
 /* ---------- Statistiche: salgono con gli allenamenti, calano piano dopo una lunga pausa ----------
    g = giorni di tolleranza (cicli per Costanza), f = quanto perde al giorno dopo, r = quanto riprende ogni volta. Mai sotto PS_MIN del massimo */
 const PS_MIN=.7,PS={forza:{g:42,f:.0025,r:.03,s:"Una seduta coi pesi lo ferma"},fiato:{g:28,f:.004,r:.06,s:"Un HIIT lo ferma"},recupero:{g:28,f:.004,r:.03,s:"Una notte da 7 ore o un riposo rispettato lo ferma"},costanza:{g:4,f:.0025,r:.1,s:"Un ciclo completo lo ferma"}};
+/* i controlli più vecchi di circa un anno escono dal registro, ma restano contati: esperienza, medaglie e Recupero non tornano indietro */
+const CK_MAX=400,ckOld=()=>({n:0,s:0,ra:0,ro:0,w:0,...(st.ckOld||{})});
+function ckTrim(){
+  const a=(st.checks||[]).slice().sort((x,y)=>x.d<y.d?-1:1);if(a.length<=CK_MAX)return;const cut=a.slice(0,a.length-CK_MAX+70),o=ckOld(),tr=new Set(logs.map(l=>dayKey(l.t))),N=d=>{const[x,y,z]=d.split("-").map(Number);return Date.UTC(x,y-1,z)/864e5;};
+  let run=0,pv=null;for(const c of cut){o.n++;if((+c.sleep||0)>=7)o.s++;if(!tr.has(c.d))c.rest?o.ra++:o.ro++;const n=N(c.d);if(pv!==null&&n-pv===1)run++;else{o.w+=Math.floor(run/7);run=1;}pv=n;}o.w+=Math.floor(run/7);
+  st.ckOld=o;st.checks=a.slice(cut.length);
+}
 function pgForm(ev,T,p){
   const D=24*H;let f=1,l=null;const giu=d=>{if(d>0)f=Math.max(PS_MIN,f-d*p.f);};
   for(const t of ev.filter(t=>t<=T).sort((a,b)=>a-b)){if(l!==null){giu((t-l)/D-p.g);f=Math.min(1,f+p.r);}l=t;}
@@ -2103,7 +2135,7 @@ function pgStat(L,T,keep){
   for(const l of pl)for(const e of (l.ex||[])){const top=topSet(exSets(e)),k=e.key||exKey(e.n);if(top){if(!first[k])first[k]=top.e1;best[k]=Math.max(best[k]||0,top.e1);}}
   const g=Object.keys(best).map(k=>Math.min(1,best[k]/first[k]-1)).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0)/5;
   const byD={};for(const c of (st.checks||[]))byD[c.d]=c;const td=dayKey(T),trn=new Set(L.map(l=>dayKey(l.t))),toT=d=>{const[a,b,c]=d.split("-").map(Number);return new Date(a,b-1,c,12).getTime();};
-  const ns=Object.values(byD).filter(c=>(+c.sleep||0)>=7),rs=Object.values(byD).filter(c=>c.rest&&c.d<td&&!trn.has(c.d)),rn=Math.max(P.rn||0,ns.length+rs.length);
+  const ns=Object.values(byD).filter(c=>(+c.sleep||0)>=7),rs=Object.values(byD).filter(c=>c.rest&&c.d<td&&!trn.has(c.d)),ck=ckOld(),rn=Math.max(P.rn||0,ck.s+ck.ra+ns.length+rs.length);
   /* ciclo completato = momento della seduta che lo chiude; quelli già presi restano anche se cambi scheda, finché la seduta esiste */
   const ids=plan.sessions.map(x=>x.id),has=new Set(pl.map(l=>l.t)),cy=(P.cy||[]).filter(t=>has.has(t));
   if(ids.length)for(const c of cycList(T,L)){const q=ids.map(i=>pl.find(l=>l.sid===i&&l.t>=c.s&&l.t<c.e));if(q.every(Boolean)){const t=Math.max(...q.map(l=>l.t));if(!cy.some(x=>Math.abs(x-t)<C*.6*24*H))cy.push(t);}}
@@ -2112,7 +2144,7 @@ function pgStat(L,T,keep){
   const pn=pl.length,out=[mk("forza","Forza",Math.max(0,g)/.6+pn/200,pl.map(l=>l.t),pn?`${pn} ${pn===1?"seduta":"sedute"} coi pesi${g>.005?`, +${nf(g*100,0)}% di massimale stimato`:""}`:"Sale con le sedute coi pesi e quando migliori")];
   if(hasHiit(plan))out.push(mk("fiato","Fiato",hi.length/60,hi.map(l=>l.t),hi.length?`${hi.length} HIIT ${hi.length===1?"registrato":"registrati"}`:"Sale con gli HIIT"));
   out.push(mk("recupero","Recupero",rn/150,[...ns,...rs].map(c=>toT(c.d)),rn?`${rn} tra notti da 7 ore e riposi rispettati`:"Sale con 7 ore di sonno e con i riposi rispettati"),
-    mk("costanza","Costanza",cy.length*C/220,cy,cy.length?`${cy.length} ${cy.length===1?"ciclo completato":"cicli completati"}`:"Sale quando completi un ciclo"));
+    {...mk("costanza","Costanza",cy.length*C/220,cy,cy.length?`${cy.length} ${cy.length===1?"ciclo completato":"cicli completati"}`:"Sale quando completi un ciclo"),n_:cy.length});
   return out;
 }
 const pgStNote=a=>!a.max?"":a.off&&a.v<a.max?`In calo, eri a ${a.max}. ${a.stop}.`:a.v<a.max?`In risalita verso il tuo massimo, ${a.max}.`:a.left!==null&&a.left<=7?`Comincia a calare ${inDays(a.left)}. ${a.stop.replace("lo ferma","lo evita")}.`:"";
@@ -2139,12 +2171,38 @@ function statItems(id){
   const T=Date.now(),a=pgStat(logs.filter(l=>l.id!==id),T),b=pgStat(logs,T),up=b.map(x=>{const y=a.find(q=>q.k===x.k);return[x.n,Math.round((x.x-(y?y.x:0))*10)/10];}).filter(x=>x[1]>0);
   return up.length?[`<li class="ko-med"><i aria-hidden="true">▲</i> ${up.map(([n,d])=>`<b>${n}</b> +${nf(d,1)}`).join(" · ")}</li>`]:[];
 }
-const growItems=id=>[...statItems(id),...pgZoneItems()];
+const growItems=id=>[...statItems(id),...pgZoneItems(),...obItems()];
 const pgZoneItems=()=>pgGrow().map(([k,q])=>`<li class="ko-med"><i aria-hidden="true">▲</i> Il tuo lottatore cresce: <b>${PG_ZONE[k][0]}</b>, taglia ${q}</li>`);
 const PG_ST=["Recluta","Sfidante"];
 function pgName(s,v,f){const n=v?PG_VIE[v].n:"";return s<3?PG_ST[s-1]:s===3?"Allievo del "+n:s===4?"Mezzo "+n:s===5?(f?"Donna ":"Uomo ")+n:n+" leggendario";}
 const pgVia=s=>{const P=pgOf();return s<3?null:P.via[s]||pgCalc().top||"drago";};
-const pgPend=()=>PG_EVO&&pgStage(xpCalc().lv.L)>pgOf().s;
+/* ---------- Obiettivi: il livello da solo non basta. Giorni di cicli completi, caratteristiche di adesso, corpo secondo la via ---------- */
+const EV_CY=[0,0,10,50,120,240,450],EV_HI=[0,0,0,20,45,90],EV_VIA={gorilla:[["schiena",3],["schiena",4,"braccia",3],["schiena",4,"braccia",4]],toro:[["cosce",3,"polpacci",3],["cosce",4,"polpacci",3],["cosce",4,"polpacci",4]],leone:[["petto",3],["petto",4,"spalle",3],["petto",4,"spalle",4]]};
+const zqOf=()=>{const P=pgOf(),C=pgCalc(),o={};for(const k in C.z)o[k]=Math.max(P.sz&&P.sz[k]||1,pgSize(C.z[k]));return o;};
+function evoReq(n){
+  if(n>6)return[];const C=pgCalc(),L=xpCalc().lv.L,S=C.stat,z=zqOf(),v=C.top||"drago",out=[],cyc=S.find(a=>a.k==="costanza").n_,cn=Math.max(1,Math.round(EV_CY[n]/cycOf(plan)));
+  const add=(k,t,val,to,d)=>out.push({k,t,val:Math.min(val,to),to,ok:val>=to,d:d||""}),stat=(k,to)=>{const a=S.find(x=>x.k===k);if(a)add(k,`${a.n} a ${to}`,a.v,to);};
+  /* solo le zone che la scheda allena o che sono già cresciute: niente obiettivi impossibili */
+  const inPl=k=>PG_ZONE[k][1].some(m=>plan.sessions.some(x=>x.ex.some(e=>e.mu.some(q=>q[0]===m&&q[1]>=1)))),zs=Object.keys(PG_ZONE).filter(k=>inPl(k)||z[k]>1),all=(q,cnt)=>{const ok=zs.filter(k=>z[k]>=q).length,to=cnt?Math.min(cnt,zs.length):zs.length;add("corpo",cnt&&cnt<zs.length?`${to} zone del corpo a taglia ${q}`:`Tutto il corpo a taglia ${q}`,ok,Math.max(1,to),zs.filter(k=>z[k]<q).length&&!(cnt&&ok>=to)?"Mancano: "+zs.filter(k=>z[k]<q).map(k=>PG_ZONE[k][0].toLowerCase()).join(", "):"");};
+  add("livello",`Livello ${PG_LV[n-1]}`,L,PG_LV[n-1]);add("cicli",cn===1?"1 ciclo completo":`${cn} cicli completi`,cyc,cn);
+  if(n===2)add("record","5 record battuti",recordBook(logs).events.length,5);
+  if(n===3){stat("forza",35);stat("recupero",35);}
+  if(n===4)stat("forza",50);
+  if(n>4){const to=n===5?65:85,lo=S.slice().sort((a,b)=>a.v-b.v)[0];add("tutte",`Tutte le caratteristiche a ${to}`,lo.v,to,lo.v<to?`La più bassa è ${lo.n}`:"");}
+  if(n===4||n===5){const g=S.filter(a=>a.v<a.max);add("forma","Nessuna caratteristica in calo",S.length-g.length,S.length,g.length?"Da recuperare: "+g.map(a=>a.n).join(", "):"");}
+  if(n>=3&&n<6){
+    if(v==="lupo")add("via:lupo",`${EV_HI[n]} HIIT registrati`,S.find(a=>a.k==="fiato")?logs.filter(l=>l.kind==="hiit").length:0,EV_HI[n]);
+    else if(v==="drago")n===5?all(4,4):all(n===3?2:3);
+    else{const q=EV_VIA[v][n-3],w=[];for(let i=0;i<q.length;i+=2)if(zs.includes(q[i]))w.push([q[i],q[i+1]]);if(!w.length)all(n===3?2:3,1);else{const sum=w.reduce((a,[k,t])=>a+Math.min(t,z[k]),0),to=w.reduce((a,[,t])=>a+t,0);add("via:"+v,(nz=>w.length>1&&w[0][1]===w[1][1]?`${nz(0)} e ${nz(1).toLowerCase()} a taglia ${w[0][1]}`:w.map(([,t],i)=>`${i?nz(i).toLowerCase():nz(i)} a taglia ${t}`).join(" e "))(i=>PG_ZONE[w[i][0]][0].split(" ")[0]),sum,to,sum<to?"Adesso: "+w.map(([k])=>`${PG_ZONE[k][0].split(" ")[0].toLowerCase()} ${z[k]}`).join(", "):"");}}
+  }
+  if(n===6)all(4);
+  return out;
+}
+const evoOk=n=>n<=6&&evoReq(n).every(o=>o.ok);
+const pgPend=()=>{const n=pgOf().s+1;return n<=PG_ART&&evoOk(n);};
+/* obiettivi raggiunti da una registrazione all'altra */
+function obNew(){const P=pgOf(),n=P.s+1,k=evoReq(n).filter(o=>o.ok),had=P.ob&&P.ob.n===n?P.ob.k:null;P.ob={n,k:k.map(o=>o.k)};return had?k.filter(o=>!had.includes(o.k)):[];}
+const obItems=()=>{const a=obNew().map(o=>`<li class="ko-med"><i aria-hidden="true">◆</i> Obiettivo raggiunto: <b>${esc(o.t)}</b></li>`);if(a.length&&pgPend())a.push(`<li class="ko-lv">Il tuo lottatore può evolversi: aprilo dal menu</li>`);return a;};
 /* ---------- Lottatore disegnato (base e quattro stadi generati con Gemini, puliti e allineati): il telefono compone il corpo zona per zona ---------- */
 const PG_EVO=false; /* evoluzioni animali: nascoste finché non hanno i nuovi disegni; calcoli e stato restano */
 const PB_W=120,PB_H=215;
@@ -2199,9 +2257,9 @@ function pbDraw(o){
 let pgSee=null,pgBack=false,pgT=0,pgF=0,pgQ=0;const pgCache=new Map();
 function pgSprite(o){const k=JSON.stringify(o);let r=pgCache.get(k);if(!r){r=pbDraw(o);if(pgCache.size>40)pgCache.delete(pgCache.keys().next().value);pgCache.set(k,r);}return r;}
 function pgShade(im,c){const d=new Uint8ClampedArray(im.data.length);for(let i=0;i<d.length;i+=4)if(im.data[i+3]){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;}return new ImageData(d,im.width,im.height);}
-function pgPut(c,im,w,hh){const r=window.devicePixelRatio||1,k=Math.max(1,Math.floor((hh?hh/PG_H:w/PG_W)*r));if(c.width!==PG_W){c.width=PG_W;c.height=PG_H;}c.style.width=PG_W*k/r+"px";c.style.height=PG_H*k/r+"px";c.getContext("2d").putImageData(im,0,0);}
+function pgPut(c,im,w,hh){const r=window.devicePixelRatio||1,IW=im.width,IH=im.height,k=Math.max(1,Math.floor((hh?hh/IH:w/IW)*r));if(c.width!==IW||c.height!==IH){c.width=IW;c.height=IH;}c.style.width=IW*k/r+"px";c.style.height=IH*k/r+"px";c.getContext("2d").putImageData(im,0,0);}
 function pgOpt(x){const P=pgOf(),C=pgCalc(),q={};for(const k in C.z)q[k]=pgSee&&pgSee.z&&pgSee.z[k]||Math.max(P.sz&&P.sz[k]||1,pgSize(C.z[k]));return{q,sk:P.look.sk,hc:P.look.hc,...x};}
-const pgBack0=()=>{const v=pgCalc().top;return pgSee&&pgSee.sc||(pgStage(xpCalc().lv.L)>=3&&v?PG_VIE[v].sc:"sera");};
+const pgBack0=()=>{const v=pgCalc().top;return pgSee&&pgSee.sc||(xpCalc().lv.L>=10&&v?PG_VIE[v].sc:"sera");};
 const pgCur=()=>{const s=pgSee?pgSee.s:pgOf().s;return{s,v:s<3?null:pgSee&&pgSee.v||pgVia(s)};};
 /* scena, ombra, aura, lottatore e aria: tutto su un'unica griglia di pixel */
 const pgBg=new Map();let pgHit=[],pgSpin=[];
@@ -2213,6 +2271,8 @@ function pgStageDraw(c,im,t,f,sx){
   for(let y=-5;y<=5;y++)for(let x=-62;x<=62;x++)if(x*x/3844+y*y/27<1)set(cx+x,oy+PB_H-5+y,sh);
   pgFx(t,f,W,H,(x,y,q)=>set(x,y,pbRgb(q)));
   const hw=Math.max(1,Math.round(60*(sx||1)));for(let y=0;y<PB_H;y++)for(let u=-hw;u<hw;u++){const x=sx?Math.min(PB_W-1,Math.floor(60+(u+.5)*60/hw)):u+60,i=(y*PB_W+x)*4;if(im.data[i+3])set(cx+u,oy+y,[im.data[i],im.data[i+1],im.data[i+2]]);}
+  if((pgSee&&pgSee.s||pgOf().s)>=2&&!sx){const o=(x,y)=>x>=0&&y>=0&&x<PB_W&&y<PB_H&&im.data[(y*PB_W+x)*4+3]>0; /* Sfidante: contorno di luce che scorre */
+    for(let y=-1;y<PB_H-4;y++)for(let x=-1;x<=PB_W;x++)if(!o(x,y)&&(o(x+1,y)||o(x-1,y)||o(x,y+1)||o(x,y-1))){const q=(y+x+PB_H*4-f*5)%36;set(cx-60+x,oy+y,q<5?[255,255,255]:[255,208,0]);}}
   if(c.width!==W||c.height!==H){c.width=W;c.height=H;}c.style.width=W*k/r+"px";c.style.height=H*k/r+"px";c.getContext("2d").putImageData(new ImageData(d,W,H),0,0);
 }
 function pgTick(){
@@ -2227,18 +2287,22 @@ function renderPg(){
   pgTir=!pgSee&&sc<75;
   $("#pg-lv").textContent="LV "+L;$("#pg-pv").hidden=!pgSee;
   $("#pg-n").textContent=curProf().name;$("#pg-c").setAttribute("aria-label","Il tuo lottatore. "+Object.keys(PG_ZONE).map(k=>`${PG_ZONE[k][0]} taglia ${now[k]}`).join(", "));
-  $("#pg-m").textContent=pgSee?"È un'anteprima: tocca ✕ per tornare al tuo.":sc>=85?"Oggi è carico, come te.":sc>=75?"Oggi è un po' provato, come te.":"Oggi è stanco, come te: si riprende con il riposo.";
+  $("#pg-m").textContent=(pgSee?"":pgName(P.s,P.s>=3?pgVia(P.s):null,false)+". ")+(pgSee?"È un'anteprima: tocca ✕ per tornare al tuo.":sc>=85?"Oggi è carico, come te.":sc>=75?"Oggi è un po' provato, come te.":"Oggi è stanco, come te: si riprende con il riposo.");
   $("#pg-ev").hidden=!pgPend()||!!pgSee;
   /* zona per zona, dalla taglia più alta; la barra sotto il lottatore mostra la prossima a crescere */
   const zq=Object.keys(PG_ZONE).map(k=>{const q=pgSize(C.z[k]),a=PG_SZ[q-1],b=PG_SZ[q]||1;return{k,q,z:C.z[k],pc:q>3?100:Math.max(0,Math.round((C.z[k]-a)/(b-a)*100))};}),
     nx=zq.filter(o=>o.q<4&&o.pc>0).sort((a,b)=>b.pc-a.pc)[0];
   $("#pg-nx").innerHTML=pgSee?"":nx?`<div class="xpbar" role="img" aria-label="Prossima crescita, ${PG_ZONE[nx.k][0]}: ${nx.pc}%"><i style="width:${Math.max(2,nx.pc)}%"></i></div><p>Prossima crescita: <b>${PG_ZONE[nx.k][0]}</b>, verso la taglia ${nx.q+1}.</p>`:zq.every(o=>o.q>3)?"<p>Tutte le zone sono alla taglia massima.</p>":"<p>Registra una seduta: cresce la zona che alleni.</p>";
   $("#pg-st").innerHTML=C.stat.map(a=>{const w=pgStNote(a);return`<div class="pgr"><b>${a.n}</b><output>${a.v}</output><div class="bar" aria-hidden="true">${a.v<a.max?`<s style="left:${a.v}%;width:${a.max-a.v}%"></s>`:""}<i style="width:${Math.max(2,a.v)}%;--c:var(--blue)"></i></div><small>${esc(a.t)}</small>${w?`<small class="pgw">${esc(w)}</small>`:""}</div>`;}).join("");
+  /* prossima evoluzione: obiettivi uno per uno */
+  {const n=P.s+1,q=evoReq(n),v=C.top||"drago",ok=q.filter(o=>o.ok).length;
+    $("#pg-obl").innerHTML=n>6?"<p>Hai raggiunto l'ultimo stadio.</p>":`<p class="obh"><span>Prossimo stadio: <b>${esc(pgName(n,n>=3?v:null,false))}</b></span><output>${ok} su ${q.length}</output></p>${n>=3?`<p class="mut">La via la decide ciò che alleni di più negli ultimi 60 giorni: ora è quella del ${PG_VIE[v].n}.</p>`:""}<ul class="obl">${q.map(o=>`<li class="${o.ok?"ok":""}"><i aria-hidden="true">${o.ok?"✓":""}</i><b>${esc(o.t)}${o.ok?'<span class="vh"> (raggiunto)</span>':""}</b>${o.ok?"":`<output>${o.val} su ${o.to}</output><span class="obb" aria-hidden="true"><u style="width:${Math.max(3,Math.round(o.val/o.to*100))}%"></u></span>${o.d?`<small>${esc(o.d)}</small>`:""}`}</li>`).join("")}</ul>${ok===q.length?(n<=PG_ART?"<p><b>Tutto fatto:</b> premi Evolvi sotto il tuo lottatore.</p>":"<p><b>Tutto fatto.</b> Manca solo il disegno del nuovo aspetto: appena c'è, si evolve.</p>"):n>PG_ART?`<p class="mut">Il nuovo aspetto è ancora da disegnare.</p>`:""}`;
+    $("#pg-obs").innerHTML=PG_LV.map((l,i)=>`<li><b>${esc(pgName(i+1,i>1?v:null,false))}</b>: ${i?`dal livello ${l}, più gli obiettivi`:"si parte da qui"}${i===P.s-1?" · <b>sei qui</b>":""}</li>`).join("");}
   $("#pg-how").textContent=`Le statistiche salgono con gli allenamenti. Se ti fermi a lungo calano piano: Forza dopo 6 settimane, Costanza dopo 4 cicli, ${hasHiit(plan)?"Fiato e Recupero":"Recupero"} dopo 4 settimane. Non scendono mai sotto il 70% del tuo massimo e risalgono in fretta quando riprendi.`;
   $("#pg-z").innerHTML=zq.slice().sort((a,b)=>b.z-a.z).map(({k,q,pc})=>`<div class="pgr"><b>${PG_ZONE[k][0]}</b><output class="sm">Taglia ${q} di 4</output><div class="bar tg" aria-hidden="true">${[1,2,3,4].map(i=>`<u style="--q:${i<q||q>3?100:i===q?Math.max(6,pc):0}%"></u>`).join("")}</div></div>`).join("");
   /* solo nella versione di prova: ogni zona a ogni taglia */
   const lab=$("#pg-lab"),pv=!!(APP&&APP.ch==="prova");lab.hidden=!pv;$("#pg-evp").hidden=!pv;$("#pg-evh").textContent="Prova le taglie";
-  if(pv){const al=[1,2,3,4].find(q=>pgSee&&Object.keys(PG_ZONE).every(k=>now[k]===q)),cs=pgBack0();lab.innerHTML=`<p><b>Solo nella versione di prova.</b> Tocca una zona per farla crescere, il tuo lottatore vero non cambia.</p><div class="pgo">${Object.keys(PG_ZONE).map(k=>`<button data-a="pg-lab" data-z="${k}" aria-label="${PG_ZONE[k][0]}, taglia ${now[k]}: passa alla successiva">${PG_ZONE[k][0].split(" ")[0]} <b>${now[k]}</b></button>`).join("")}</div><div class="pgo" role="group" aria-label="Tutto il corpo">${[1,2,3,4].map(q=>`<button data-a="pg-lab" data-q="${q}" aria-pressed="${al===q}">Tutto ${q}</button>`).join("")}</div><div class="pgo" role="group" aria-label="Sfondo">${Object.keys(PG_SC).map(k=>`<button data-a="pg-lab" data-c="${k}" aria-pressed="${cs===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div>`;}
+  if(pv){const al=[1,2,3,4].find(q=>pgSee&&Object.keys(PG_ZONE).every(k=>now[k]===q)),cs=pgBack0();lab.innerHTML=`<p><b>Solo nella versione di prova.</b> Tocca una zona per farla crescere, il tuo lottatore vero non cambia.</p><div class="pgo">${Object.keys(PG_ZONE).map(k=>`<button data-a="pg-lab" data-z="${k}" aria-label="${PG_ZONE[k][0]}, taglia ${now[k]}: passa alla successiva">${PG_ZONE[k][0].split(" ")[0]} <b>${now[k]}</b></button>`).join("")}</div><div class="pgo" role="group" aria-label="Tutto il corpo">${[1,2,3,4].map(q=>`<button data-a="pg-lab" data-q="${q}" aria-pressed="${al===q}">Tutto ${q}</button>`).join("")}</div><div class="pgo" role="group" aria-label="Stadio">${["Recluta","Sfidante"].map((n,i)=>`<button data-a="pg-lab" data-s="${i+1}" aria-pressed="${(pgSee&&pgSee.s||P.s)===i+1}">${n}</button>`).join("")}</div><div class="pgo" role="group" aria-label="Sfondo">${Object.keys(PG_SC).map(k=>`<button data-a="pg-lab" data-c="${k}" aria-pressed="${cs===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div>`;}
   const l=P.look,op=(k,t,arr)=>`<h3>${t}</h3><div class="pgo" role="group" aria-label="${t}">${arr.map(([n,c],i)=>`<button data-a="pg-look" data-k="${k}" data-n="${i}" aria-pressed="${l[k]===i}" class="sw2" style="--k:${c}" aria-label="${n}"></button>`).join("")}</div>`;
   $("#pg-lkb").innerHTML=op("sk","Pelle",PG_SKIN.map((x,i)=>["Pelle "+(i+1),i?x[3]:"#f6c192"]))+op("hc","Colore dei capelli",PB_HC.map(x=>[x[0],x[3]]))+`<p class="mut">Le tre ciocche blu, rossa e gialla sono il segno di Sendō e non cambiano.</p>`;
   pgTick();
@@ -2248,9 +2312,9 @@ let evoT=[];
 function evoGo(){
   if(!pgPend())return;const P=pgOf(),a=P.s,va=pgVia(a),b=a+1,vb=b>=3?(pgCalc().top||pgVia(a)||"drago"):null;
   P.s=b;if(vb)P.via[b]=vb;pgSee=null;pgBack=false;saveState();pgBadge();
-  const e=$("#evo"),c=$("#evo-c"),w=Math.min(300,innerWidth-40,(innerHeight-250)*PG_W/PG_H),A=pgSprite(pgOpt(a,va,{})),B=pgSprite(pgOpt(b,vb,{})),wh=[255,255,255],V=vb&&PG_VIE[vb];
+  const e=$("#evo"),c=$("#evo-c"),w=Math.min(300,innerWidth-40,(innerHeight-250)*PB_W/PB_H),A=pgSprite(pgOpt({})),B=A,wh=[255,255,255],V=vb&&PG_VIE[vb];
   e.style.setProperty("--e1",V?V.cl[2]:"#2f60d6");e.style.setProperty("--e0",V?V.cl[1]:"#12296e");
-  $("#evo-t").textContent=pgName(b,vb,P.look.b===1);$("#evo-d").textContent=b===3?`Hai allenato soprattutto ${vb==="drago"?"tutto in equilibrio":PG_WHAT[vb]}: ora segue la via del ${V.n}.`:b>3&&vb!==va?`Ha cambiato via: ora segue quella del ${V.n}.`:"Il tuo lottatore si è evoluto.";
+  $("#evo-t").textContent=pgName(b,vb,P.look.b===1);$("#evo-d").textContent=b===3?`Hai allenato soprattutto ${vb==="drago"?"tutto in equilibrio":PG_WHAT[vb]}: ora segue la via del ${V.n}.`:b>3&&vb!==va?`Ha cambiato via: ora segue quella del ${V.n}.`:b===2?"Hai dimostrato di fare sul serio: da oggi combatti da Sfidante.":"Il tuo lottatore si è evoluto.";
   if(b===3&&vb==="drago")$("#evo-d").textContent="Hai allenato tutto in equilibrio: ora segue la via del Drago.";
   evoT.forEach(clearTimeout);evoT=[];e.className="evo";e.hidden=false;pgPut(c,A,w);
   const fin=()=>{e.className="evo fin";pgPut(c,B,w);e.dataset.ok="1";play("evo2");buzz([60,40,140]);};
@@ -2374,7 +2438,7 @@ function medalStats(){
   const days=[...new Set((st.checks||[]).map(c=>c.d))].sort(),toN=d=>{const[a,b,c]=d.split("-").map(Number);return Date.UTC(a,b-1,c)/864e5;};
   let run=0,prev=null;for(const d of days){const n=toN(d);run=prev!==null&&n-prev===1?run+1:1;prev=n;x.streak=Math.max(x.streak,run);}
   const today=dayKey(Date.now()),trained=new Set(P.map(l=>dayKey(l.t)));
-  x.rest=new Set((st.checks||[]).filter(c=>c.rest&&c.d<today&&!trained.has(c.d)).map(c=>c.d)).size;
+  x.rest=new Set((st.checks||[]).filter(c=>c.rest&&c.d<today&&!trained.has(c.d)).map(c=>c.d)).size+ckOld().ra;
   return x;
 }
 function medalNext(ms){return(ms||medalState()).filter(m=>!m.ok).sort((a,b)=>b.val/b.t-a.val/a.t||(a.t-a.val)-(b.t-b.val))[0];}
@@ -2411,12 +2475,12 @@ function xpCalc(){
   parts.medaglie=medalState().filter(m=>m.ok).reduce((a,m)=>a+(m.xp||0),0);
   const byDay={};for(const c of (st.checks||[]))byDay[c.d]=c;
   const days=Object.keys(byDay).sort(),today=dayKey(Date.now()),trained=new Set(logs.filter(l=>l.kind==="plan"||l.kind==="hiit").map(l=>dayKey(l.t)));
-  parts.controllo=days.length*XP.check;
-  parts.sonno=days.filter(d=>(+byDay[d].sleep||0)>=7).length*XP.sleep;
-  parts.riposo=days.filter(d=>d<today&&!trained.has(d)).reduce((a,d)=>a+(byDay[d].rest?XP.restAdv:XP.rest),0);
+  const ck=ckOld();parts.controllo=(days.length+ck.n)*XP.check;
+  parts.sonno=(days.filter(d=>(+byDay[d].sleep||0)>=7).length+ck.s)*XP.sleep;
+  parts.riposo=days.filter(d=>d<today&&!trained.has(d)).reduce((a,d)=>a+(byDay[d].rest?XP.restAdv:XP.rest),ck.ra*XP.restAdv+ck.ro*XP.rest);
   const toN=d=>{const[a,b,c]=d.split("-").map(Number);return Date.UTC(a,b-1,c)/864e5;};
   let run=0,prev=null;const runs=[];for(const d of days){const n=toN(d);if(prev!==null&&n-prev===1)run++;else{if(run)runs.push(run);run=1;}prev=n;}if(run)runs.push(run);
-  parts.costanza=runs.reduce((a,r)=>a+Math.floor(r/7)*XP.streak7,0);
+  parts.costanza=runs.reduce((a,r)=>a+Math.floor(r/7)*XP.streak7,ck.w*XP.streak7);
   const ids=plan.sessions.map(s=>s.id);let cyc=0;
   if(ids.length)cyc=cycList().filter(c=>{const got=new Set(P.filter(q=>q.t>=c.s&&q.t<c.e).map(q=>q.sid));return ids.every(i=>got.has(i));}).length;
   parts.cicli=cyc*XP.cycle;
@@ -2438,7 +2502,7 @@ function gameSync(){
     if(msg)setTimeout(()=>note(msg),1200);}
   if(nw.length||lc.up){saveState();showKO({title:lc.up?"LEVEL UP!":"MEDAGLIA!",soft:lc.up?"Livello su!":"Medaglia!",head:lc.up?`Livello ${lc.up[1]}`:(nw.length>1?`${nw.length} nuove medaglie`:"Nuova medaglia"),items:[...(lc.up?[lvItem(lc.up)]:[]),...medalItems(nw)],sound:lc.up?"lvup":"medal",extra:lc.up&&nw.length?["medal"]:[],after:""});}
 }
-const lvItem=up=>`<li class="ko-lv">LEVEL UP! Ora sei al livello <b>${up[1]}</b></li>`+(PG_EVO&&pgStage(up[1])>pgOf().s?`<li class="ko-lv">Il tuo lottatore può evolversi: aprilo dal menu</li>`:"");
+const lvItem=up=>`<li class="ko-lv">LEVEL UP! Ora sei al livello <b>${up[1]}</b></li>`;
 function liveXP(){let x=0;for(const e of lg.ex){if(!Array.isArray(e.sets))continue;const c=e.sets.length;e.sets.filter(y=>y.done).forEach((y,q)=>{x+=setXP(y.rir)*(q<c?1:XP.extra);});}return Math.round(x);}
 const XP_LBL={serie:"Serie",consigliata:"Seduta consigliata",hiit:"HIIT",record:"Record",medaglie:"Medaglie",controllo:"Controllo di Oggi",sonno:"Sonno di 7 ore o più",riposo:"Riposo",costanza:"Costanza",cicli:"Cicli completi"};
 function renderXP(){
@@ -2726,7 +2790,7 @@ async function saveLogNow(){
       if(fr){log.ctx.sc=systemic(chk,logs,T).score;log.ctx.sl=Math.round(((+st.check.sleep||0)+(+st.check.nap||0)/60)*100)/100;log.ctx.st=+st.check.stress||1;}}
   }
   const xb=xpCalc().total;
-  if(!pgOf().sz)pgGrow();
+  if(!pgOf().sz)pgGrow();obNew();
   logs.push(log);sortLogs();
   const md=newMedals();clearLive();const X=xpCalc(),lc=lvCheck(),gr=growItems(log.id);
   await saveLog(log);await saveState();
@@ -3053,7 +3117,7 @@ document.addEventListener("click",async ev=>{
     case"hiit-more":hiitOpen=!hiitOpen;renderOggi();break;
     case"mu-more":muOpen=!muOpen;renderOggi();break;
     case"chk-save":{chk.wakeT=lastOcc(chk.wake,Date.now());keepChk();domsLearn(Date.now(),null,new Set(domsAsk(Date.now()).filter(a=>a.follow&&!(chk.doms&&chk.doms[a.m]!=null)).map(a=>a.m)));chk.prev=prevSleep(Date.now());const sys=systemic(chk,logs,Date.now());st.check={...clone(chk),t:Date.now(),score:sys.score};chkOpen=false;
-      const Rc=recommend(Date.now()),dk=dayKey(Date.now());st.checks=(st.checks||[]).filter(c=>c.d!==dk);const xb=xpCalc().total;st.checks.push({d:dk,rest:Rc.pick===-1,sleep:(+chk.sleep||0)+(+chk.nap||0)/60,stress:+chk.stress||1});if(st.checks.length>200)st.checks=st.checks.slice(-200);
+      const Rc=recommend(Date.now()),dk=dayKey(Date.now());st.checks=(st.checks||[]).filter(c=>c.d!==dk);const xb=xpCalc().total;st.checks.push({d:dk,rest:Rc.pick===-1,sleep:(+chk.sleep||0)+(+chk.nap||0)/60,stress:+chk.stress||1});ckTrim();
       const md=newMedals(),lc=lvCheck(),dx=xpCalc().total-xb;await saveState();note(`Controllo salvato: prontezza ${sys.score}.${dx>0?` +${dx} XP.`:""}`);renderOggi();
       if((md.nw||[]).length||lc.up)showKO({title:lc.up?"LEVEL UP!":"MEDAGLIA!",soft:lc.up?"Livello su!":"Medaglia!",head:lc.up?`Livello ${lc.up[1]}`:((md.nw||[]).length>1?`${md.nw.length} nuove medaglie`:"Nuova medaglia"),items:[...(lc.up?[lvItem(lc.up)]:[]),...medalItems(md.nw||[])],sound:lc.up?"lvup":"medal",after:""});
       break;}
@@ -3075,7 +3139,7 @@ document.addEventListener("click",async ev=>{
     case"pg-evo":evoGo();break;
     case"evo-x":evoEnd();break;
     case"pg-see":{const n=+b.dataset.s,P=pgOf();if(n>P.s){note(`Si scopre al livello ${PG_LV[n-1]}.`);break;}pgSee=n===P.s||(pgSee&&pgSee.s===n)?null:{s:n};renderPg();if(pgSee)$("#pg-p").scrollIntoView({block:"start",behavior:"smooth"});break;}
-    case"pg-lab":{const n=pgOpt({}).q,g=pgSee||{};if(b.dataset.c)pgSee={z:n,sc:b.dataset.c};else{if(b.dataset.q)for(const k in n)n[k]=+b.dataset.q;else n[b.dataset.z]=n[b.dataset.z]%4+1;pgSee={z:n,sc:g.sc};}renderPg();$("#pg-ar").getBoundingClientRect().bottom<220&&$("#pg-p").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});break;}
+    case"pg-lab":{const n=pgOpt({}).q,g=pgSee||{};if(b.dataset.c)pgSee={z:n,sc:b.dataset.c,s:g.s};else if(b.dataset.s)pgSee={z:n,sc:g.sc,s:+b.dataset.s};else{if(b.dataset.q)for(const k in n)n[k]=+b.dataset.q;else n[b.dataset.z]=n[b.dataset.z]%4+1;pgSee={z:n,sc:g.sc,s:g.s};}renderPg();$("#pg-ar").getBoundingClientRect().bottom<220&&$("#pg-p").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});break;}
     case"pg-look":{pgOf().look[b.dataset.k]=+b.dataset.n;saveState();renderPg();break;}
     case"go-start":{const id=b.dataset.id;play("coin");buzz(30);if(!liveHas()&&lg.sel!==id&&plan.sessions.some(s=>s.id===id)){lgAsk=null;lg.sel=id;buildLg();liveSave(true);}
       setHash("registra");go("registra");roundGo(logs.filter(l=>l.kind==="plan").length+1);break;}
