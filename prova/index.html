@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.24.5", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.24.6", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -569,7 +569,8 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
       <li>Gli allenamenti decidono il corpo. Ogni zona ha 4 taglie e cresce quando la alleni: le prime serie contano di più, quelle oltre sempre meno. All'inizio si cresce in fretta, poi più piano.</li>
       <li>Dalla taglia 1 alla 2 soprattutto si definisce, dalla 3 in poi si vede la massa.</li>
       <li>Dal livello 10 lo sfondo segue ciò che hai allenato di più negli ultimi 60 giorni.</li>
-      <li>Non torna mai indietro se ti fermi. Quando sei stanco lo è anche lui, e si riprende con il riposo.</li>
+      <li>Il corpo non torna mai indietro se ti fermi. Quando sei stanco lo è anche lui, e si riprende con il riposo.</li>
+      <li id="pg-how"></li>
     </ul></details>
   </div>
   <details class="panel" id="pg-lk"><summary><h2>Aspetto</h2></summary><div id="pg-lkb"></div></details>
@@ -1123,6 +1124,10 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .pgr>b{font-size:15px}
 .pgr>output{font:400 14px/1 "Press Start 2P",monospace;text-align:right}
 .pgr .bar{grid-column:1/-1;height:14px}
+.pgr .bar{position:relative}
+.pgr .bar s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--yel) 0 4px,#0000 4px 8px);opacity:.75}
+.pgr .bar s+i{position:relative}
+.pgr small.pgw{color:var(--ink);font-weight:700}
 .pgr small{grid-column:1/-1;font-size:13px;color:var(--mut);line-height:1.35}
 #pg-z .pgr{padding:6px 0}
 .pgev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -1384,7 +1389,7 @@ let kMigPending=false;
 const newState=()=>({kMig:2,k:{...K0},exp:{},last:{},check:{t:0,sleep:7,wake:"07:00",bed:"",auto:false,stress:1,nap:0,doms:{},score:null}});
 const PG_KEYS=["gorilla","toro","leone","lupo","drago"];
 function pgFix(p){p=p||{};const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0)),via={};for(const k of [3,4,5,6])if(p.via&&PG_KEYS.includes(p.via[k]))via[k]=p.via[k];const l=p.look||{};
-  return{s:Math.max(1,n(p.s,6)),via,look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
+  return{s:Math.max(1,n(p.s,6)),via,look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
 const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-200)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
 
 /* Catalogo esercizi: [gruppo, nome, muscoli [chiave, quota, allungamento], multiarticolare pesante] */
@@ -1537,8 +1542,8 @@ const CYC_MIN=5,CYC_MAX=28,cycOf=pl=>Math.max(CYC_MIN,Math.min(CYC_MAX,parseInt(
 const dDiff=(a,b)=>Math.round((new Date(b).setHours(0,0,0,0)-new Date(a).setHours(0,0,0,0))/864e5);
 const d0=t=>new Date(t).setHours(0,0,0,0),addD=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.getTime();};
 /* cicli: ognuno parte dal giorno in cui fai la seduta 1 e dura esattamente C giorni; una seduta 1 dentro un ciclo in corso non lo fa ripartire */
-function cycList(T=Infinity){const C=cycOf(plan),s1=plan.sessions[0]&&plan.sessions[0].id,out=[];if(!s1)return out;let end=-Infinity;
-  for(const l of logs){if(l.kind!=="plan"||l.sid!==s1||l.t>T)continue;const s=d0(l.t);if(s>=end){end=addD(s,C);out.push({s,e:end,i:out.length});}}return out;}
+function cycList(T=Infinity,logs_=logs){const C=cycOf(plan),s1=plan.sessions[0]&&plan.sessions[0].id,out=[];if(!s1)return out;let end=-Infinity;
+  for(const l of logs_){if(l.kind!=="plan"||l.sid!==s1||l.t>T)continue;const s=d0(l.t);if(s>=end){end=addD(s,C);out.push({s,e:end,i:out.length});}}return out;}
 function cycNow(T){const cy=cycList(T),c=cy[cy.length-1];return c&&d0(T)<c.e?c:null;}
 const DAYW=["dom","lun","mar","mer","gio","ven","sab"],dayTxt=t=>{const d=new Date(t);return`${DAYW[d.getDay()]} ${d.getDate()} ${["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"][d.getMonth()]}`;};
 const inDays=d=>d<=0?"oggi":d===1?"domani":`tra ${d} giorni`;
@@ -2085,13 +2090,38 @@ const PG_SPL={gorilla:["dorsali","centro","delt_post","bicipiti"],toro:["quad","
 const PG_WHAT={gorilla:"schiena e bicipiti",toro:"gambe e polpacci",leone:"petto, spalle, tricipiti",lupo:"HIIT",drago:"tutto in equilibrio"};
 const pgOf=()=>{if(!st.pg)st.pg=pgFix({});return st.pg;};
 let pgMemo=null;
+/* ---------- Statistiche: salgono con gli allenamenti, calano piano dopo una lunga pausa ----------
+   g = giorni di tolleranza (cicli per Costanza), f = quanto perde al giorno dopo, r = quanto riprende ogni volta. Mai sotto PS_MIN del massimo */
+const PS_MIN=.7,PS={forza:{g:42,f:.0025,r:.03,s:"Una seduta coi pesi lo ferma"},fiato:{g:28,f:.004,r:.06,s:"Un HIIT lo ferma"},recupero:{g:28,f:.004,r:.03,s:"Una notte da 7 ore o un riposo rispettato lo ferma"},costanza:{g:4,f:.0025,r:.1,s:"Un ciclo completo lo ferma"}};
+function pgForm(ev,T,p){
+  const D=24*H;let f=1,l=null;const giu=d=>{if(d>0)f=Math.max(PS_MIN,f-d*p.f);};
+  for(const t of ev.filter(t=>t<=T).sort((a,b)=>a-b)){if(l!==null){giu((t-l)/D-p.g);f=Math.min(1,f+p.r);}l=t;}
+  if(l===null)return{f:1,left:null,off:false};const d=(T-l)/D-p.g;giu(d);return{f,left:Math.max(0,Math.ceil(-d)),off:d>0};
+}
+function pgStat(L,T,keep){
+  const P=pgOf(),C=cycOf(plan),pl=L.filter(l=>l.kind==="plan"&&l.t<=T),hi=L.filter(l=>l.kind==="hiit"&&l.t<=T),first={},best={};
+  for(const l of pl)for(const e of (l.ex||[])){const top=topSet(exSets(e)),k=e.key||exKey(e.n);if(top){if(!first[k])first[k]=top.e1;best[k]=Math.max(best[k]||0,top.e1);}}
+  const g=Object.keys(best).map(k=>Math.min(1,best[k]/first[k]-1)).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0)/5;
+  const byD={};for(const c of (st.checks||[]))byD[c.d]=c;const td=dayKey(T),trn=new Set(L.map(l=>dayKey(l.t))),toT=d=>{const[a,b,c]=d.split("-").map(Number);return new Date(a,b-1,c,12).getTime();};
+  const ns=Object.values(byD).filter(c=>(+c.sleep||0)>=7),rs=Object.values(byD).filter(c=>c.rest&&c.d<td&&!trn.has(c.d)),rn=Math.max(P.rn||0,ns.length+rs.length);
+  /* ciclo completato = momento della seduta che lo chiude; quelli già presi restano anche se cambi scheda, finché la seduta esiste */
+  const ids=plan.sessions.map(x=>x.id),has=new Set(pl.map(l=>l.t)),cy=(P.cy||[]).filter(t=>has.has(t));
+  if(ids.length)for(const c of cycList(T,L)){const q=ids.map(i=>pl.find(l=>l.sid===i&&l.t>=c.s&&l.t<c.e));if(q.every(Boolean)){const t=Math.max(...q.map(l=>l.t));if(!cy.some(x=>Math.abs(x-t)<C*.6*24*H))cy.push(t);}}
+  cy.sort((a,b)=>a-b);if(keep){P.rn=rn;P.cy=cy.slice(-400);}
+  const mk=(k,n,x,ev,t)=>{const p=k==="costanza"?{...PS[k],g:PS[k].g*C}:PS[k],o=pgForm(ev,T,p),raw=99*(1-Math.exp(-x)),max=Math.min(99,Math.round(raw));return{k,n,v:Math.round(max*o.f),x:raw*o.f,max,off:o.off,left:o.left,stop:p.s,t};};
+  const pn=pl.length,out=[mk("forza","Forza",Math.max(0,g)/.6+pn/200,pl.map(l=>l.t),pn?`${pn} ${pn===1?"seduta":"sedute"} coi pesi${g>.005?`, +${nf(g*100,0)}% di massimale stimato`:""}`:"Sale con le sedute coi pesi e quando migliori")];
+  if(hasHiit(plan))out.push(mk("fiato","Fiato",hi.length/60,hi.map(l=>l.t),hi.length?`${hi.length} HIIT ${hi.length===1?"registrato":"registrati"}`:"Sale con gli HIIT"));
+  out.push(mk("recupero","Recupero",rn/150,[...ns,...rs].map(c=>toT(c.d)),rn?`${rn} tra notti da 7 ore e riposi rispettati`:"Sale con 7 ore di sonno e con i riposi rispettati"),
+    mk("costanza","Costanza",cy.length*C/220,cy,cy.length?`${cy.length} ${cy.length===1?"ciclo completato":"cicli completati"}`:"Sale quando completi un ciclo"));
+  return out;
+}
+const pgStNote=a=>!a.max?"":a.off&&a.v<a.max?`In calo, eri a ${a.max}. ${a.stop}.`:a.v<a.max?`In risalita verso il tuo massimo, ${a.max}.`:a.left!==null&&a.left<=7?`Comincia a calare ${inDays(a.left)}. ${a.stop.replace("lo ferma","lo evita")}.`:"";
 function pgCalc(){
   const sig=xpCalc().sig;if(pgMemo&&pgMemo.sig===sig)return pgMemo;
-  const T=Date.now(),pt={},first={},best={},z={},pm={};for(const s of plan.sessions)for(const e of s.ex)pm[exKey(e.n)]=e.mu.filter(m=>m[1]>=1).map(m=>m[0]);const dmOf=e=>e.dm||pm[e.key||exKey(e.n)]||[];for(const k in PG_ZONE)pt[k]=0;let hi=0;
+  const T=Date.now(),pt={},z={},pm={};for(const s of plan.sessions)for(const e of s.ex)pm[exKey(e.n)]=e.mu.filter(m=>m[1]>=1).map(m=>m[0]);const dmOf=e=>e.dm||pm[e.key||exKey(e.n)]||[];for(const k in PG_ZONE)pt[k]=0;
   for(const l of logs){
-    if(l.kind==="hiit"){hi++;continue;}if(l.kind!=="plan")continue;
-    const m={};for(const e of (l.ex||[])){for(const k of dmOf(e))m[k]=(m[k]||0)+(e.sets||0);
-      const top=topSet(exSets(e)),k=e.key||exKey(e.n);if(top){if(!first[k])first[k]=top.e1;best[k]=Math.max(best[k]||0,top.e1);}}
+    if(l.kind!=="plan")continue;
+    const m={};for(const e of (l.ex||[])){for(const k of dmOf(e))m[k]=(m[k]||0)+(e.sets||0);}
     for(const k in PG_ZONE){const n=Math.max(0,...PG_ZONE[k][1].map(x=>m[x]||0));if(n)pt[k]+=Math.sqrt(Math.min(12,n));}}
   for(const k in pt)z[k]=1-Math.exp(-pt[k]/45);
   /* via: ultimi 60 giorni, serie di ogni gruppo rispetto a una divisione in tre parti uguali; HIIT rispetto a 2 ogni 5 sedute coi pesi */
@@ -2100,19 +2130,17 @@ function pgCalc(){
   const r={};for(const v in PG_SPL)r[v]=tot?ss[v]/tot*3:0;r.lupo=pl.length?nH/pl.length/.45:nH?2:0;
   const w=[r.gorilla,r.toro,r.leone],bal=tot>0&&Math.max(...w)<=1.3*Math.min(...w)&&(!hasHiit(plan)||r.lupo>=.6)&&r.lupo<=1.3*Math.max(...w);
   const any=tot>0||nH>0,top=!any?null:bal?"drago":Object.keys(r).sort((a,b)=>r[b]-r[a])[0];
-  const gn=Object.keys(best).map(k=>best[k]/first[k]-1).sort((a,b)=>b-a).slice(0,5),g=gn.reduce((a,b)=>a+b,0)/5;
-  const P=pgOf(),byD={};for(const c of (st.checks||[]))byD[c.d]=c;const td=dayKey(T),trn=new Set(logs.map(l=>dayKey(l.t)));
-  P.rn=Math.max(P.rn||0,Object.values(byD).filter(c=>(+c.sleep||0)>=7).length+Object.values(byD).filter(c=>c.rest&&c.d<td&&!trn.has(c.d)).length);
-  const cy=Math.round(xpCalc().parts.cicli/XP.cycle),q=x=>Math.min(99,Math.round(99*(1-Math.exp(-x))));
-  const stat=[["Forza",q(g/.35),g>0?`+${nf(g*100,0)}% di massimale stimato sui tuoi 5 esercizi migliori`:"Sale quando migliori un esercizio"],
-    ["Fiato",q(hi/25),hi?`${hi} HIIT ${hi===1?"registrato":"registrati"}`:"Sale con gli HIIT"],
-    ["Recupero",q(P.rn/50),P.rn?`${P.rn} tra notti da 7 ore e riposi rispettati`:"Sale con 7 ore di sonno e con i riposi rispettati"],
-    ["Costanza",q(cy*cycOf(plan)/75),cy?`${cy} ${cy===1?"ciclo completato":"cicli completati"}`:"Sale quando completi un ciclo"]];
-  pgMemo={sig,z,r,top,stat};return pgMemo;
+  pgMemo={sig,z,r,top,stat:pgStat(logs,T,true)};return pgMemo;
 }
 /* zone che hanno preso una taglia dall'ultima volta */
 function pgGrow(){const P=pgOf(),C=pgCalc(),had=P.sz,now={},up=[];for(const k in C.z){now[k]=Math.max(had&&had[k]||1,pgSize(C.z[k]));if(had&&now[k]>(had[k]||1))up.push([k,now[k]]);}P.sz=now;return up;}
-const growItems=()=>pgGrow().map(([k,q])=>`<li class="ko-med"><i aria-hidden="true">▲</i> Il tuo lottatore cresce: <b>${PG_ZONE[k][0]}</b>, taglia ${q}</li>`);
+/* a fine seduta: statistiche salite grazie a questa registrazione, poi le zone cresciute */
+function statItems(id){
+  const T=Date.now(),a=pgStat(logs.filter(l=>l.id!==id),T),b=pgStat(logs,T),up=b.map(x=>{const y=a.find(q=>q.k===x.k);return[x.n,Math.round((x.x-(y?y.x:0))*10)/10];}).filter(x=>x[1]>0);
+  return up.length?[`<li class="ko-med"><i aria-hidden="true">▲</i> ${up.map(([n,d])=>`<b>${n}</b> +${nf(d,1)}`).join(" · ")}</li>`]:[];
+}
+const growItems=id=>[...statItems(id),...pgZoneItems()];
+const pgZoneItems=()=>pgGrow().map(([k,q])=>`<li class="ko-med"><i aria-hidden="true">▲</i> Il tuo lottatore cresce: <b>${PG_ZONE[k][0]}</b>, taglia ${q}</li>`);
 const PG_ST=["Recluta","Sfidante"];
 function pgName(s,v,f){const n=v?PG_VIE[v].n:"";return s<3?PG_ST[s-1]:s===3?"Allievo del "+n:s===4?"Mezzo "+n:s===5?(f?"Donna ":"Uomo ")+n:n+" leggendario";}
 const pgVia=s=>{const P=pgOf();return s<3?null:P.via[s]||pgCalc().top||"drago";};
@@ -2205,8 +2233,8 @@ function renderPg(){
   const zq=Object.keys(PG_ZONE).map(k=>{const q=pgSize(C.z[k]),a=PG_SZ[q-1],b=PG_SZ[q]||1;return{k,q,z:C.z[k],pc:q>3?100:Math.max(0,Math.round((C.z[k]-a)/(b-a)*100))};}),
     nx=zq.filter(o=>o.q<4&&o.pc>0).sort((a,b)=>b.pc-a.pc)[0];
   $("#pg-nx").innerHTML=pgSee?"":nx?`<div class="xpbar" role="img" aria-label="Prossima crescita, ${PG_ZONE[nx.k][0]}: ${nx.pc}%"><i style="width:${Math.max(2,nx.pc)}%"></i></div><p>Prossima crescita: <b>${PG_ZONE[nx.k][0]}</b>, verso la taglia ${nx.q+1}.</p>`:zq.every(o=>o.q>3)?"<p>Tutte le zone sono alla taglia massima.</p>":"<p>Registra una seduta: cresce la zona che alleni.</p>";
-  const row=(n,q,t)=>`<div class="pgr"><b>${esc(n)}</b><output>${q}</output><div class="bar" aria-hidden="true"><i style="width:${Math.max(2,q)}%;--c:var(--blue)"></i></div>${t?`<small>${esc(t)}</small>`:""}</div>`;
-  $("#pg-st").innerHTML=C.stat.map(a=>row(...a)).join("");
+  $("#pg-st").innerHTML=C.stat.map(a=>{const w=pgStNote(a);return`<div class="pgr"><b>${a.n}</b><output>${a.v}</output><div class="bar" aria-hidden="true">${a.v<a.max?`<s style="left:${a.v}%;width:${a.max-a.v}%"></s>`:""}<i style="width:${Math.max(2,a.v)}%;--c:var(--blue)"></i></div><small>${esc(a.t)}</small>${w?`<small class="pgw">${esc(w)}</small>`:""}</div>`;}).join("");
+  $("#pg-how").textContent=`Le statistiche salgono con gli allenamenti. Se ti fermi a lungo calano piano: Forza dopo 6 settimane, Costanza dopo 4 cicli, ${hasHiit(plan)?"Fiato e Recupero":"Recupero"} dopo 4 settimane. Non scendono mai sotto il 70% del tuo massimo e risalgono in fretta quando riprendi.`;
   $("#pg-z").innerHTML=zq.slice().sort((a,b)=>b.z-a.z).map(({k,q,pc})=>`<div class="pgr"><b>${PG_ZONE[k][0]}</b><output class="sm">Taglia ${q} di 4</output><div class="bar tg" aria-hidden="true">${[1,2,3,4].map(i=>`<u style="--q:${i<q||q>3?100:i===q?Math.max(6,pc):0}%"></u>`).join("")}</div></div>`).join("");
   /* solo nella versione di prova: ogni zona a ogni taglia */
   const lab=$("#pg-lab"),pv=!!(APP&&APP.ch==="prova");lab.hidden=!pv;$("#pg-evp").hidden=!pv;$("#pg-evh").textContent="Prova le taglie";
@@ -2700,7 +2728,7 @@ async function saveLogNow(){
   const xb=xpCalc().total;
   if(!pgOf().sz)pgGrow();
   logs.push(log);sortLogs();
-  const md=newMedals();clearLive();const X=xpCalc(),lc=lvCheck(),gr=growItems();
+  const md=newMedals();clearLive();const X=xpCalc(),lc=lvCheck(),gr=growItems(log.id);
   await saveLog(log);await saveState();
   const cm=log.cal.length?" Taratura: "+log.cal.map(c=>`${LBL[c.k]} ${nf(c.from)} → ${nf(c.to)}`).join(", ")+".":"";
   $("#lg-msg").textContent=`Salvata: ${log.name}, ${fmtT(log.t)}.${cm}`;
