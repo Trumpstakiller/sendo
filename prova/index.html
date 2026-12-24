@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.24.7", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.24.8", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -576,6 +576,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
       <li>Dal livello 10 lo sfondo segue ciò che hai allenato di più negli ultimi 60 giorni.</li>
       <li>Il corpo non torna mai indietro se ti fermi. Quando sei stanco lo è anche lui, e si riprende con il riposo.</li>
       <li id="pg-how"></li>
+      <li id="pg-how2"></li>
     </ul></details>
   </div>
   <details class="panel" id="pg-lk"><summary><h2>Aspetto</h2></summary><div id="pg-lkb"></div></details>
@@ -890,6 +891,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 #lg-prog{margin-top:12px}
 .ko-xp b{font:400 15px/1 "Press Start 2P",monospace;color:var(--blue)}
 .ko-lv{font-weight:700;color:var(--blue)}
+.ko-rst{font-weight:700;color:#b3121f}
 .lvb{font:400 13px/1 "Press Start 2P",monospace;background:var(--ink);color:var(--yel);padding:6px 8px}
 .xpbar{position:relative;height:22px;margin-top:10px;border:3px solid var(--ink);background:#e3e7ff}
 .xpbar i{display:block;height:100%;background:var(--blue)}
@@ -1414,7 +1416,7 @@ const newState=()=>({kMig:2,k:{...K0},exp:{},last:{},check:{t:0,sleep:7,wake:"07
 const PG_KEYS=["gorilla","toro","leone","lupo","drago"];
 function pgFix(p){p=p||{};const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0)),via={};for(const k of [3,4,5,6])if(p.via&&PG_KEYS.includes(p.via[k]))via[k]=p.via[k];const l=p.look||{};
   if(+p.rv!==2){p={...p,s:1};for(const k in via)delete via[k];}
-  return{rv:2,s:Math.max(1,n(p.s,6)),via,...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
+  return{rv:2,s:Math.max(1,n(p.s,6)),via,...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
 const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-600)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(s.ckOld&&typeof s.ckOld==="object"?{ckOld:Object.fromEntries(["n","s","ra","ro","w"].map(k=>[k,Math.max(0,Math.round(+s.ckOld[k])||0)]))}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
 
 /* Catalogo esercizi: [gruppo, nome, muscoli [chiave, quota, allungamento], multiarticolare pesante] */
@@ -2117,7 +2119,7 @@ const pgOf=()=>{if(!st.pg)st.pg=pgFix({});return st.pg;};
 let pgMemo=null;
 /* ---------- Statistiche: salgono con gli allenamenti, calano piano dopo una lunga pausa ----------
    g = giorni di tolleranza (cicli per Costanza), f = quanto perde al giorno dopo, r = quanto riprende ogni volta. Mai sotto PS_MIN del massimo */
-const PS_MIN=.7,PS={forza:{g:42,f:.0025,r:.03,s:"Una seduta coi pesi lo ferma"},fiato:{g:28,f:.004,r:.06,s:"Un HIIT lo ferma"},recupero:{g:28,f:.004,r:.03,s:"Una notte da 7 ore o un riposo rispettato lo ferma"},costanza:{g:4,f:.0025,r:.1,s:"Un ciclo completo lo ferma"}};
+const PS_MIN=.7,PS={fiato:{g:28,f:.004,r:.06,s:"Un HIIT lo ferma"},recupero:{g:28,f:.004,r:.03,s:"Una notte da 7 ore o un riposo rispettato lo ferma"},costanza:{g:4,f:.0025,r:.1,s:"Un ciclo completo lo ferma"}};
 /* i controlli più vecchi di circa un anno escono dal registro, ma restano contati: esperienza, medaglie e Recupero non tornano indietro */
 const CK_MAX=400,ckOld=()=>({n:0,s:0,ra:0,ro:0,w:0,...(st.ckOld||{})});
 function ckTrim(){
@@ -2130,24 +2132,66 @@ function pgForm(ev,T,p){
   for(const t of ev.filter(t=>t<=T).sort((a,b)=>a-b)){if(l!==null){giu((t-l)/D-p.g);f=Math.min(1,f+p.r);}l=t;}
   if(l===null)return{f:1,left:null,off:false};const d=(T-l)/D-p.g;giu(d);return{f,left:Math.max(0,Math.ceil(-d)),off:d>0};
 }
+/* ---------- Forza (1-100): premia le serie a cedimento fatte con costanza e con i muscoli riposati ----------
+   serie valida = peso per RIR × riposo del muscolo; obiettivo del ciclo dalla scheda, con un minimo e un massimo per non premiare né schede vuote né volume inutile */
+const FZ={w:[1,.6,.3],tau:300,top:110,ok:.95,up:3,fall:.0025,g0:42,g1:14,gap:10};
+const fzRir=r=>r>=3?.15:FZ.w[Math.max(0,Math.round(+r||0))],fzRest=p=>p>=75?1:Math.max(0,(p-35)/40);
+function fzTarget(){const C=cycOf(plan),n=plan.sessions.reduce((a,x)=>a+x.ex.reduce((b,e)=>b+(+e.sets||0),0),0);return[Math.max(3*C,Math.min(6*C,.9*n)),C];}
+const fzMemo=new Map();
+function fzPct(l,L,i){ /* recupero dei muscoli all'inizio della seduta: salvato con la seduta, altrimenti ricalcolato */
+  if(l.rp)return l.rp;const key=l.id+"|"+i;let r=fzMemo.get(key);if(r)return r;r={};const pr=L.slice(0,i);
+  for(const e of (l.ex||[]))for(const m of (e.dm||[]))if(!(m in r))r[m]=muscleState(m,pr,st.k[m]??K0[m],l.t).pct;if(fzMemo.size>3000)fzMemo.clear();fzMemo.set(key,r);return r;
+}
+function fzSession(l,L,i){ /* serie valide e serie perse per riposo non rispettato */
+  const rp=fzPct(l,L,i);let v=0,lost=0;
+  for(const e of (l.ex||[])){const q=(e.dm||[]).length?Math.min(...e.dm.map(m=>rp[m]??100)):100,f=fzRest(q),a=Array.isArray(e.sd)?e.sd:[...Array(e.sets||0)].map(()=>({rir:e.rir??(e.fail===false?2:0)}));
+    for(const x of a){const w=fzRir(x.rir);v+=w*f;lost+=w*(1-f);}}
+  return{v,lost};
+}
+function pgForza(L,T,keep){
+  const P=pgOf(),D=24*H,[tv,tc]=fzTarget();let tg=(P.tg||[]).slice();const lt=tg[tg.length-1];
+  /* se la scheda cambia, il passato resta misurato con l'obiettivo di allora */
+  if(!lt)tg=[[0,tv,tc]];else if(Math.abs(lt[1]-tv)>.5||lt[2]!==tc){if(lt[0]&&T-lt[0]<D)tg.pop();tg.push([T,tv,tc]);}
+  if(keep)P.tg=tg.slice(-40);
+  const S=[];L.forEach((l,i)=>{if(l.kind==="plan"&&l.t<=T)S.push([l,i]);});if(!S.length)return{F:1,peak:1,sum:0,lost:0,tv,tc,off:false,left:null,n:0};
+  const rec={};for(const e of recordBook(L).events)rec[e.t]=(rec[e.t]||0)+1;
+  const t0=d0(S[0][0].t),N=Math.max(0,Math.round((d0(T)-t0)/D)),by={};for(const[l,i]of S){const k=Math.round((d0(l.t)-t0)/D);(by[k]=by[k]||[]).push([l,i]);}
+  const a=new Array(N+1).fill(0),lo=new Array(N+1).fill(0),sum=(z,i,n)=>{let r=0;for(let j=Math.max(0,i-n+1);j<=i;j++)r+=z[j];return r;};
+  let F=1,peak=1,u=0,b=0,ls=0,under=false,G=FZ.g0,ti=0;
+  for(let i=0;i<=N;i++){
+    while(ti+1<tg.length&&tg[ti+1][0]<=t0+i*D+D-1)ti++;const[,V,C]=tg[ti];
+    if(by[i]&&i-ls>=FZ.gap)b=i; /* rientro dopo una pausa: il ritmo si misura da qui */
+    const M=()=>{const w=Math.max(5,Math.min(2*C,i-b+1));return 100*Math.min(1,sum(a,i,w)/(V*w/C)/FZ.ok);};
+    for(const[l,j]of by[i]||[]){
+      const q=fzSession(l,L,j),c=Math.min(q.v,Math.max(0,1.1*V-sum(a,i,C)));a[i]+=c;lo[i]+=q.lost;ls=i;
+      let g=(FZ.top-F)*C/FZ.tau*(c/V)*(1+.1*Math.min(3,rec[l.t]||0));const m=M();
+      if(F<peak-.05)F=Math.min(peak,Math.max(F,Math.min(F+g*FZ.up,m)));else F=Math.min(100,Math.max(F,Math.min(F+g,m)));
+      peak=Math.max(peak,F);
+    }
+    under=F>M()+.01&&F>1.5;if(!(under&&b&&i-b<5))u=under?u+1:Math.max(0,u-2); /* primi 5 giorni dopo una pausa: il conto resta fermo */G=FZ.g0-(FZ.g0-FZ.g1)*Math.max(0,F-50)/50;
+    if(under&&u>G)F=Math.min(F,Math.max(M(),PS_MIN*peak,F*(1-FZ.fall)));
+  }
+  const V=tg[tg.length-1][1],C=tg[tg.length-1][2];
+  return{F,peak,sum:sum(a,N,C),lost:sum(lo,N,C),tv:V,tc:C,off:under&&u>G,left:under?Math.max(0,Math.ceil(G-u)):null,n:S.length};
+}
 function pgStat(L,T,keep){
-  const P=pgOf(),C=cycOf(plan),pl=L.filter(l=>l.kind==="plan"&&l.t<=T),hi=L.filter(l=>l.kind==="hiit"&&l.t<=T),first={},best={};
-  for(const l of pl)for(const e of (l.ex||[])){const top=topSet(exSets(e)),k=e.key||exKey(e.n);if(top){if(!first[k])first[k]=top.e1;best[k]=Math.max(best[k]||0,top.e1);}}
-  const g=Object.keys(best).map(k=>Math.min(1,best[k]/first[k]-1)).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0)/5;
+  const P=pgOf(),C=cycOf(plan),pl=L.filter(l=>l.kind==="plan"&&l.t<=T),hi=L.filter(l=>l.kind==="hiit"&&l.t<=T);
   const byD={};for(const c of (st.checks||[]))byD[c.d]=c;const td=dayKey(T),trn=new Set(L.map(l=>dayKey(l.t))),toT=d=>{const[a,b,c]=d.split("-").map(Number);return new Date(a,b-1,c,12).getTime();};
   const ns=Object.values(byD).filter(c=>(+c.sleep||0)>=7),rs=Object.values(byD).filter(c=>c.rest&&c.d<td&&!trn.has(c.d)),ck=ckOld(),rn=Math.max(P.rn||0,ck.s+ck.ra+ns.length+rs.length);
   /* ciclo completato = momento della seduta che lo chiude; quelli già presi restano anche se cambi scheda, finché la seduta esiste */
   const ids=plan.sessions.map(x=>x.id),has=new Set(pl.map(l=>l.t)),cy=(P.cy||[]).filter(t=>has.has(t));
   if(ids.length)for(const c of cycList(T,L)){const q=ids.map(i=>pl.find(l=>l.sid===i&&l.t>=c.s&&l.t<c.e));if(q.every(Boolean)){const t=Math.max(...q.map(l=>l.t));if(!cy.some(x=>Math.abs(x-t)<C*.6*24*H))cy.push(t);}}
   cy.sort((a,b)=>a-b);if(keep){P.rn=rn;P.cy=cy.slice(-400);}
-  const mk=(k,n,x,ev,t)=>{const p=k==="costanza"?{...PS[k],g:PS[k].g*C}:PS[k],o=pgForm(ev,T,p),raw=99*(1-Math.exp(-x)),max=Math.min(99,Math.round(raw));return{k,n,v:Math.round(max*o.f),x:raw*o.f,max,off:o.off,left:o.left,stop:p.s,t};};
-  const pn=pl.length,out=[mk("forza","Forza",Math.max(0,g)/.6+pn/200,pl.map(l=>l.t),pn?`${pn} ${pn===1?"seduta":"sedute"} coi pesi${g>.005?`, +${nf(g*100,0)}% di massimale stimato`:""}`:"Sale con le sedute coi pesi e quando migliori")];
+  const mk=(k,n,x,ev,t)=>{const p=k==="costanza"?{...PS[k],g:PS[k].g*C}:PS[k],o=pgForm(ev,T,p),raw=100*(1-Math.exp(-x)),max=Math.max(1,Math.round(raw));return{k,n,v:Math.max(1,Math.round(max*o.f)),x:raw*o.f,max,off:o.off,left:o.left,stop:p.s,t};};
+  const z=pgForza(L,T,keep),zv=Math.max(1,Math.round(z.F)),zm=Math.max(zv,Math.round(z.peak)),zl=Math.round(z.lost),zn=Math.ceil(z.tv*FZ.ok);
+  const out=[{k:"forza",n:"Forza",v:zv,x:z.F,max:zm,off:z.off,left:z.left,t:z.n?`${Math.round(z.sum)} serie a cedimento su ${Math.round(z.tv)} negli ultimi ${z.tc} giorni${zl>=1?`, ${zl} ${zl===1?"persa":"perse"} per riposo non rispettato`:""}`:"Sale con le serie a cedimento, a muscoli riposati",
+    w:z.off&&zv<zm?`In calo, eri a ${zm}. Torna ad almeno ${zn} serie a cedimento per ciclo.`:zv<zm?`In risalita verso il tuo massimo, ${zm}.`:z.left!==null&&z.left<=14?`Sotto ritmo per restare a ${zv}: ${z.left?`comincia a calare ${inDays(z.left)}`:"sta per calare"}.`:""}];
   if(hasHiit(plan))out.push(mk("fiato","Fiato",hi.length/60,hi.map(l=>l.t),hi.length?`${hi.length} HIIT ${hi.length===1?"registrato":"registrati"}`:"Sale con gli HIIT"));
   out.push(mk("recupero","Recupero",rn/150,[...ns,...rs].map(c=>toT(c.d)),rn?`${rn} tra notti da 7 ore e riposi rispettati`:"Sale con 7 ore di sonno e con i riposi rispettati"),
     {...mk("costanza","Costanza",cy.length*C/220,cy,cy.length?`${cy.length} ${cy.length===1?"ciclo completato":"cicli completati"}`:"Sale quando completi un ciclo"),n_:cy.length});
   return out;
 }
-const pgStNote=a=>!a.max?"":a.off&&a.v<a.max?`In calo, eri a ${a.max}. ${a.stop}.`:a.v<a.max?`In risalita verso il tuo massimo, ${a.max}.`:a.left!==null&&a.left<=7?`Comincia a calare ${inDays(a.left)}. ${a.stop.replace("lo ferma","lo evita")}.`:"";
+const pgStNote=a=>"w" in a?a.w:a.off&&a.v<a.max?`In calo, eri a ${a.max}. ${a.stop}.`:a.v<a.max?`In risalita verso il tuo massimo, ${a.max}.`:a.left!==null&&a.left<=7?`Comincia a calare ${inDays(a.left)}. ${a.stop.replace("lo ferma","lo evita")}.`:"";
 function pgCalc(){
   const sig=xpCalc().sig;if(pgMemo&&pgMemo.sig===sig)return pgMemo;
   const T=Date.now(),pt={},z={},pm={};for(const s of plan.sessions)for(const e of s.ex)pm[exKey(e.n)]=e.mu.filter(m=>m[1]>=1).map(m=>m[0]);const dmOf=e=>e.dm||pm[e.key||exKey(e.n)]||[];for(const k in PG_ZONE)pt[k]=0;
@@ -2171,7 +2215,9 @@ function statItems(id){
   const T=Date.now(),a=pgStat(logs.filter(l=>l.id!==id),T),b=pgStat(logs,T),up=b.map(x=>{const y=a.find(q=>q.k===x.k);return[x.n,Math.round((x.x-(y?y.x:0))*10)/10];}).filter(x=>x[1]>0);
   return up.length?[`<li class="ko-med"><i aria-hidden="true">▲</i> ${up.map(([n,d])=>`<b>${n}</b> +${nf(d,1)}`).join(" · ")}</li>`]:[];
 }
-const growItems=id=>[...statItems(id),...pgZoneItems(),...obItems()];
+/* a fine seduta: muscoli allenati senza il riposo giusto */
+const restItems=l=>{const a=l&&l.rp?Object.entries(l.rp).filter(([,p])=>p<75).sort((x,y)=>x[1]-y[1]):[];return a.length?[`<li class="ko-rst">Riposo non rispettato: ${a.map(([m,p])=>`${esc(LBL[m].toLowerCase())} al ${p}%`).join(", ")}. Per la Forza queste serie valgono ${a[0][1]<=35?"zero o quasi":"meno"}.</li>`]:[];};
+const growItems=id=>[...restItems(logs.find(l=>l.id===id)),...statItems(id),...pgZoneItems(),...obItems()];
 const pgZoneItems=()=>pgGrow().map(([k,q])=>`<li class="ko-med"><i aria-hidden="true">▲</i> Il tuo lottatore cresce: <b>${PG_ZONE[k][0]}</b>, taglia ${q}</li>`);
 const PG_ST=["Recluta","Sfidante"];
 function pgName(s,v,f){const n=v?PG_VIE[v].n:"";return s<3?PG_ST[s-1]:s===3?"Allievo del "+n:s===4?"Mezzo "+n:s===5?(f?"Donna ":"Uomo ")+n:n+" leggendario";}
@@ -2186,8 +2232,8 @@ function evoReq(n){
   const inPl=k=>PG_ZONE[k][1].some(m=>plan.sessions.some(x=>x.ex.some(e=>e.mu.some(q=>q[0]===m&&q[1]>=1)))),zs=Object.keys(PG_ZONE).filter(k=>inPl(k)||z[k]>1),all=(q,cnt)=>{const ok=zs.filter(k=>z[k]>=q).length,to=cnt?Math.min(cnt,zs.length):zs.length;add("corpo",cnt&&cnt<zs.length?`${to} zone del corpo a taglia ${q}`:`Tutto il corpo a taglia ${q}`,ok,Math.max(1,to),zs.filter(k=>z[k]<q).length&&!(cnt&&ok>=to)?"Mancano: "+zs.filter(k=>z[k]<q).map(k=>PG_ZONE[k][0].toLowerCase()).join(", "):"");};
   add("livello",`Livello ${PG_LV[n-1]}`,L,PG_LV[n-1]);add("cicli",cn===1?"1 ciclo completo":`${cn} cicli completi`,cyc,cn);
   if(n===2)add("record","5 record battuti",recordBook(logs).events.length,5);
-  if(n===3){stat("forza",35);stat("recupero",35);}
-  if(n===4)stat("forza",50);
+  if(n===3){stat("forza",40);stat("recupero",35);}
+  if(n===4)stat("forza",60);
   if(n>4){const to=n===5?65:85,lo=S.slice().sort((a,b)=>a.v-b.v)[0];add("tutte",`Tutte le caratteristiche a ${to}`,lo.v,to,lo.v<to?`La più bassa è ${lo.n}`:"");}
   if(n===4||n===5){const g=S.filter(a=>a.v<a.max);add("forma","Nessuna caratteristica in calo",S.length-g.length,S.length,g.length?"Da recuperare: "+g.map(a=>a.n).join(", "):"");}
   if(n>=3&&n<6){
@@ -2298,7 +2344,8 @@ function renderPg(){
   {const n=P.s+1,q=evoReq(n),v=C.top||"drago",ok=q.filter(o=>o.ok).length;
     $("#pg-obl").innerHTML=n>6?"<p>Hai raggiunto l'ultimo stadio.</p>":`<p class="obh"><span>Prossimo stadio: <b>${esc(pgName(n,n>=3?v:null,false))}</b></span><output>${ok} su ${q.length}</output></p>${n>=3?`<p class="mut">La via la decide ciò che alleni di più negli ultimi 60 giorni: ora è quella del ${PG_VIE[v].n}.</p>`:""}<ul class="obl">${q.map(o=>`<li class="${o.ok?"ok":""}"><i aria-hidden="true">${o.ok?"✓":""}</i><b>${esc(o.t)}${o.ok?'<span class="vh"> (raggiunto)</span>':""}</b>${o.ok?"":`<output>${o.val} su ${o.to}</output><span class="obb" aria-hidden="true"><u style="width:${Math.max(3,Math.round(o.val/o.to*100))}%"></u></span>${o.d?`<small>${esc(o.d)}</small>`:""}`}</li>`).join("")}</ul>${ok===q.length?(n<=PG_ART?"<p><b>Tutto fatto:</b> premi Evolvi sotto il tuo lottatore.</p>":"<p><b>Tutto fatto.</b> Manca solo il disegno del nuovo aspetto: appena c'è, si evolve.</p>"):n>PG_ART?`<p class="mut">Il nuovo aspetto è ancora da disegnare.</p>`:""}`;
     $("#pg-obs").innerHTML=PG_LV.map((l,i)=>`<li><b>${esc(pgName(i+1,i>1?v:null,false))}</b>: ${i?`dal livello ${l}, più gli obiettivi`:"si parte da qui"}${i===P.s-1?" · <b>sei qui</b>":""}</li>`).join("");}
-  $("#pg-how").textContent=`Le statistiche salgono con gli allenamenti. Se ti fermi a lungo calano piano: Forza dopo 6 settimane, Costanza dopo 4 cicli, ${hasHiit(plan)?"Fiato e Recupero":"Recupero"} dopo 4 settimane. Non scendono mai sotto il 70% del tuo massimo e risalgono in fretta quando riprendi.`;
+  $("#pg-how").innerHTML=`<b>Forza</b> sale con le serie a cedimento: RIR 0 vale 1, RIR 1 vale 0,6, RIR 2 vale 0,3. Se il muscolo non è recuperato, la serie vale meno, fino a zero. Un record aggiunge un piccolo bonus. Per restare in alto serve un ciclo pieno dopo l'altro: più sei in alto, prima comincia a calare.`;
+  $("#pg-how2").textContent=`Le altre salgono con ${hasHiit(plan)?"HIIT, ":""}riposi e cicli completi. Se ti fermi a lungo calano piano: Costanza dopo 4 cicli, ${hasHiit(plan)?"Fiato e Recupero":"Recupero"} dopo 4 settimane. Nessuna scende sotto il 70% del tuo massimo e tutte risalgono in fretta quando riprendi.`;
   $("#pg-z").innerHTML=zq.slice().sort((a,b)=>b.z-a.z).map(({k,q,pc})=>`<div class="pgr"><b>${PG_ZONE[k][0]}</b><output class="sm">Taglia ${q} di 4</output><div class="bar tg" aria-hidden="true">${[1,2,3,4].map(i=>`<u style="--q:${i<q||q>3?100:i===q?Math.max(6,pc):0}%"></u>`).join("")}</div></div>`).join("");
   /* solo nella versione di prova: ogni zona a ogni taglia */
   const lab=$("#pg-lab"),pv=!!(APP&&APP.ch==="prova");lab.hidden=!pv;$("#pg-evp").hidden=!pv;$("#pg-evh").textContent="Prova le taglie";
@@ -2785,6 +2832,7 @@ async function saveLogNow(){
     const cal=[];
     for(const e of en){if(!e.sets)continue;st.exp[e.key]=(st.exp[e.key]||0)+1;if(e.kg>0&&e.reps>0&&(!st.last[e.key]||st.last[e.key].t<=T))st.last[e.key]={kg:e.kg,reps:e.reps,rir:e.rir??0,t:T};}
     log={id,t:T,kind:"plan",sid:s.id,name:s.name,pick:s.id===lastPick,ex:en.map(e=>({n:e.n,key:e.key,sets:e.sets,rir:e.rir??0,fail:e.rir===0,kg:e.kg||null,reps:e.reps||null,sd:e.sd,dm:e.mu.filter(m=>m[1]>=1).map(m=>m[0]),m:!!e.m,nv:e.nv})),load:L,cal,nx:Math.round(NX_F*sysDose({load:logLoad(en.filter(e=>e.m),exp)})*100)/100};
+    log.rp={};for(const m of new Set(log.ex.flatMap(e=>e.dm||[])))log.rp[m]=muscleState(m,logs,st.k[m]??K0[m],T).pct;
     if(!lg.edited||Math.abs(T-Date.now())<3*H){chk.prev=prevSleep(T);const M=allMus(T),pr=[...new Set(log.ex.flatMap(e=>e.dm||[]))].filter(m=>M[m]),fr=st.check&&st.check.t&&Date.now()-st.check.t<16*H;
       log.ctx={mu:pr.length?Math.min(...pr.map(m=>M[m].pct)):null};
       if(fr){log.ctx.sc=systemic(chk,logs,T).score;log.ctx.sl=Math.round(((+st.check.sleep||0)+(+st.check.nap||0)/60)*100)/100;log.ctx.st=+st.check.stress||1;}}
