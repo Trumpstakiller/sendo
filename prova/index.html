@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.26.1", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.26.2", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -2848,7 +2848,7 @@ const TM={
   j1:{s:.06,a:.05,r:.13,d:2.4,st:.48,kb:4,re:132,ad:5,c:4,lu:4},
   j2:{s:.06,a:.05,r:.13,d:2.4,st:.48,kb:4,re:134,ad:5,c:4,lu:5},
   j3:{s:.07,a:.05,r:.18,d:3.4,st:.7,kb:7,re:138,ad:8,c:5,lu:8},
-  hv:{s:.14,a:.07,r:.3,d:6,st:.85,kb:14,re:166,ad:18,c:15,lu:34},
+  hv:{s:.15,a:.07,r:.28,d:6,st:.85,kb:14,re:130,ad:0,mv:48,c:15,lu:0},
   up:{s:.12,a:.07,r:.34,d:5.5,st:.55,kb:26,re:154,ad:12,c:13,lu:22},
   gl:{s:.44,a:.07,r:.38,d:6,st:.26,kb:14,re:136,lu:34},
   gc:{s:.17,a:.07,r:.42,d:6,st:.3,kb:34,re:146,lu:38},
@@ -2911,7 +2911,8 @@ function tfStep(S,dt){
   if(tfFree(p)&&p.q.length)tfDo(S,p.q.shift()[0]);
   const can=!p.stun&&!p.m&&!p.dg;
   if(can&&p.want&&p.fia>4){if(!p.guard){p.guard=true;p.gt=0;}else p.gt+=dt;p.fia=Math.max(0,p.fia-9*dt);p.fw=.25;if(p.fia<=4)p.guard=false;}else p.guard=false;
-  p.v=can&&!p.guard?S.mv*(S.mv>0?104:88):0;p.x+=p.v*dt;
+  if(p.m&&TM[p.m].mv&&p.t<=TM[p.m].s)p.x=Math.max(p.x,Math.min(e.x-TC.near,p.x+TM[p.m].mv*dt/TM[p.m].s)); /* calcio: il mezzo passo di carica porta avanti */
+  p.v=can&&!p.guard?S.mv*(S.mv>0?104:88):0;p.x+=p.v*dt;p.wd=p.v>0&&e.x-p.x>TC.near+1?(p.wd||0)+p.v*dt:0;
   if(p.fw)p.fw=Math.max(0,p.fw-dt);else p.fia=Math.min(100,p.fia+30*p.kr*dt);
   /* G */
   const D=e.x-p.x;
@@ -2947,11 +2948,12 @@ const TF_SEQ=[[0,0,120],[1,0,80],[2,0,50],[2,4,50],[2,6,60],[3,6,50],[3,3,50],[4
 function tfLoad(){
   if(tfA)return Promise.resolve(tfA);const im=n=>new Promise((y,n2)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n2;i.src="lotta/"+n+".webp";});
   const cv=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),c);return c;},wh=c=>cv(c.width,c.height,g=>{g.drawImage(c,0,0);g.globalCompositeOperation="source-in";g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);});
-  return Promise.all([im("palestra"),im("saltello"),im("poltrona"),im("pugno")]).then(([bg,id,fg,pu])=>{
+  return Promise.all([im("palestra"),im("saltello"),im("poltrona"),im("pugno"),im("calcio")]).then(([bg,id,fg,pu,ca])=>{
+    const kc=Array.from({length:7},(_,i)=>cv(204,240,g=>g.drawImage(ca,-204*i,0))); /* calcio: passo, piedi uniti, ginocchio, ginocchio alto, gamba distesa, discesa, appoggio */
     const pj=[0,1,2].map(i=>cv(176,240,g=>g.drawImage(pu,-176*i,0))); /* scia, braccio disteso, mezzo busto */
    
     const me=Array.from({length:6},(_,i)=>cv(126,240,g=>g.drawImage(id,-126*i,0))),g=[0,1,2].map(b=>{const s=pvSprite(b);return cv(s.width,s.height,(x,c)=>{const t=document.createElement("canvas");t.width=c.width;t.height=c.height;t.getContext("2d").putImageData(s,0,0);x.translate(c.width,0);x.scale(-1,1);x.drawImage(t,0,0);});});
-    return tfA={bg,fg,me,g,mw:me.map(wh),pj,pjw:pj.map(wh),gw:g.map(wh)};});
+    return tfA={bg,fg,me,g,mw:me.map(wh),pj,pjw:pj.map(wh),kc,kcw:kc.map(wh),gw:g.map(wh)};});
 }
 const tfWide=()=>!!tf&&(tf.wide||innerWidth>innerHeight*1.12),tfRot=()=>tfWide()&&innerWidth<=innerHeight*1.12;
 function tfLay(){
@@ -2991,7 +2993,7 @@ function tfHud(all){
 function tfEv(){
   const f=tf,S=f.S,q=calm();
   for(const e of S.ev.splice(0)){
-    if(e.t==="hit"){play("punch");buzz(e.w?(e.m[0]==="j"?18:38):55);f.hs=q?0:e.m[0]==="j"?.045:.085;f.sh=q?0:e.m[0]==="j"?2:4;f.wf=[e.w,e.m[0]==="j"?.05:.09];f.sp={x:e.w?(e.m[0]==="j"?Math.min(S.e.x+4,S.p.x+99):S.e.x-10):S.p.x+26,y:TC.F-(e.m==="up"?168:e.m==="hv"?120:e.w?157:142),t:0,b:e.m[0]!=="j"};tfPop(e.w,"−"+Math.max(1,Math.round(e.d)),e.w?(e.m[0]==="j"?"":"hi"):"lo");}
+    if(e.t==="hit"){play("punch");buzz(e.w?(e.m[0]==="j"?18:38):55);f.hs=q?0:e.m[0]==="j"?.045:.085;f.sh=q?0:e.m[0]==="j"?2:4;f.wf=[e.w,e.m[0]==="j"?.05:.09];f.sp={x:e.w?(e.m!=="up"?Math.min(S.e.x+6,S.p.x+(e.m==="hv"?106:99)):S.e.x-10):S.p.x+26,y:TC.F-(e.m==="up"?168:e.m==="hv"?118:e.w?157:142),t:0,b:e.m[0]!=="j"};tfPop(e.w,"−"+Math.max(1,Math.round(e.d)),e.w?(e.m[0]==="j"?"":"hi"):"lo");}
     else if(e.t==="block"){play("blip",2);buzz(12);f.sp={x:e.w?S.e.x-30:S.p.x+40,y:TC.F-130,t:0,g:1};tfPop(e.w,"parato","gd");if(e.w&&!f.tp){f.tp=1;f.tip="G ha parato e sta per rispondere: tieni premuto.";f.tt=2.6;}}
     else if(e.t==="perfect"){play("coin");buzz([20,30,20]);f.hs=q?0:.1;f.sp={x:S.p.x+40,y:TC.F-130,t:0,g:1,b:1};tfPop(0,"Parata perfetta!","gd");f.tip="G è scoperta: attacca!";f.tt=1.4;}
     else if(e.t==="vary"){f.tip="Dopo tre pugni si copre: striscia verso di lei.";f.tt=2.6;f.tp=1;}
@@ -3069,18 +3071,21 @@ function tfDraw(){
   /* linee di velocità */
   if(cine&&t<.95){g.fillStyle="#fff";for(let i=0;i<26;i++){const y=cy+((i*53)%H),L=60+(i*37)%150,v=q?0:(f.at*(900+i*60))%(W+260);g.globalAlpha=.16+(i%4)*.1;g.fillRect(cx+W+60-v,y,L,1+(i%3===0?2:0));}g.globalAlpha=1;}
   /* posa di ognuno */
-  const pose=(w)=>{const a=w?e:p,M=a.m&&TM[a.m],s=w?-1:1;let ox=0,oy=0,r=0,fr=0,gh=0,pj=-1;
-    if(M){const k=a.t<M.s?-(w?.35:.2)*Math.min(1,a.t/M.s*1.4):a.t<M.s+M.a?1:Math.max(0,1-(a.t-M.s-M.a)/M.r);ox=s*M.lu*k;r=s*(k>0?(a.m==="up"?-.1:.09):.06)*k;fr=k>0?2:0;if(a.m==="up"&&k>0)oy=-14*k;if(!w&&a.m[0]==="j"){r=0;pj=a.t<.02?2:a.t<M.s?0:a.t<M.s+M.a+M.r*.5?1:2;}gh=k>.6&&!w&&a.m[0]!=="j";}
+  const pose=(w)=>{const a=w?e:p,M=a.m&&TM[a.m],s=w?-1:1;let ox=0,oy=0,r=0,fr=0,gh=0,pj=-1,K=null;
+    if(M){const k=a.t<M.s?-(w?.35:.2)*Math.min(1,a.t/M.s*1.4):a.t<M.s+M.a?1:Math.max(0,1-(a.t-M.s-M.a)/M.r);ox=s*M.lu*k;r=s*(k>0?(a.m==="up"?-.1:.09):.06)*k;fr=k>0?2:0;if(a.m==="up"&&k>0)oy=-14*k;if(!w&&a.m==="hv"){const T=a.t,g=Math.min(1,T/M.s)*48;ox=oy=r=0;gh=T>=M.s&&T<M.s+.06;K=T<.035?[0,43+g]:T<.07?[1,43+g]:T<.105?[2,43+g]:T<M.s?[3,43+g]:T<M.s+M.a+.08?[4,91]:T<M.s+M.a+.14?[5,91]:T<M.s+M.a+.21?[6,91]:null;fr=0;}
+      if(!w&&a.m[0]==="j"){r=0;pj=a.t<.02?2:a.t<M.s?0:a.t<M.s+M.a+M.r*.5?1:2;}if(!K)gh=k>.6&&!w&&a.m[0]!=="j";}
     else if(a.stun){ox=-s*3;r=-s*(a.sk?.1*Math.min(1,a.stun/a.sk+.2):.06);fr=4;if(w&&a.stun>1)r=.03*Math.sin(f.at*5);}
-    else if(a.guard){ox=-s*4;fr=0;}else if(!w&&a.dg){fr=3;oy=-5;r=-.05;gh=1;}else fr=-1;
-    return{ox,oy,r,fr,gh,pj};};
+    else if(a.guard){ox=-s*4;fr=0;}else if(!w&&a.dg){fr=3;oy=-5;r=-.05;gh=1;}
+    else if(!w&&a.wd>0){const h=a.wd/48%1,g=h*48;if(h<.75)K=[h<.25?0:h<.5?1:6,43+g];else{fr=0;ox=48*(1-h);}} /* passo avanti: il piede dietro si avvicina, quello davanti avanza */
+    else fr=-1;
+    return{ox,oy,r,fr,gh,pj,K};};
   const sh=(x,rx,l)=>{g.fillStyle="rgba(10,12,28,.34)";g.beginPath();g.ellipse(x,TC.F-1,rx-l*1.8,5-l*.25,0,0,7);g.fill();g.beginPath();g.ellipse(x,TC.F-1,rx*.8-l*2,3-l*.18,0,0,7);g.fill();};
   const spr=(im,x,y,ax,r,al)=>{g.save();if(al)g.globalAlpha=al;g.translate(Math.round(x),Math.round(y));if(r)g.rotate(r);g.drawImage(im,-ax,-im.height);g.restore();};
   const one=w=>{
     const a=w?e:p,P=pose(w);let fr=P.fr,l=0;
     if(!w&&fr<0){let ms=(f.at*1000*(Math.abs(p.v||0)>5?1.25:1))%TF_LEN,k=0;if(q)k=0;else while(ms>=TF_SEQ[k][2]){ms-=TF_SEQ[k][2];k++;}fr=TF_SEQ[k][0];l=TF_SEQ[k][1];}
     let pj=P.pj;if(cine&&!w&&t>=.5&&t<1.05)pj=t<.64?0:1;const pu=!w&&pj>=0;if(pu)l=0;
-    const im=pu?A.pj[pj]:w?A.g[q||P.fr>=0?0:[0,0,1,2,2,1][Math.floor(f.at*4.6)%6]]:A.me[Math.max(0,fr)],wi=pu?A.pjw[pj]:w?A.gw[0]:A.mw[Math.max(0,fr)],ax=pu?73:w?30:61,by=w?TC.F+1:TC.F+6,hop=w&&Math.abs(e.go)&&e.got>0&&!q?Math.abs(Math.sin(f.at*11))*3:0;
+    const Kc=P.K;if(Kc)l=0;const im=Kc?A.kc[Kc[0]]:pu?A.pj[pj]:w?A.g[q||P.fr>=0?0:[0,0,1,2,2,1][Math.floor(f.at*4.6)%6]]:A.me[Math.max(0,fr)],wi=Kc?A.kcw[Kc[0]]:pu?A.pjw[pj]:w?A.gw[0]:A.mw[Math.max(0,fr)],ax=Kc?Math.round(Kc[1]):pu?73:w?30:61,by=w?TC.F+1:TC.F+6,hop=w&&Math.abs(e.go)&&e.got>0&&!q?Math.abs(Math.sin(f.at*11))*3:0;
     let x=a.x+P.ox,y=by+P.oy-l-hop,r=P.r;
     if(cine){if(!w){r=t<.5?-.07:0;}else if(t>=.8){const k=Math.min(1,(t-.8)/.55);y-=Math.sin(k*Math.PI)*46;const L=t<2||S.over?1:Math.max(0,1-(t-2)/.3);r=1.45*k*L;x-=92*k*L;}}
     if(f.ph==="over"&&f.dn===w){const k=q?1:Math.min(1,f.pt/.5);r=(w?1:-1)*1.5*k;x-=(w?1:-1)*92*k;y-=Math.sin(k*Math.PI)*20;}
