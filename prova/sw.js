@@ -1,5 +1,5 @@
 /* Sendō, versione installabile: apre anche senza internet e prende sempre l'ultima versione quando la rete c'è. */
-const V="2026.12.25.9",PRE="sendo-prova-",C=PRE+V,FILES=["index.html", "privacy.html", "manifest.webmanifest", "fonts/bungee-latin-400-normal.woff2", "fonts/bungee-latin-ext-400-normal.woff2", "fonts/chakra-petch-latin-500-normal.woff2", "fonts/chakra-petch-latin-700-normal.woff2", "fonts/chakra-petch-latin-ext-500-normal.woff2", "fonts/chakra-petch-latin-ext-700-normal.woff2", "fonts/dela-gothic-one-103-400-normal.woff2", "fonts/dela-gothic-one-115-400-normal.woff2", "fonts/fonts.css", "fonts/press-start-2p-latin-400-normal.woff2", "fonts/press-start-2p-latin-ext-400-normal.woff2", "icons/apple-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/mask-512.png"];
+const V="2026.12.25.10",PRE="sendo-prova-",C=PRE+V,FILES=["index.html", "privacy.html", "manifest.webmanifest", "fonts/bungee-latin-400-normal.woff2", "fonts/bungee-latin-ext-400-normal.woff2", "fonts/chakra-petch-latin-500-normal.woff2", "fonts/chakra-petch-latin-700-normal.woff2", "fonts/chakra-petch-latin-ext-500-normal.woff2", "fonts/chakra-petch-latin-ext-700-normal.woff2", "fonts/dela-gothic-one-103-400-normal.woff2", "fonts/dela-gothic-one-115-400-normal.woff2", "fonts/fonts.css", "fonts/press-start-2p-latin-400-normal.woff2", "fonts/press-start-2p-latin-ext-400-normal.woff2", "icons/apple-180.png", "icons/icon-192.png", "icons/icon-512.png", "icons/mask-512.png"];
 const abs=p=>new URL(p,self.registration.scope).href;
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(FILES.map(f=>new Request(abs(f),{cache:"reload"})));await self.skipWaiting();})());});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PRE)&&k!==C)await caches.delete(k);await self.clients.claim();})());});
@@ -16,5 +16,5 @@ self.addEventListener("fetch",e=>{
   if(q.method!=="GET"||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;
   if(u.pathname.endsWith("/version.json"))return;
   if(q.mode==="navigate"){e.respondWith(page(u.pathname.endsWith("/privacy.html")?"privacy.html":"index.html"));return;}
-  e.respondWith((async()=>{const c=await caches.open(C),m=await c.match(u.origin+u.pathname);return m||fetch(q);})());
+  e.respondWith((async()=>{const c=await caches.open(C),m=await c.match(u.origin+u.pathname);if(m)return m;const r=await fetch(q);if(r.ok&&u.pathname.includes("/lotta/"))await c.put(u.origin+u.pathname,r.clone());return r;})());
 });
