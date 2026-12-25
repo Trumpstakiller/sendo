@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.25.1", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.25.2", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -160,9 +160,9 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
 .cyl{margin:0 0 10px;font-size:14px;color:var(--mut)}
 .cyl b{color:var(--ink)}
 #pl-cyc .stp{margin-top:4px}
-#pl-cyc .stp button{width:44px;height:44px;font-size:20px}
-#pl-cyc .stp button:disabled{opacity:.35}
-#pl-cyc .stp output{min-width:5.5em;font-size:16px;font-weight:700}
+#pl-cyc .stp button,.cdm .stp button{width:44px;height:44px;font-size:20px}
+#pl-cyc .stp button:disabled,.cdm .stp button:disabled{opacity:.35}
+#pl-cyc .stp output,.cdm .stp output{min-width:5.5em;font-size:16px;font-weight:700}
 .cyh{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--mut)}
 .nap{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:var(--mut)}
 .nap span{margin-right:4px}
@@ -202,7 +202,7 @@ textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
   <div class="panel todo">
     <div class="rhead">
       <div class="rh-l"><p class="lab">Prossimo round</p><h2 id="rec-t"></h2></div>
-      <button id="hiit-v" class="hbox ok" data-a="hiit-more" aria-controls="hiit-d" aria-expanded="false">HIIT: oggi</button>
+      <button id="hiit-v" class="hbox ok" data-a="hiit-more" aria-controls="hiit-d" aria-expanded="false">Cardio</button>
     </div>
     <div id="hiit-d" class="hdet" hidden></div>
     <div id="inst-o"></div>
@@ -383,6 +383,16 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .rir{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:6px}
 .rir .tog{padding:6px 0;font:400 13px/1 "Press Start 2P",monospace}
 #lg-msg{font-weight:700;margin:12px 0 0}
+#lg-car{margin:12px 0 4px}
+#lg-car .cdt{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+#lg-car .cd2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+#lg-car .seg button{font:700 15px/1.15 inherit;font-family:inherit;padding:6px 4px;white-space:normal}
+.cdm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;font-weight:700}
+.cdm .stp{flex:0 0 auto;margin:0}
+#lg-car .cde{margin-top:12px}
+.cdv{margin:14px 0 0;padding:10px 12px;border:3px solid var(--ink);background:var(--yel);color:#0b0b12}
+.cdh{margin:16px 0 0;font-size:16px}
+:root[data-skin=lilla] .cdv{border:0;border-radius:12px;background:var(--soft);color:var(--ink)}
 </style>
 <section id="v-registra" class="view" hidden>
   <div class="panel">
@@ -395,6 +405,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
     <p id="lg-cal" class="mut"></p>
     <div id="lg-none" hidden><button class="btn pri" data-a="go-plan">Crea la tua scheda</button></div>
     <div id="lg-live"></div>
+    <div id="lg-car" hidden></div>
     <div id="lg-ex"></div>
     <details id="lg-prog" class="xpd"><summary>Come calcolo il prossimo obiettivo</summary><ul>
       <li>Doppia progressione sulla prima serie: finché non arrivi in cima all'intervallo di ripetizioni tieni il carico e aggiungi una ripetizione; quando ci arrivi alzi il carico e riparti dal basso. Ripetizioni e RIR contano insieme: 8 a RIR 1 valgono come 9 a cedimento.</li>
@@ -598,7 +609,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
       <li>Serie oltre quelle previste in scheda: metà.</li>
       <li>Seduta fatta con i muscoli principali sotto il 75%: metà XP delle serie.</li>
       <li>Hai fatto la seduta che l'app consigliava: +15.</li>
-      <li>HIIT: +60.</li>
+      <li>Cardio: fino a +60 a sessione, in base a minuti e intensità; fino a +100 quando completi il cardio del ciclo.</li>
       <li>Nuovo record: +50; +25 nelle prime 4 sedute di un esercizio nuovo o ripreso dopo almeno 3 mesi, perché lì la forza sale soprattutto imparando il gesto.</li>
       <li>Medaglie: da 50 a 300, scritte su ognuna.</li>
       <li>Controllo di Oggi salvato: +10 al giorno, +10 se hai dormito almeno 7 ore.</li>
@@ -665,7 +676,8 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
       <p><b>Ore di recupero</b> = k × (24 + 6 × carico), con il termine tra parentesi al massimo a 96. Sotto una serie piena anche le 24 ore di base scendono in proporzione (mezza serie indiretta: 15 ore). Se rialleni un muscolo prima che abbia recuperato, ogni seduta tiene il suo conteggio e vale quello che finisce più tardi: la fatica rimasta non si somma, perché negli studi le sedute ravvicinate non hanno aumentato il danno né rallentato il recupero.</p>
       <p><b>Recupero</b> (la barra) = stima della forza recuperata: sale in fretta all'inizio e piano alla fine, perché negli studi a metà del tempo manca in media circa una ripetizione su dieci (a metà del tempo la barra segna 83%, ai tre quarti 94%). Il tempo che serve è quello della seduta più pesante ancora in recupero. I colori seguono il tempo, non la percentuale: dal rosso si passa gradualmente all'arancione ai tre quarti del tempo (barra a 94%) e al verde quando il tempo è finito; sono queste le soglie che decidono i consigli. DOMS da 1 a 5 (1 niente; 2 solo se premi o allunghi il muscolo; 3 nei movimenti normali; 4 limita i movimenti; 5 forte anche da fermo): 1 e 2 non cambiano nulla, 3 toglie 10 punti, 4 ne toglie 20 e tiene il muscolo al massimo all'84%, 5 ne toglie 30 e lo tiene al massimo al 74%. Vale solo per quel giorno: allenare un muscolo indolenzito non aumenta il danno, ma il dolore riduce le ripetizioni che riesci a fare.</p>
       <p><b>Prontezza generale</b> parte da 100: con 6 ore di sonno o meno nelle ultime 24 ore, pisolino compreso (la soglia usata negli studi), meno 4 e meno 0,4 per ogni ora da sveglio; se anche le 24 ore prima avevi dormito 6 ore o meno, altri 4. Le ore da sveglio si contano dall'ora in cui hai segnato di esserti svegliato e non si azzerano a mezzanotte: ripartono solo quando salvi il controllo dopo aver dormito. Oltre le 16 ore da sveglio la prontezza cala anche se avevi dormito abbastanza, sempre più in fretta, fino ad arrivare a 24 ore allo stesso valore di una notte in bianco (meno 4, meno 0,4 per ogni ora); stress del giorno: Normale 0, Stressato −3, Al limite −6 (per la fatica mentale gli studi non trovano effetti sulla forza massima, ma lo sforzo viene percepito più alto). <b>Fatica da allenamento</b>: ogni seduta toglie 1,7 punti per ogni unità di dose (carico di ogni muscolo × la sua massa: 1 per dorsali, quadricipiti, glutei e femorali; 0,7 per centroschiena, petto, grande adduttore e lombari; 0,35 per gli altri), un HIIT conta 15. La penalità si dimezza ogni 12 ore, quindi a 24 ore ne resta un quarto e a 48 quasi niente; più sedute si sommano, al massimo 40. Esempio: Solo dorso tutto a cedimento toglie circa 31 punti appena finito, 15 dopo 12 ore, 8 dopo 24. I multiarticolari pesanti aggiungono una piccola quota nervosa: il 15% della loro fatica, che si dimezza ogni 24 ore invece che ogni 12, perché negli studi il comando nervoso ai muscoli è rimasto ridotto fino a 48 ore dopo squat pesanti (circa −2 punti subito e −1 dopo 24 ore per trazioni, rematori o stacco rumeno a cedimento). Quando è questa fatica a tenerti sotto 85, il riquadro dice tra quante ore ci torni. Le sedute in lista prendono il colore peggiore tra i loro muscoli e la prontezza generale: con prontezza tra 75 e 84 una seduta coi muscoli pronti è arancione. Da 85 seduta normale, tra 75 e 84 una serie in meno per esercizio, sotto 75 seduta leggera o riposo.</p>
-      <p><b>HIIT</b>: guarda i muscoli che carica (polpacci, quadricipiti, femorali, glutei) e la prontezza generale. Gambe sotto 75% o prontezza sotto 75: non oggi. Gambe tra 75% e 99% o prontezza tra 75 e 84: versione ridotta. Pesi finiti da meno di 3 ore: aspetta. Prima di consigliarlo simula l'HIIT e dice fra quante ore tornerebbe pronta la prossima seduta di gambe.</p>
+      <p><b>HIIT</b>: guarda i muscoli che carica (polpacci, quadricipiti, femorali, glutei) e la prontezza generale. Gambe sotto 75% o prontezza sotto 75: non oggi. Gambe tra 75% e 99% o prontezza tra 75 e 84: versione ridotta. Pesi finiti da meno di 3 ore: aspetta. Prima di consigliarlo simula l'HIIT e dice fra quante ore tornerebbe pronta la prossima seduta di gambe. Vale anche per il cardio breve intenso.</p>
+      <p><b>LISS e cardio breve</b> a ritmo facile affaticano meno le gambe: il muscolo non riparte da zero ma scende in proporzione al carico, e sotto un quarto di serie equivalente non conta. La stima dipende da minuti e attrezzo, più alta per la corsa, più bassa per bici e camminata. Per questo si possono fare anche nei giorni di riposo. Nei giorni di gambe meglio dopo i pesi: il cardio fatto prima abbassa per un po' la forza (<a href="https://pubmed.ncbi.nlm.nih.gov/34878640/">Markov e colleghi 2022</a>).</p>
       <p><b>k personale</b>: parte dai valori degli studi. Per ogni seduta che allena un muscolo come principale, se nei giorni dopo segni DOMS 3 o più quando il muscolo è già al 100% e sono passate almeno 72 ore (oltre il picco normale dei DOMS), k sale di 0,05; se in quel momento segni 1 o 2 (o salvi il controllo senza segnarli), scende di 0,02 verso il valore degli studi, mai sotto. Conta il valore più alto segnato in quell'episodio; nello stesso giorno vale l'ultima scelta. Non conta la seduta in cui hai fatto un esercizio nuovo per quel muscolo. Dai DOMS k sale al massimo di 0,3; a mano lo sposti di 0,1 alla volta (fino a ±0,4); in totale resta tra 0,6 e 1,6. Le ripetizioni non cambiano più k: da un giorno all'altro variano più del calo che dovrebbero misurare.</p>
       <p>Studi su cui poggiano i numeri:</p>
       <ul>
@@ -1328,16 +1340,20 @@ function logLoad(entries,exp){
 const need=(k,eff)=>k*Math.min(96,24*Math.min(1,eff)+6*eff);
 /* ogni seduta ha il suo conteggio; vale quello che finisce più tardi (la fatica rimasta non si somma) */
 function muscleState(key,logs,k,T,bf){
-  let E=-Infinity,ref=null,last=null;const act=[];
+  let E=-Infinity,ref=null,last=null,soft=1,sE=0;const act=[];
   for(const l of logs){
     const ld=l.load&&l.load[key];
     if(!ld||l.t>T)continue;
+    if(l.ct&&l.ct!=="hiit"){ /* cardio breve o LISS: stanca in proporzione al carico, non porta il muscolo a zero; sotto un quarto di serie non conta */
+      if(ld>.25){const hp=need(k,ld),re=hp-(T-l.t)/H;if(re>0){soft=Math.min(soft,1-Math.min(1,ld)*re/hp);sE=Math.max(sE,re);}}
+      continue;
+    }
     const hp=need(k,ld)*(bf?bf(l,key):1),e=l.t+hp*H;
     last=l.t;act.push({hp,e});if(e>=E){E=e;ref={hp,ld};}
   }
-  if(last===null)return{pct:100,raw:null,left:0,eff:0,need:0,last:null};
-  const left=Math.max(0,(E-T)/H);
-  const raw=left>0?1-left/Math.max(...act.filter(a=>a.e>T).map(a=>a.hp)):1+(T-E)/H/ref.hp;
+  if(last===null)return{pct:Math.floor(soft*100),raw:sE?soft:null,left:sE,eff:0,need:0,last:null};
+  const lh=Math.max(0,(E-T)/H),left=Math.max(lh,sE);
+  let raw=lh>0?1-lh/Math.max(...act.filter(a=>a.e>T).map(a=>a.hp)):1+(T-E)/H/ref.hp;if(sE)raw=Math.min(raw,soft);
   return{pct:Math.min(100,Math.max(0,Math.floor(raw*100))),raw,left,eff:ref.ld,need:ref.hp,last};
 }
 const DOMS_PEN=[0,0,0,10,20,30],DOMS_CAP=[100,100,100,100,84,74];
@@ -1358,7 +1374,7 @@ const color=p=>p>=100?"ok":p>=75?"mid":"low";
 /* barra di recupero: stima della prestazione, veloce all'inizio e lenta alla fine (−1 ripetizione su ~10 a metà del tempo) */
 const REC_K=3.2,recDisp=x=>x>=1?100:Math.max(0,Math.floor(100*(1-Math.exp(-REC_K*x))/(1-Math.exp(-REC_K))));
 const recHue=p=>p>=100?125:p>=75?35+40*(p-75)/25:35*p/75;
-function heavyLeg(l){if(l.kind==="hiit")return true;const L=l.load||{};return(L.quad||0)+(L.femorali||0)+(L.glutei||0)+(L.add_mag||0)>=3;}
+function heavyLeg(l){if(l.kind==="hiit"&&(!l.ct||l.ct==="hiit"||l.hard))return true;const L=l.load||{};return(L.quad||0)+(L.femorali||0)+(L.glutei||0)+(L.add_mag||0)>=3;}
 function lastOcc(hhmm,ref){
   const w=String(hhmm||"07:00").split(":").map(Number),d=new Date(ref);
   let t=new Date(d.getFullYear(),d.getMonth(),d.getDate(),w[0]||0,w[1]||0).getTime();
@@ -1368,7 +1384,7 @@ const WAKE0=16,WAKE1=24;
 function wakePen(a){if(a<=WAKE0)return 0;const full=4+0.4*a;return a>=WAKE1?full:full*(a-WAKE0)/(WAKE1-WAKE0);}
 /* fatica generale da allenamento: dose = carico di ogni muscolo × massa muscolare, si dimezza ogni 12 ore */
 const SYS_W={dorsali:1,quad:1,glutei:1,femorali:1,centro:0.7,petto:0.7,add_mag:0.7,lombari:0.7},SYS_W0=0.35,SYS_K=1.7,SYS_HL=12,SYS_MAX=40,HIIT_D=15;
-function sysDose(l){if(l.kind==="hiit")return HIIT_D;const L=l.load||{};let d=0;for(const k in L)d+=(+L[k]||0)*(SYS_W[k]??SYS_W0);return d;}
+function sysDose(l){if(l.kind==="hiit")return!l.ct||l.ct==="hiit"?HIIT_D*(l.red?.75:1):l.hard?Math.min(HIIT_D,HIIT_D*.6*(+l.min||0)/20):HIIT_D*.25*(+l.min||0)/45;const L=l.load||{};let d=0;for(const k in L)d+=(+L[k]||0)*(SYS_W[k]??SYS_W0);return d;}
 function sysEta(c,logs,T){
   const s0=systemic(c,logs,T);if(s0.score>=85||!s0.parts.some(p=>/allenament/.test(p[0])))return null;
   for(let h=0.25;h<=30;h+=0.25)if(systemic(c,logs,T+h*H).score>=85)return h;
@@ -1417,8 +1433,8 @@ const newState=()=>({kMig:2,k:{...K0},exp:{},last:{},check:{t:0,sleep:7,wake:"07
 const PG_KEYS=["gorilla","toro","leone","lupo","drago"];
 function pgFix(p){p=p||{};const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0)),via={};for(const k of [3,4,5,6])if(p.via&&PG_KEYS.includes(p.via[k]))via[k]=p.via[k];const l=p.look||{};
   if(+p.rv!==2){p={...p,s:1};for(const k in via)delete via[k];}
-  return{rv:2,s:Math.max(1,n(p.s,6)),via,...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
-const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-600)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(s.ckOld&&typeof s.ckOld==="object"?{ckOld:{...Object.fromEntries(["n","s","ra","ro","w"].map(k=>[k,Math.max(0,Math.round(+s.ckOld[k])||0)])),...(s.ckOld.rc&&/^\d{4}-\d\d-\d\d$/.test(s.ckOld.rc.d)&&Number.isFinite(+s.ckOld.rc.v)?{rc:{d:s.ckOld.rc.d,v:Math.max(1,Math.min(100,+s.ckOld.rc.v)),nb:Math.min(3,Math.max(0,+s.ckOld.rc.nb||0)),hs:Math.max(0,+s.ckOld.rc.hs||0)}}:{})}}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
+  return{rv:2,s:Math.max(1,n(p.s,6)),via,...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cg:(Array.isArray(p.cg)?p.cg:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cc:(Array.isArray(p.cc)?p.cc:[]).map(Number).filter(t=>t>0).slice(-400),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
+const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-600)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(s.car&&typeof s.car==="object"?{car:carFix(s.car)}:{}),...(s.ckOld&&typeof s.ckOld==="object"?{ckOld:{...Object.fromEntries(["n","s","ra","ro","w"].map(k=>[k,Math.max(0,Math.round(+s.ckOld[k])||0)])),...(s.ckOld.rc&&/^\d{4}-\d\d-\d\d$/.test(s.ckOld.rc.d)&&Number.isFinite(+s.ckOld.rc.v)?{rc:{d:s.ckOld.rc.d,v:Math.max(1,Math.min(100,+s.ckOld.rc.v)),nb:Math.min(3,Math.max(0,+s.ckOld.rc.nb||0)),hs:Math.max(0,+s.ckOld.rc.hs||0)}}:{})}}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
 
 /* Catalogo esercizi: [gruppo, nome, muscoli [chiave, quota, allungamento], multiarticolare pesante] */
 const EXDB=[
@@ -1578,6 +1594,30 @@ const inDays=d=>d<=0?"oggi":d===1?"domani":`tra ${d} giorni`;
 const agoDays=d=>d<=0?"oggi":d===1?"ieri":`${d} giorni fa`;
 const HIIT_NEW=()=>({name:"HIIT",mu:[["polpacci",2],["quad",1],["femorali",1],["glutei",1],["add_mag",0.5]]});
 const hasHiit=pl=>!!(pl&&pl.hiit&&Array.isArray(pl.hiit.mu));
+/* ---------- Cardio: HIIT, breve o LISS. Nel registro resta kind "hiit", con ct = tipo (assente = HIIT) ----------
+   una sessione piena = un HIIT 4×4 = 45 minuti a ritmo facile; un minuto intenso ne vale due facili, come nelle linee guida OMS */
+const CARD_EQ={tapis:["Tapis roulant",.8],corsa:["Corsa",1],cammino:["Camminata",.35],bici:["Bici",.5],elli:["Ellittica",.5],rower:["Vogatore",.6]};
+const cardDef=C=>Math.max(1,Math.round(2*C/7)); /* 2 a settimana, riportate alla durata del ciclo */
+const cardN=pl=>pl&&pl.cardio&&pl.cardio.n>0?pl.cardio.n:hasHiit(pl)?cardDef(cycOf(pl)):0;
+const hasCard=pl=>hasHiit(pl)||cardN(pl)>0;
+const isH=l=>l.kind==="hiit"&&(!l.ct||l.ct==="hiit"),cardTough=l=>isH(l)||(l.kind==="hiit"&&!!l.hard),cardEasy=l=>l.kind==="hiit"&&!cardTough(l);
+const cardPt=l=>l.kind!=="hiit"?0:isH(l)?(l.red?.75:1):Math.min(l.ct==="liss"?4/3:1,(+l.min||0)*(l.hard?2:1)/45);
+const cardName=l=>l.ct==="hiit"?`${(plan.hiit&&plan.hiit.name)||"HIIT"}${l.red?", versione ridotta":""}`:`${l.ct==="liss"?"LISS":"Cardio breve"} ${l.min} min, ${CARD_EQ[l.eq][0].toLowerCase()}`;
+/* affaticamento di gambe: l'HIIT usa le serie equivalenti della scheda, gli altri una quota stimata per durata, intensità e attrezzo */
+function cardLoad(l){const f=l.ct==="hiit"?(l.red?.75:1):CARD_EQ[l.eq][1]*(l.hard?.5*l.min/20:l.ct==="liss"?.3*l.min/45:.15*l.min/20),L={},h=hiitLoad();for(const k in h){const v=Math.round(h[k]*f*100)/100;if(v>0)L[k]=v;}return L;}
+const carFix=c=>{c=c&&typeof c==="object"?c:{};const n=(v,a,b,d)=>{v=Math.round((+v||d)/5)*5;return Math.max(a,Math.min(b,v));};return{ct:["hiit","breve","liss"].includes(c.ct)?c.ct:"hiit",eq:CARD_EQ[c.eq]?c.eq:"tapis",hard:!!c.hard,red:!!c.red,mb:n(c.mb,5,30,15),ml:n(c.ml,30,120,45)};};
+const carNow=()=>{const c=carFix(lg.car||st.car);if(c.ct==="hiit"&&!hasHiit(plan))c.ct="liss";return lg.car=c;};
+const carLog=c=>({ct:c.ct,...(c.ct==="hiit"?{red:c.red?1:0}:{eq:c.eq,min:c.ct==="liss"?c.ml:c.mb,...(c.ct==="breve"&&c.hard?{hard:1}:{})})});
+/* cicli in cui hai fatto tutto il cardio previsto: valgono un premio. Senza sedute coi pesi, i cicli partono dal primo cardio */
+function cardCyc(L,T){
+  const P=pgOf(),C=cycOf(plan),D=24*H,c=L.filter(l=>l.kind==="hiit"&&l.t<=T&&cardPt(l)>=.3),has=new Set(c.map(l=>l.t)),done=(P.cc||[]).filter(t=>has.has(t)),cg=P.cg||[],now=cardN(plan);
+  let W=[];if(plan.sessions.length)W=cycList(T,L);else{let e=-1;for(const l of c){const s=d0(l.t);if(s>=e){e=addD(s,C);W.push({s,e});}}}
+  const need=t=>{let n=null;for(const x of cg)if(x[0]<=t)n=x[3];return n===null?now:n;};
+  for(const w of W){const n=w.e>T?now:need(w.e),q=c.filter(l=>l.t>=w.s&&l.t<w.e);if(n>0&&q.length>=n){const t=q[n-1].t;if(!done.some(x=>Math.abs(x-t)<C*.6*D))done.push(t);}}
+  const xp=t=>{let n=now,d=cardDef(C);for(const x of cg)if(x[0]<=t){n=x[3];d=Math.max(1,Math.round(x[1]));}return Math.round(XP.card*Math.min(1,Math.max(1,n)/d));};
+  const w=W[W.length-1],in_=w&&T<w.e?c.filter(l=>l.t>=w.s).length:c.filter(l=>dDiff(l.t,T)<C).length;
+  return{done:done.sort((a,b)=>a-b),xp,in:in_,of:now,cur:!!(w&&T<w.e)};
+}
 let plan=emptyPlan(),st=newState(),logs=[],chk=null,draft=null,dirty=false,view="oggi",lastPick=null,lgAsk=null,planAsk=null;
 const openS=new Set([0]),openMu=new Set();
 const lg={sel:null,ex:[],edited:false};
@@ -1741,6 +1781,7 @@ const DOMS_TXT=["","Livello 1: niente.","Livello 2: lo senti solo se premi o all
 function stressWeek(T){const days=new Set();for(let i=0;i<7;i++)days.add(dayKey(T-i*24*H));const v=(st.checks||[]).filter(c=>days.has(c.d)&&typeof c.stress==="number").map(c=>c.stress);if(v.length<3)return{avg:null,f:1};const avg=v.reduce((a,b)=>a+b,0)/v.length;return{avg,f:Math.round(Math.min(1.2,1+0.1*Math.max(0,avg-1))*100)/100};}
 function renderSf(T){const w=stressWeek(T),el=$("#mu-sf");if(!el)return;el.hidden=!(w.f>1);if(w.f>1)el.textContent=`Settimana stressante (media ${nf(w.avg,1)} su 3): recupero dei muscoli più lento del ${Math.round((w.f-1)*100)}%.`;}
 const kNow=(m,T)=>(st.k[m]??K0[m])*stressWeek(T).f;
+const alP=n=>(n===8||n===11||(n>=80&&n<90)?"all'":"al ")+n+"%"; /* al 52%, all'84% */
 function allMus(T){const M={},sf=stressWeek(T).f;for(const [k] of MU){const s=muscleState(k,logs,(st.k[k]??K0[k])*sf,T),d=domsLv(chk.doms&&chk.doms[k]);M[k]={...s,base:s.pct,pct:withDoms(s.pct,d),doms:d,disp:withDoms(recDisp(s.raw==null?1:s.raw),d)};}return M;}
 function sessStatus(s,M){
   const pr=primaries(s);let worst=null;
@@ -1768,7 +1809,7 @@ function recommend(T){
   const nm=j=>S[j].name,low=k=>LBL[k].toLowerCase();
   const why=w=>w.left>0?fmtH(w.left):"ancora indolenzito";
   const lines=[];let title;
-  if(!free.length){pick=-1;title="Oggi riposo";nx=0;lines.push(`Hai fatto tutte le sedute del ciclo, che finisce ${toEnd<=1?"oggi":dayTxt(addD(cur.e,-1))}. Il prossimo parte ${inDays(toEnd)} con ${S[0].name}: fino ad allora riposo${hasHiit(plan)?" o HIIT":""}.`);}
+  if(!free.length){pick=-1;title="Oggi riposo";nx=0;lines.push(`Hai fatto tutte le sedute del ciclo, che finisce ${toEnd<=1?"oggi":dayTxt(addD(cur.e,-1))}. Il prossimo parte ${inDays(toEnd)} con ${S[0].name}: fino ad allora riposo${hasCard(plan)?" o cardio":""}.`);}
   else if(sys.score<75){
     const ok=free.filter(j=>stt[j].c!=="low").sort((a,b)=>totSets(S[a])-totSets(S[b]));
     if(ok.length){pick=ok[0];title=nm(pick);lines.push("La prontezza generale è sotto 75: fai la seduta più corta tra quelle pronte, oppure riposa.");}
@@ -1783,22 +1824,23 @@ function recommend(T){
   }
   if(!cur&&free.length)lines.push(`${cycList(T).length?"Il ciclo precedente è finito":"Nessun ciclo in corso"}: il prossimo, di ${C} giorni, parte con ${S[0].name}.`);
   if(pick>=0&&stt[pick].sec.length)lines.push(`Occhio a ${stt[pick].sec.map(low).join(", ")}: lavorano da secondari e sono ancora affaticati.`);
-  const lh=[...logs].reverse().find(l=>l.kind==="hiit"&&l.t<=T);
-  if(pick>=0&&lh&&T-lh.t<3*H)lines.push(`Hai fatto l'HIIT da meno di 3 ore: aspetta ancora ${Math.ceil((3*H-(T-lh.t))/60000)} minuti prima dei pesi, soprattutto se sono gambe.`);
+  const lh=[...logs].reverse().find(l=>cardTough(l)&&l.t<=T);
+  if(pick>=0&&lh&&T-lh.t<3*H)lines.push(`Hai fatto ${isH(lh)?"l'HIIT":"cardio intenso"} da meno di 3 ore: aspetta ancora ${Math.ceil((3*H-(T-lh.t))/60000)} minuti prima dei pesi, soprattutto se sono gambe.`);
   return{sys,M,S,n,nx,stt,pick,title,lines,order,C,done,ago,cur,toEnd};
 }
-function hiitLoad(){const L={};for(const [k,v] of ((plan.hiit&&plan.hiit.mu)||[]))L[k]=Math.round(((L[k]||0)+(Number(v)||0))*100)/100;return L;}
+function hiitLoad(){const L={};for(const [k,v] of ((plan.hiit&&plan.hiit.mu)||HIIT_NEW().mu))L[k]=Math.round(((L[k]||0)+(Number(v)||0))*100)/100;return L;}
+const cardLine=T=>{const c=cardCyc(logs,T);return`Cardio ${c.cur?"in questo ciclo":`negli ultimi ${cycOf(plan)} giorni`}: ${c.in} su ${c.of}.${!c.cur&&plan.sessions.length&&c.in?" Per il premio si conta dal prossimo ciclo.":""}`;};
 function hiitCheck(T,R){
   R=R||recommend(T);
   const M=R.M,sys=R.sys,hl=hiitLoad(),keys=Object.keys(hl).filter(k=>hl[k]>0&&M[k]);
   const low=k=>LBL[k].toLowerCase(),lines=[];let lv=0,worst=null;
   for(const k of keys){const m=M[k];if(!worst||m.pct<worst.pct)worst={k,...m};}
-  if(worst&&worst.pct<75){lv=2;lines.push(`${LBL[worst.k]} al ${worst.disp}%, ${worst.left>0?fmtH(worst.left):"ancora indolenziti"}: correre adesso abbassa la qualità delle ripetute e allunga il recupero delle gambe.`);}
-  else if(worst&&worst.pct<100){lv=1;lines.push(`${LBL[worst.k]} al ${worst.disp}%: si può fare, ma in versione ridotta.`);}
-  if(sys.score<75){lv=2;lines.push(`Prontezza generale ${sys.score}: sotto 75 niente HIIT.`);}
+  if(worst&&worst.pct<75){lv=2;lines.push(`${LBL[worst.k]} ${alP(worst.disp)}, ${worst.left>0?fmtH(worst.left):"ancora indolenziti"}: farlo adesso abbassa la qualità delle ripetute e allunga il recupero delle gambe.`);}
+  else if(worst&&worst.pct<100){lv=1;lines.push(`${LBL[worst.k]} ${alP(worst.disp)}: si può fare, ma in versione ridotta.`);}
+  if(sys.score<75){lv=2;lines.push(`Prontezza generale ${sys.score}: sotto 75 niente cardio intenso.`);}
   else if(sys.score<85){lv=Math.max(lv,1);lines.push(`Prontezza generale ${sys.score}: versione ridotta.`);}
   const lw=[...logs].reverse().find(l=>l.kind==="plan"&&l.t<=T),wait=lw?3*H-(T-lw.t):0;
-  if(wait>0&&lv<2){lv=3;lines.push(`Hai finito i pesi da poco: aspetta ancora ${Math.ceil(wait/60000)} minuti, così tra pesi e HIIT passano almeno 3 ore.`);}
+  if(wait>0&&lv<2){lv=3;lines.push(`Hai finito i pesi da poco: aspetta ancora ${Math.ceil(wait/60000)} minuti, così tra pesi e cardio intenso passano almeno 3 ore.`);}
   if(lv===0)lines.push("Gambe pronte e prontezza alta: via libera.");
   if(lv===0||lv===3)lines.push("Protocollo pieno: 4 ripetute da 4 minuti, oppure 3 blocchi da 8 minuti di 15/15.");
   if(lv===1)lines.push("Versione ridotta: 3 ripetute da 4 minuti, oppure 2 blocchi da 8 minuti di 15/15.");
@@ -1811,8 +1853,8 @@ function hiitCheck(T,R){
     }
   }
   if(new Date(T).getHours()>=20&&lv!==2)lines.push("È sera: se finisci a meno di un'ora da quando vai a dormire, rimanda, perché l'HIIT a ridosso del sonno può disturbarlo.");
-  const C=cycOf(plan),cu=cycNow(T),n10=logs.filter(l=>l.kind==="hiit"&&l.t<=T&&(cu?l.t>=cu.s:dDiff(l.t,T)<C)).length;
-  lines.push(`HIIT ${cu?"in questo ciclo":`negli ultimi ${C} giorni`}: ${n10} su 2.`);
+  if(lv===2)lines.push("Un LISS o un cardio breve a ritmo facile invece va bene: affatica meno le gambe e non toglie Recupero.");
+  lines.push(cardLine(T));
   const V=[["Pronto","ok"],["Versione ridotta","mid"],["Non oggi","low"],["Aspetta","mid"]][lv];
   return{lv,label:V[0],c:V[1],lines};
 }
@@ -1835,9 +1877,10 @@ function renderOggi(){
   if(HC&&R.pick<0&&HC.lv===0)R.lines.push("Le gambe però sono pronte: può essere la giornata giusta per l'HIIT.");
   $("#rec-t").textContent=R.title;
   $("#rec-d").innerHTML=R.lines.map(l=>`<p>${esc(l)}</p>`).join("");
-  const hv=$("#hiit-v"),hd=$("#hiit-d");hv.hidden=!HC;
-  if(HC){hv.textContent=HC.lv===2?"HIIT: non oggi":"HIIT: oggi";hv.className="hbox "+HC.c+(HC.lv===0&&R.pick<0&&!trT.length&&!hiT&&!lsd?" now":"");hv.setAttribute("aria-expanded",String(hiitOpen));
+  const hv=$("#hiit-v"),hd=$("#hiit-d");hv.hidden=!hasCard(plan);
+  if(HC){hv.textContent="Cardio: "+["HIIT sì","HIIT ridotto","solo facile","tra poco"][HC.lv];hv.className="hbox "+HC.c+(HC.lv===0&&R.pick<0&&!trT.length&&!hiT&&!lsd?" now":"");hv.setAttribute("aria-expanded",String(hiitOpen));
     hd.hidden=!hiitOpen;hd.innerHTML=`<p><b>HIIT: ${esc(HC.label.toLowerCase())}</b></p>`+HC.lines.map(l=>`<p>${esc(l)}</p>`).join("");}
+  else if(hasCard(plan)){const c=cardCyc(logs,T);hv.textContent=`Cardio: ${c.in} su ${c.of}`;hv.className="hbox ok";hv.setAttribute("aria-expanded",String(hiitOpen));hd.hidden=!hiitOpen;hd.innerHTML=`<p>${esc(cardLine(T))}</p><p>LISS o cardio breve a ritmo facile vanno bene anche nei giorni di riposo. Nei giorni di gambe, meglio dopo i pesi.</p>`;}
   else hd.hidden=true;
   const word={ok:"pronta",mid:"quasi",low:"ferma"},rank={ok:0,mid:1,low:2};
   const sc=sys.score>=85?"ok":sys.score>=75?"mid":"low";
@@ -2115,17 +2158,17 @@ const pgSceneOf=(s,v)=>s>=3&&v?PG_VIE[v].sc:"sera";
 const PG_LV=[1,10,18,26,35,45],PG_ART=2; /* livelli minimi degli stadi; PG_ART = ultimo stadio che ha già il suo disegno */
 const PG_ZONE={schiena:["Schiena",["dorsali","centro","lombari"]],petto:["Petto",["petto"]],spalle:["Spalle",["delt_ant","delt_lat","delt_post"]],braccia:["Braccia",["bicipiti","tricipiti"]],cosce:["Cosce e glutei",["quad","femorali","glutei","add_mag"]],polpacci:["Polpacci",["polpacci"]],addome:["Addome",["addome"]]};
 const PG_SPL={gorilla:["dorsali","centro","delt_post","bicipiti"],toro:["quad","femorali","glutei","add_mag","polpacci"],leone:["petto","delt_ant","delt_lat","tricipiti"]};
-const PG_WHAT={gorilla:"schiena e bicipiti",toro:"gambe e polpacci",leone:"petto, spalle, tricipiti",lupo:"HIIT",drago:"tutto in equilibrio"};
+const PG_WHAT={gorilla:"schiena e bicipiti",toro:"gambe e polpacci",leone:"petto, spalle, tricipiti",lupo:"cardio",drago:"tutto in equilibrio"};
 const pgOf=()=>{if(!st.pg)st.pg=pgFix({});return st.pg;};
 let pgMemo=null;
 /* ---------- Statistiche: salgono con gli allenamenti, calano piano dopo una lunga pausa ----------
    g = giorni di tolleranza (cicli per Costanza), f = quanto perde al giorno dopo, r = quanto riprende ogni volta. Mai sotto PS_MIN del massimo */
 const nd=d=>nf(d,Math.abs(d-Math.round(d))<.05?0:1);
-const PS_MIN=.7,PS={fiato:{g:28,f:.004,r:.06,s:"Un HIIT lo ferma"},costanza:{g:4,f:.0025,r:.1,s:"Un ciclo completo lo ferma"}};
+const PS_MIN=.7,PS={costanza:{g:4,f:.0025,r:.1,s:"Un ciclo completo lo ferma"}};
 /* i controlli più vecchi di circa un anno escono dal registro, ma restano contati: esperienza, medaglie e Recupero non tornano indietro */
 const CK_MAX=400,ckOld=()=>({n:0,s:0,ra:0,ro:0,w:0,...(st.ckOld||{})});
 function ckTrim(){
-  const a=(st.checks||[]).slice().sort((x,y)=>x.d<y.d?-1:1);if(a.length<=CK_MAX)return;const cut=a.slice(0,a.length-CK_MAX+70),o=ckOld(),tr=new Set(logs.map(l=>dayKey(l.t))),N=d=>{const[x,y,z]=d.split("-").map(Number);return Date.UTC(x,y-1,z)/864e5;};
+  const a=(st.checks||[]).slice().sort((x,y)=>x.d<y.d?-1:1);if(a.length<=CK_MAX)return;const cut=a.slice(0,a.length-CK_MAX+70),o=ckOld(),tr=new Set(logs.filter(l=>!cardEasy(l)).map(l=>dayKey(l.t))),N=d=>{const[x,y,z]=d.split("-").map(Number);return Date.UTC(x,y-1,z)/864e5;};
   let run=0,pv=null;for(const c of cut){o.n++;if((+c.sleep||0)>=7)o.s++;if(!tr.has(c.d))c.rest?o.ra++:o.ro++;const n=N(c.d);if(pv!==null&&n-pv===1)run++;else{o.w+=Math.floor(run/7);run=1;}pv=n;}o.w+=Math.floor(run/7);
   {const k=cut[cut.length-1].d,[x,y,q]=k.split("-").map(Number),z=pgRecup(logs,new Date(x,y-1,q,23,59).getTime());o.rc={d:k,v:Math.round(z.v*100)/100,nb:z.nb,hs:z.hs};}
   st.ckOld=o;st.checks=a.slice(cut.length);
@@ -2143,6 +2186,7 @@ function fzTarget(){const C=cycOf(plan),n=plan.sessions.reduce((a,x)=>a+x.ex.red
 const fzMemo=new Map();
 function fzPct(l,L,i){ /* recupero dei muscoli all'inizio della seduta: salvato con la seduta, altrimenti ricalcolato */
   if(l.rp)return l.rp;const key=l.id+"|"+i;let r=fzMemo.get(key);if(r)return r;r={};const pr=L.slice(0,i);
+  if(l.kind==="hiit"){for(const m in (l.load||{}))r[m]=muscleState(m,pr,st.k[m]??K0[m],l.t).pct;}
   for(const e of (l.ex||[]))for(const m of (e.dm||[]))if(!(m in r))r[m]=muscleState(m,pr,st.k[m]??K0[m],l.t).pct;if(fzMemo.size>3000)fzMemo.clear();fzMemo.set(key,r);return r;
 }
 function fzSession(l,L,i){ /* serie valide e serie perse per riposo non rispettato */
@@ -2151,31 +2195,42 @@ function fzSession(l,L,i){ /* serie valide e serie perse per riposo non rispetta
     for(const x of a){const w=fzRir(x.rir);v+=w*f;lost+=w*(1-f);}}
   return{v,lost};
 }
-function pgForza(L,T,keep){
-  const P=pgOf(),D=24*H,[tv,tc]=fzTarget();let tg=(P.tg||[]).slice();const lt=tg[tg.length-1];
-  /* se la scheda cambia, il passato resta misurato con l'obiettivo di allora */
-  if(!lt)tg=[[0,tv,tc]];else if(Math.abs(lt[1]-tv)>.5||lt[2]!==tc){if(lt[0]&&T-lt[0]<D)tg.pop();tg.push([T,tv,tc]);}
-  if(keep)P.tg=tg.slice(-40);
-  const S=[];L.forEach((l,i)=>{if(l.kind==="plan"&&l.t<=T)S.push([l,i]);});if(!S.length)return{F:1,peak:1,sum:0,lost:0,tv,tc,off:false,left:null,n:0};
-  const rec={};for(const e of recordBook(L).events)rec[e.t]=(rec[e.t]||0)+1;
-  const t0=d0(S[0][0].t),N=Math.max(0,Math.round((d0(T)-t0)/D)),by={};for(const[l,i]of S){const k=Math.round((d0(l.t)-t0)/D);(by[k]=by[k]||[]).push([l,i]);}
+/* obiettivi nel tempo: se la scheda cambia, il passato resta misurato con quello di allora */
+function tgHist(h,T,v){h=(h||[]).slice();const lt=h[h.length-1];if(!lt)return[[0,...v]];if(v.some((x,i)=>Math.abs(lt[i+1]-x)>.01)){if(lt[0]&&T-lt[0]<24*H)h.pop();h.push([T,...v]);}return h.slice(-40);}
+/* motore comune a Forza e Resistenza. S = sessioni {t, v = quanto valgono, lost = quanto è andato perso, mul = bonus sul guadagno}; wn = cicli su cui si misura il ritmo, ok = quota che basta per il 100 */
+function fzRun(S,T,tg,wn=2,ok=FZ.ok){
+  const D=24*H,[,tv,tc]=tg[tg.length-1];if(!S.length)return{F:1,peak:1,sum:0,lost:0,tv,tc,off:false,left:null,n:0};
+  const t0=d0(S[0].t),N=Math.max(0,Math.round((d0(T)-t0)/D)),by={};for(const x of S){const k=Math.round((d0(x.t)-t0)/D);(by[k]=by[k]||[]).push(x);}
   const a=new Array(N+1).fill(0),lo=new Array(N+1).fill(0),sum=(z,i,n)=>{let r=0;for(let j=Math.max(0,i-n+1);j<=i;j++)r+=z[j];return r;};
   let F=1,peak=1,u=0,b=0,ls=0,under=false,G=FZ.g0,ti=0;
   for(let i=0;i<=N;i++){
-    while(ti+1<tg.length&&tg[ti+1][0]<=t0+i*D+D-1)ti++;const[,V,C]=tg[ti];
+    while(ti+1<tg.length&&tg[ti+1][0]<=t0+i*D+D-1)ti++;const V=tg[ti][1],C=tg[ti][2];
     if(by[i]&&i-ls>=FZ.gap)b=i; /* rientro dopo una pausa: il ritmo si misura da qui */
-    const M=()=>{const w=Math.max(5,Math.min(2*C,i-b+1));return 100*Math.min(1,sum(a,i,w)/(V*w/C)/FZ.ok);};
-    for(const[l,j]of by[i]||[]){
-      const q=fzSession(l,L,j),c=Math.min(q.v,Math.max(0,1.1*V-sum(a,i,C)));a[i]+=c;lo[i]+=q.lost;ls=i;
-      let g=(FZ.top-F)*C/FZ.tau*(c/V)*(1+.1*Math.min(3,rec[l.t]||0));const m=M();
+    const M=()=>{const w=Math.max(5,Math.min(wn*C,i-b+1));return 100*Math.min(1,sum(a,i,w)/(V*w/C)/ok);};
+    for(const q of by[i]||[]){
+      const c=Math.min(q.v,Math.max(0,1.1*V-sum(a,i,C)));a[i]+=c;lo[i]+=q.lost;ls=i;
+      const g=(FZ.top-F)*C/FZ.tau*(c/V)*q.mul,m=M();
       if(F<peak-.05)F=Math.min(peak,Math.max(F,Math.min(F+g*FZ.up,m)));else F=Math.min(100,Math.max(F,Math.min(F+g,m)));
       peak=Math.max(peak,F);
     }
-    under=F>M()+.01&&F>1.5;if(!(under&&b&&i-b<5))u=under?u+1:Math.max(0,u-2); /* primi 5 giorni dopo una pausa: il conto resta fermo */G=FZ.g0-(FZ.g0-FZ.g1)*Math.max(0,F-50)/50;
+    under=F>M()+.01&&F>1.5;if(!(under&&b&&i-b<5))u=under?u+1:Math.max(0,u-2); /* primi 5 giorni dopo una pausa: il conto resta fermo */
+    G=FZ.g0-(FZ.g0-FZ.g1)*Math.max(0,F-50)/50;
     if(under&&u>G)F=Math.min(F,Math.max(M(),PS_MIN*peak,F*(1-FZ.fall)));
   }
-  const V=tg[tg.length-1][1],C=tg[tg.length-1][2];
-  return{F,peak,sum:sum(a,N,C),lost:sum(lo,N,C),tv:V,tc:C,off:under&&u>G,left:under?Math.max(0,Math.ceil(G-u)):null,n:S.length};
+  return{F,peak,sum:sum(a,N,tc),lost:sum(lo,N,tc),tv,tc,off:under&&u>G,left:under?Math.max(0,Math.ceil(G-u)):null,n:S.length};
+}
+function pgForza(L,T,keep){
+  const P=pgOf(),tg=tgHist(P.tg,T,fzTarget()),S=[],rec={};if(keep)P.tg=tg;
+  for(const e of recordBook(L).events)rec[e.t]=(rec[e.t]||0)+1;
+  L.forEach((l,i)=>{if(l.kind==="plan"&&l.t<=T)S.push({t:l.t,...fzSession(l,L,i),mul:1+.1*Math.min(3,rec[l.t]||0)});});
+  return fzRun(S,T,tg);
+}
+/* Resistenza (1-100): 2 sessioni piene a settimana; l'intenso con le gambe stanche vale meno; il cardio del ciclo completato raddoppia l'ultima sessione */
+function pgCardio(L,T,keep){
+  const P=pgOf(),C=cycOf(plan),cg=tgHist(P.cg,T,[2*C/7,C,cardN(plan)]),cc=cardCyc(L,T),win=new Set(cc.done),S=[];if(keep){P.cg=cg;P.cc=cc.done.slice(-400);}
+  L.forEach((l,i)=>{if(l.kind!=="hiit"||l.t>T)return;const v=cardPt(l),q=cardTough(l)?Object.values(fzPct(l,L,i)):[],f=q.length?fzRest(Math.min(...q)):1;S.push({t:l.t,v:v*f,lost:v*(1-f),mul:win.has(l.t)?2:1});});
+  /* le sessioni sono poche: si misura su 3 cicli, così non conta in che giorno cadono */
+  const z=fzRun(S,T,cg,3,.9),fr=addD(d0(T),1-C);return{...z,raw:S.filter(x=>x.t>=fr).reduce((a,x)=>a+x.v,0),cc};
 }
 /* ---------- Recupero (1-100): parte da 85 e si difende ----------
    sale nei giorni fatti bene (controllo, 7 ore, consiglio seguito); scende per notti corte, allenamenti contro il consiglio, stress alto ignorato, assenza dei controlli */
@@ -2213,7 +2268,7 @@ function reTxt(z){
     w:q.length?`${z.v<RE.s?"Sotto il tuo livello normale, 85. ":""}Ha pesato: ${q.join(", ")}.`:z.v>=99.5?"Al massimo: continua così.":z.v>=90&&z.chk<RE.hiC&&z.days>=10?"Per superare 90 servono almeno 8 controlli ogni 10 giorni.":z.days?`Con ${n(g,"giorno fatto bene","giorni fatti bene")} arrivi a 100.`:""};
 }
 function pgStat(L,T,keep){
-  const P=pgOf(),C=cycOf(plan),pl=L.filter(l=>l.kind==="plan"&&l.t<=T),hi=L.filter(l=>l.kind==="hiit"&&l.t<=T);
+  const P=pgOf(),C=cycOf(plan),pl=L.filter(l=>l.kind==="plan"&&l.t<=T);
   /* ciclo completato = momento della seduta che lo chiude; quelli già presi restano anche se cambi scheda, finché la seduta esiste */
   const ids=plan.sessions.map(x=>x.id),has=new Set(pl.map(l=>l.t)),cy=(P.cy||[]).filter(t=>has.has(t));
   if(ids.length)for(const c of cycList(T,L)){const q=ids.map(i=>pl.find(l=>l.sid===i&&l.t>=c.s&&l.t<c.e));if(q.every(Boolean)){const t=Math.max(...q.map(l=>l.t));if(!cy.some(x=>Math.abs(x-t)<C*.6*24*H))cy.push(t);}}
@@ -2222,7 +2277,9 @@ function pgStat(L,T,keep){
   const z=pgForza(L,T,keep),zv=Math.max(1,Math.round(z.F)),zm=Math.max(zv,Math.round(z.peak)),zl=Math.round(z.lost),zn=Math.ceil(z.tv*FZ.ok);
   const out=[{k:"forza",n:"Forza",v:zv,x:z.F,max:zm,off:z.off,left:z.left,t:z.n?`${Math.round(z.sum)} serie a cedimento su ${Math.round(z.tv)} negli ultimi ${z.tc} giorni${zl>=1?`, ${zl} ${zl===1?"persa":"perse"} per riposo non rispettato`:""}`:"Sale con le serie a cedimento, a muscoli riposati",
     w:z.off&&zv<zm?`In calo, eri a ${zm}. Torna ad almeno ${zn} serie a cedimento per ciclo.`:zv<zm?`In risalita verso il tuo massimo, ${zm}.`:z.left!==null&&z.left<=14?`Sotto ritmo per restare a ${zv}: ${z.left?`comincia a calare ${inDays(z.left)}`:"sta per calare"}.`:""}];
-  if(hasHiit(plan))out.push(mk("fiato","Fiato",hi.length/60,hi.map(l=>l.t),hi.length?`${hi.length} HIIT ${hi.length===1?"registrato":"registrati"}`:"Sale con gli HIIT"));
+  if(hasCard(plan)){const c=pgCardio(L,T,keep),v=Math.max(1,Math.round(c.F)),m=Math.max(v,Math.round(c.peak));
+    out.push({k:"resistenza",n:"Resistenza",v,x:c.F,max:m,off:c.off,left:c.left,t:c.n?`${nf(c.raw,1)} sessioni piene negli ultimi ${c.tc} giorni; con 2 a settimana sono ${nf(c.tv,1)}. ${c.cc.cur?`Nel ciclo: ${c.cc.in} su ${c.cc.of}`:`In programma ${c.cc.of} a ciclo`}${c.lost>=.1?`. ${nf(c.lost,1)} ${c.lost<1.05?"persa":"perse"} per gambe stanche`:""}`:"Sale con il cardio: HIIT, sessioni brevi o LISS",
+      w:c.off&&v<m?`In calo, eri a ${m}. Torna a 2 sessioni di cardio a settimana.`:v<m?`In risalita verso il tuo massimo, ${m}.`:c.left!==null&&c.left<=14?`Sotto ritmo per restare a ${v}: ${c.left?`comincia a calare ${inDays(c.left)}`:"sta per calare"}.`:""});}
   const rz=pgRecup(L,T),rx=reTxt(rz),rv=Math.max(1,Math.round(rz.v));
   out.push({k:"recupero",n:"Recupero",v:rv,x:rz.v,max:Math.max(RE.s,rv),off:rv<RE.s,left:null,t:rx.t,w:rx.w},
     {...mk("costanza","Costanza",cy.length*C/220,cy,cy.length?`${cy.length} ${cy.length===1?"ciclo completato":"cicli completati"}`:"Sale quando completi un ciclo"),n_:cy.length});
@@ -2237,11 +2294,11 @@ function pgCalc(){
     const m={};for(const e of (l.ex||[])){for(const k of dmOf(e))m[k]=(m[k]||0)+(e.sets||0);}
     for(const k in PG_ZONE){const n=Math.max(0,...PG_ZONE[k][1].map(x=>m[x]||0));if(n)pt[k]+=Math.sqrt(Math.min(12,n));}}
   for(const k in pt)z[k]=1-Math.exp(-pt[k]/45);
-  /* via: ultimi 60 giorni, serie di ogni gruppo rispetto a una divisione in tre parti uguali; HIIT rispetto a 2 ogni 5 sedute coi pesi */
-  const rec=logs.filter(l=>T-l.t<60*24*H&&l.t<=T),pl=rec.filter(l=>l.kind==="plan"),nH=rec.length-pl.length,ss={};let tot=0;
+  /* via: ultimi 60 giorni, serie di ogni gruppo rispetto a una divisione in tre parti uguali; cardio rispetto a 2 sessioni ogni 5 sedute coi pesi */
+  const rec=logs.filter(l=>T-l.t<60*24*H&&l.t<=T),pl=rec.filter(l=>l.kind==="plan"),nH=rec.reduce((a,l)=>a+cardPt(l),0),ss={};let tot=0;
   for(const v in PG_SPL){ss[v]=pl.reduce((a,l)=>a+(l.ex||[]).reduce((b,e)=>b+(dmOf(e).some(k=>PG_SPL[v].includes(k))?(e.sets||0):0),0),0);tot+=ss[v];}
   const r={};for(const v in PG_SPL)r[v]=tot?ss[v]/tot*3:0;r.lupo=pl.length?nH/pl.length/.45:nH?2:0;
-  const w=[r.gorilla,r.toro,r.leone],bal=tot>0&&Math.max(...w)<=1.3*Math.min(...w)&&(!hasHiit(plan)||r.lupo>=.6)&&r.lupo<=1.3*Math.max(...w);
+  const w=[r.gorilla,r.toro,r.leone],bal=tot>0&&Math.max(...w)<=1.3*Math.min(...w)&&(!hasCard(plan)||r.lupo>=.6)&&r.lupo<=1.3*Math.max(...w);
   const any=tot>0||nH>0,top=!any?null:bal?"drago":Object.keys(r).sort((a,b)=>r[b]-r[a])[0];
   pgMemo={sig,z,r,top,stat:pgStat(logs,T,true)};return pgMemo;
 }
@@ -2253,7 +2310,7 @@ function statItems(id){
   return[...(up.length?[`<li class="ko-med"><i aria-hidden="true">▲</i> ${up.map(([n,d])=>`<b>${n}</b> +${nd(d)}`).join(" · ")}</li>`]:[]),...dn(al).map(([n,d,k])=>`<li class="ko-rst">▼ ${n} −${nd(-d)}${k==="recupero"?": contro il consiglio di oggi":""}</li>`)];
 }
 /* a fine seduta: muscoli allenati senza il riposo giusto */
-const restItems=l=>{const a=l&&l.rp?Object.entries(l.rp).filter(([,p])=>p<75).sort((x,y)=>x[1]-y[1]):[];return a.length?[`<li class="ko-rst">Riposo non rispettato: ${a.map(([m,p])=>`${esc(LBL[m].toLowerCase())} al ${p}%`).join(", ")}. Per la Forza queste serie valgono ${a[0][1]<=35?"zero o quasi":"meno"}.</li>`]:[];};
+const restItems=l=>{const a=l&&l.rp?Object.entries(l.rp).filter(([,p])=>p<75).sort((x,y)=>x[1]-y[1]):[];return a.length?[`<li class="ko-rst">Riposo non rispettato: ${a.map(([m,p])=>`${esc(LBL[m].toLowerCase())} ${alP(recDisp(p/100))}`).join(", ")}. ${l.kind==="hiit"?"Per la Resistenza questa sessione vale":"Per la Forza queste serie valgono"} ${a[0][1]<=35?"zero o quasi":"meno"}.</li>`]:[];};
 const growItems=id=>[...restItems(logs.find(l=>l.id===id)),...statItems(id),...pgZoneItems(),...obItems()];
 const pgZoneItems=()=>pgGrow().map(([k,q])=>`<li class="ko-med"><i aria-hidden="true">▲</i> Il tuo lottatore cresce: <b>${PG_ZONE[k][0]}</b>, taglia ${q}</li>`);
 const PG_ST=["Recluta","Sfidante"];
@@ -2274,7 +2331,7 @@ function evoReq(n){
   if(n>4){const to=n===5?65:85,lo=S.slice().sort((a,b)=>a.v-b.v)[0];add("tutte",`Tutte le caratteristiche a ${to}`,lo.v,to,lo.v<to?`La più bassa è ${lo.n}`:"");stat("recupero",95);}
   if(n===4||n===5){const g=S.filter(a=>a.v<a.max);add("forma","Nessuna caratteristica in calo",S.length-g.length,S.length,g.length?"Da recuperare: "+g.map(a=>a.n).join(", "):"");}
   if(n>=3&&n<6){
-    if(v==="lupo")add("via:lupo",`${EV_HI[n]} HIIT registrati`,S.find(a=>a.k==="fiato")?logs.filter(l=>l.kind==="hiit").length:0,EV_HI[n]);
+    if(v==="lupo")add("via:lupo",`${EV_HI[n]} sessioni piene di cardio`,Math.floor(logs.reduce((a,l)=>a+cardPt(l),0)+.01),EV_HI[n]);
     else if(v==="drago")n===5?all(4,4):all(n===3?2:3);
     else{const q=EV_VIA[v][n-3],w=[];for(let i=0;i<q.length;i+=2)if(zs.includes(q[i]))w.push([q[i],q[i+1]]);if(!w.length)all(n===3?2:3,1);else{const sum=w.reduce((a,[k,t])=>a+Math.min(t,z[k]),0),to=w.reduce((a,[,t])=>a+t,0);add("via:"+v,(nz=>w.length>1&&w[0][1]===w[1][1]?`${nz(0)} e ${nz(1).toLowerCase()} a taglia ${w[0][1]}`:w.map(([,t],i)=>`${i?nz(i).toLowerCase():nz(i)} a taglia ${t}`).join(" e "))(i=>PG_ZONE[w[i][0]][0].split(" ")[0]),sum,to,sum<to?"Adesso: "+w.map(([k])=>`${PG_ZONE[k][0].split(" ")[0].toLowerCase()} ${z[k]}`).join(", "):"");}}
   }
@@ -2383,7 +2440,7 @@ function renderPg(){
     $("#pg-obs").innerHTML=PG_LV.map((l,i)=>`<li><b>${esc(pgName(i+1,i>1?v:null,false))}</b>: ${i?`dal livello ${l}, più gli obiettivi`:"si parte da qui"}${i===P.s-1?" · <b>sei qui</b>":""}</li>`).join("");}
   $("#pg-how").innerHTML=`<b>Forza</b> sale con le serie a cedimento: RIR 0 vale 1, RIR 1 vale 0,6, RIR 2 vale 0,3. Se il muscolo non è recuperato, la serie vale meno, fino a zero. Un record aggiunge un piccolo bonus. Per restare in alto serve un ciclo pieno dopo l'altro: più sei in alto, prima comincia a calare.`;
   $("#pg-how2").innerHTML=`<b>Recupero</b> parte da 85. Sale nei giorni fatti bene: controllo di Oggi salvato, almeno 7 ore di sonno e consiglio seguito. Per superare 90 servono almeno 8 controlli ogni 10 giorni. Scende con le notti sotto le 6 ore, gli allenamenti quando l'app consiglia riposo e più di 3 giorni senza controllo. Lo stress alto non ti toglie niente se segui il consiglio.`;
-  $("#pg-how3").textContent=`${hasHiit(plan)?"Fiato sale con gli HIIT, Costanza":"Costanza sale"} con i cicli completi. Se ti fermi a lungo ${hasHiit(plan)?"calano piano: Fiato dopo 4 settimane, Costanza":"cala piano,"} dopo 4 cicli, mai sotto il 70% del tuo massimo.`;
+  $("#pg-how3").innerHTML=`${hasCard(plan)?`<b>Resistenza</b> sale con il cardio, qualunque sia. Una sessione piena è un HIIT, 45 minuti a ritmo facile o circa 22 minuti intensi: ne servono 2 a settimana per arrivare a 100. L'intenso con le gambe stanche vale meno. Se fai tutto il cardio previsto nel ciclo, l'ultima sessione vale doppio e prendi fino a ${XP.card} XP. `:""}<b>Costanza</b> sale con i cicli completi e cala piano dopo 4 cicli mancati, mai sotto il 70% del tuo massimo.`;
   $("#pg-z").innerHTML=zq.slice().sort((a,b)=>b.z-a.z).map(({k,q,pc})=>`<div class="pgr"><b>${PG_ZONE[k][0]}</b><output class="sm">Taglia ${q} di 4</output><div class="bar tg" aria-hidden="true">${[1,2,3,4].map(i=>`<u style="--q:${i<q||q>3?100:i===q?Math.max(6,pc):0}%"></u>`).join("")}</div></div>`).join("");
   /* solo nella versione di prova: ogni zona a ogni taglia */
   const lab=$("#pg-lab"),pv=!!(APP&&APP.ch==="prova");lab.hidden=!pv;$("#pg-evp").hidden=!pv;$("#pg-evh").textContent="Prova le taglie";
@@ -2496,7 +2553,7 @@ function recordBook(list){
 
 const MEDALS=[
   {id:"r1",n:"Primo round",d:"Registra la prima seduta coi pesi",t:1,xp:50,v:x=>x.plan},
-  {id:"b1",n:"Bonus stage",d:"Registra il primo HIIT",t:1,xp:50,v:x=>x.hiit},
+  {id:"b1",n:"Bonus stage",d:"Registra il primo cardio",t:1,xp:50,v:x=>x.hiit},
   {id:"r10",n:"10 round",d:"10 sedute coi pesi",t:10,xp:100,v:x=>x.plan},
   {id:"r50",n:"50 round",d:"50 sedute coi pesi",t:50,xp:300,v:x=>x.plan},
   {id:"f50",n:"Fino in fondo",d:"50 serie a cedimento (RIR 0)",t:50,xp:150,v:x=>x.fail},
@@ -2527,21 +2584,21 @@ function medalStats(){
   return x;
 }
 function medalNext(ms){return(ms||medalState()).filter(m=>!m.ok).sort((a,b)=>b.val/b.t-a.val/a.t||(a.t-a.val)-(b.t-b.val))[0];}
-function medalState(){const x=medalStats();return MEDALS.filter(m=>m.id!=="b1"||hasHiit(plan)||x.hiit>0).map(m=>{const val=m.v(x);return{...m,val,ok:val>=m.t};});}
+function medalState(){const x=medalStats();return MEDALS.filter(m=>m.id!=="b1"||hasCard(plan)||x.hiit>0).map(m=>{const val=m.v(x);return{...m,val,ok:val>=m.t};});}
 /* esperienza e livelli: tutto ricavato dai dati, quindi si aggiorna da solo se elimini una seduta */
-const XP={set:[10,7,5],extra:0.5,red:0.5,pick:15,hiit:60,rec:50,check:10,sleep:10,rest:20,restAdv:40,streak7:50,cycle:150};
+const XP={set:[10,7,5],extra:0.5,red:0.5,pick:15,hiit:60,rec:50,check:10,sleep:10,rest:20,restAdv:40,streak7:50,cycle:150,card:100};
 const needXP=L=>200+100*(L-1);
 function levelOf(x){let L=1,r=Math.max(0,Math.floor(x));while(r>=needXP(L)){r-=needXP(L);L++;}return{L,into:r,need:needXP(L)};}
 const setXP=r=>XP.set[Math.max(0,Math.min(2,+r||0))];
 let xpMemo=null;
 function xpCalc(){
-  const sig=[logs.length,logs.length?logs[logs.length-1].id:"",(st.checks||[]).length,JSON.stringify((st.checks||[]).slice(-1)),dayKey(Date.now()),plan.sessions.map(s=>s.id+":"+s.ex.length).join(","),cycOf(plan),(st.medals||[]).length].join("|");
+  const sig=[logs.length,logs.length?logs[logs.length-1].id:"",(st.checks||[]).length,JSON.stringify((st.checks||[]).slice(-1)),dayKey(Date.now()),plan.sessions.map(s=>s.id+":"+s.ex.length).join(","),cycOf(plan),cardN(plan),(st.medals||[]).length].join("|");
   if(xpMemo&&xpMemo.sig===sig)return xpMemo;
-  const parts={serie:0,consigliata:0,hiit:0,record:0,medaglie:0,controllo:0,sonno:0,riposo:0,costanza:0,cicli:0},per={};
+  const parts={serie:0,consigliata:0,hiit:0,record:0,medaglie:0,controllo:0,sonno:0,riposo:0,costanza:0,cicli:0,premio:0},per={};
   const cap={};for(const s of plan.sessions)for(const e of s.ex)cap[exKey(e.n)]=e.sets||0;
   const P=[];
   logs.forEach((l,idx)=>{
-    if(l.kind==="hiit"){parts.hiit+=XP.hiit;per[l.id]=XP.hiit;return;}
+    if(l.kind==="hiit"){const v=Math.max(10,Math.round(XP.hiit*cardPt(l)));parts.hiit+=v;per[l.id]=v;return;}
     if(l.kind!=="plan")return;P.push(l);
     let x=0;
     for(const e of (l.ex||[])){
@@ -2559,7 +2616,7 @@ function xpCalc(){
   for(const ev of rb.events){const v=famAt(ev.key,ev.t)?Math.round(XP.rec/2):XP.rec;parts.record+=v;const l=P.find(q=>q.t===ev.t);if(l)per[l.id]=(per[l.id]||0)+v;}
   parts.medaglie=medalState().filter(m=>m.ok).reduce((a,m)=>a+(m.xp||0),0);
   const byDay={};for(const c of (st.checks||[]))byDay[c.d]=c;
-  const days=Object.keys(byDay).sort(),today=dayKey(Date.now()),trained=new Set(logs.filter(l=>l.kind==="plan"||l.kind==="hiit").map(l=>dayKey(l.t)));
+  const days=Object.keys(byDay).sort(),today=dayKey(Date.now()),trained=new Set(logs.filter(l=>l.kind==="plan"||cardTough(l)).map(l=>dayKey(l.t))); /* il cardio facile non toglie il riposo */
   const ck=ckOld();parts.controllo=(days.length+ck.n)*XP.check;
   parts.sonno=(days.filter(d=>(+byDay[d].sleep||0)>=7).length+ck.s)*XP.sleep;
   parts.riposo=days.filter(d=>d<today&&!trained.has(d)).reduce((a,d)=>a+(byDay[d].rest?XP.restAdv:XP.rest),ck.ra*XP.restAdv+ck.ro*XP.rest);
@@ -2569,6 +2626,7 @@ function xpCalc(){
   const ids=plan.sessions.map(s=>s.id);let cyc=0;
   if(ids.length)cyc=cycList().filter(c=>{const got=new Set(P.filter(q=>q.t>=c.s&&q.t<c.e).map(q=>q.sid));return ids.every(i=>got.has(i));}).length;
   parts.cicli=cyc*XP.cycle;
+  if(hasCard(plan)){const cc=cardCyc(logs,Date.now());for(const t of cc.done){const v=cc.xp(t),l=logs.find(q=>q.kind==="hiit"&&q.t===t);parts.premio+=v;if(l)per[l.id]=(per[l.id]||0)+v;}}
   const total=Object.values(parts).reduce((a,b)=>a+b,0);
   xpMemo={sig,total,parts,per,lv:levelOf(total)};return xpMemo;
 }
@@ -2589,7 +2647,7 @@ function gameSync(){
 }
 const lvItem=up=>`<li class="ko-lv">LEVEL UP! Ora sei al livello <b>${up[1]}</b></li>`;
 function liveXP(){let x=0;for(const e of lg.ex){if(!Array.isArray(e.sets))continue;const c=e.sets.length;e.sets.filter(y=>y.done).forEach((y,q)=>{x+=setXP(y.rir)*(q<c?1:XP.extra);});}return Math.round(x);}
-const XP_LBL={serie:"Serie",consigliata:"Seduta consigliata",hiit:"HIIT",record:"Record",medaglie:"Medaglie",controllo:"Controllo di Oggi",sonno:"Sonno di 7 ore o più",riposo:"Riposo",costanza:"Costanza",cicli:"Cicli completi"};
+const XP_LBL={serie:"Serie",consigliata:"Seduta consigliata",hiit:"Cardio",premio:"Cardio del ciclo completo",record:"Record",medaglie:"Medaglie",controllo:"Controllo di Oggi",sonno:"Sonno di 7 ore o più",riposo:"Riposo",costanza:"Costanza",cicli:"Cicli completi"};
 function renderXP(){
   const X=xpCalc(),lv=X.lv;
   $("#xp-lv").textContent=`LV ${lv.L}`;
@@ -2736,20 +2794,31 @@ function nxLine(nx){
   const ar=nx.kind==="up"?"▲":nx.kind==="down"?"▼":"►";
   return`<p class="nxl ${nx.kind}">${ar} Prossimo: ${nx.kg>0?fk(nx.kg)+" kg":"corpo libero"} × ${nx.reps} <small>· ${esc(nx.why)}</small></p>`+(nx.stall?`<p class="nxl st">Fermo da 3 sedute: prova ad aggiungere una serie, a cambiare intervallo di ripetizioni o un drop set sull'ultima serie.</p>`:"");
 }
+const cpT=v=>nf(v,2).replace(/,?0+$/,"");
+function carHtml(){
+  const c=carNow(),l={kind:"hiit",...carLog(c)},m=c.ct==="liss"?c.ml:c.mb,b=(k,v,t,on)=>`<button data-a="car" data-k="${k}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+  return`<div class="seg cdt" role="group" aria-label="Tipo di cardio">${[...(hasHiit(plan)?[["hiit","HIIT"]]:[]),["breve","Breve"],["liss","LISS"]].map(([k,t])=>b("ct",k,t,c.ct===k)).join("")}</div>
+  <p class="mut">${{hiit:"4 ripetute da 4 minuti, oppure 15/15.",breve:"Da 5 a 30 minuti, per esempio sul tapis roulant a fine seduta.",liss:"Ritmo costante e facile, da 30 minuti in su: riesci a parlare senza fermarti."}[c.ct]}</p>`
+  +(c.ct==="hiit"?`<div class="seg cd2" role="group" aria-label="Versione">${b("red",0,"Pieno",!c.red)}${b("red",1,"Ridotto",c.red)}</div>`
+   :`<div class="cdm"><span id="car-l">Durata</span><div class="nap stp" role="group" aria-labelledby="car-l"><button data-a="car" data-k="min" data-v="-5" aria-label="5 minuti in meno"${m<=(c.ct==="liss"?30:5)?" disabled":""}>−</button><output aria-live="polite">${m} min</output><button data-a="car" data-k="min" data-v="5" aria-label="5 minuti in più"${m>=(c.ct==="liss"?120:30)?" disabled":""}>+</button></div></div>`
+   +(c.ct==="breve"?`<div class="seg cd2" role="group" aria-label="Intensità">${b("hard",0,"Riesco a parlare",!c.hard)}${b("hard",1,"Solo poche parole",c.hard)}</div>`:"")
+   +`<div class="pgo cde" role="group" aria-label="Attrezzo">${Object.entries(CARD_EQ).map(([k,[t]])=>b("eq",k,t,c.eq===k)).join("")}</div>`)
+  +`<p class="cdv">Vale <b>${cpT(cardPt(l))}</b> ${Math.abs(cardPt(l)-1)<.005?"sessione piena":cardPt(l)>1?"sessioni piene":"di una sessione piena"}${cardPt(l)<.3?", troppo poco per il conto del ciclo":""}, +${Math.max(10,Math.round(XP.hiit*cardPt(l)))} XP.</p>`;
+}
 function renderLog(){
   const S=plan.sessions,RC=S.length?recommend(Date.now()):null;
   if(lastPick===null&&RC)lastPick=RC.pick>=0?RC.S[RC.pick].id:null;
   /* preimpostata: la seduta consigliata oggi; nei giorni di riposo la prossima in coda */
-  if(lg.sel===null||(lg.sel==="hiit"&&!hasHiit(plan))||(lg.sel!=="hiit"&&!S.some(s=>s.id===lg.sel))){lg.sel=lastPick||(RC&&RC.n?RC.S[RC.nx].id:null)||(S[0]&&S[0].id)||(hasHiit(plan)?"hiit":null);buildLg();}
-  const busy=liveHas(),hn=(plan.hiit&&plan.hiit.name)||"HIIT",sj=S.findIndex(s=>s.id===lg.sel);
+  if(lg.sel===null||(lg.sel==="hiit"&&!hasCard(plan))||(lg.sel!=="hiit"&&!S.some(s=>s.id===lg.sel))){lg.sel=lastPick||(RC&&RC.n?RC.S[RC.nx].id:null)||(S[0]&&S[0].id)||(hasCard(plan)?"hiit":null);buildLg();}
+  const busy=liveHas(),hn="Cardio",sj=S.findIndex(s=>s.id===lg.sel);
   $("#lg-head").hidden=!lg.sel;
   {const off=!lg.sel||lg.sel==="hiit";$("#lg-rest").hidden=off;$("#rest-h").hidden=off;$("#rest-v").textContent=mmss(restOf());
    $("[data-a=rest][data-d='-1']").disabled=restOf()<=REST_MIN;$("[data-a=rest][data-d='1']").disabled=restOf()>=REST_MAX;}
   if(lg.sel){
     $("#lg-name").textContent=lg.sel==="hiit"?hn:S[sj].name;
-    $("#lg-sub").textContent=lg.sel==="hiit"?"HIIT · scelto da te":`S${sj+1} · `+(lg.sel===lastPick?"consigliata per oggi":RC&&!lastPick&&sj===RC.nx?(RC.done[sj]?"oggi è riposo: il prossimo ciclo riparte da qui":"prossima in coda; oggi il consiglio è riposo"):RC&&RC.done[sj]?"già fatta in questo ciclo":"scelta da te");
+    $("#lg-sub").textContent=lg.sel==="hiit"?cardLine(Date.now()):`S${sj+1} · `+(lg.sel===lastPick?"consigliata per oggi":RC&&!lastPick&&sj===RC.nx?(RC.done[sj]?"oggi è riposo: il prossimo ciclo riparte da qui":"prossima in coda; oggi il consiglio è riposo"):RC&&RC.done[sj]?"già fatta in questo ciclo":"scelta da te");
     const sel=$("#lg-sel");if(document.activeElement!==sel){
-      sel.innerHTML=S.map((s,j)=>`<option value="${esc(s.id)}">S${j+1} ${esc(s.name)}${s.id===lastPick?" · consigliata":RC&&RC.done[j]?" · già fatta":""}</option>`).join("")+(hasHiit(plan)?`<option value="hiit">${esc(hn)}</option>`:"");
+      sel.innerHTML=S.map((s,j)=>`<option value="${esc(s.id)}">S${j+1} ${esc(s.name)}${s.id===lastPick?" · consigliata":RC&&RC.done[j]?" · già fatta":""}</option>`).join("")+(hasCard(plan)?`<option value="hiit">${esc(hn)}</option>`:"");
       sel.value=lg.sel;}
   }
   const cfm=$("#lg-conf");if(lgAsk&&busy&&lgAsk!==lg.sel){const to=lgAsk==="hiit"?hn:(S.find(s=>s.id===lgAsk)||{}).name;
@@ -2758,9 +2827,11 @@ function renderLog(){
   const tm=$("#lg-time");if(document.activeElement!==tm){if(lg.edited&&lg.time)tm.value=lg.time;else if(!lg.edited)tm.value=dtLocal(Date.now());}
   const T=lg.edited?(parseDT(tm.value)||Date.now()):Date.now();
   if(!lg.sel)$("#lg-cal").textContent="La tua scheda è vuota: aggiungi le sedute in Scheda.";
-  else if(lg.sel==="hiit"){const HC=hiitCheck(T);$("#lg-cal").textContent=`HIIT: ${HC.label.toLowerCase()}. ${HC.lines[0]}${HC.lv===2&&!lg.edited?` Se lo fai lo stesso, Recupero scende di ${RE.ad}.`:""}`;}
+  else if(lg.sel==="hiit"){const c=carNow();if(c.ct==="hiit"||(c.ct==="breve"&&c.hard)){const HC=hiitCheck(T);$("#lg-cal").textContent=`${c.ct==="hiit"?"HIIT":"Cardio intenso"}: ${HC.label.toLowerCase()}. ${HC.lines[0]}${HC.lv===2&&!lg.edited?` Se lo fai lo stesso, Recupero scende di ${RE.ad}.`:""}`;}
+    else $("#lg-cal").textContent="Ritmo facile: non toglie Recupero, anche nei giorni di riposo. Nei giorni di gambe fallo dopo i pesi: prima, toglie un po' di forza.";}
   else $("#lg-cal").textContent=RC&&RC.pick===-1&&!lg.edited&&lg.sel!==lastPick?`Oggi il consiglio è riposo. Se ti alleni lo stesso, Recupero scende di ${RE.ad}.`:"";
   $("#lg-cal").hidden=!$("#lg-cal").textContent;
+  $("#lg-car").hidden=lg.sel!=="hiit";$("#lg-prog").hidden=lg.sel==="hiit"||!lg.sel;if(lg.sel==="hiit")$("#lg-car").innerHTML=carHtml();
   const cb=$("#combo");cb.hidden=lg.sel==="hiit"||!lg.sel||view!=="registra";cb.querySelector("b").textContent=doneCount();$("#combo-xp").textContent=`+${liveXP()} XP`;
   $("#lg-live").innerHTML=busy?`<p class="live"><span>${lg.resumed?"Seduta ripresa da dove l'avevi lasciata.":"Seduta in corso: salvata mentre la compili."}</span><button class="btn sm warn" data-a="lg-discard" data-confirm>Scarta</button></p>`:"";
   $("#lg-quick").hidden=lg.sel==="hiit"||!lg.sel;$("#lg-none").hidden=!!lg.sel;$("[data-a=lg-save]").hidden=!lg.sel;
@@ -2855,8 +2926,9 @@ async function saveLogNow(){
   const id="l"+T.toString(36)+Math.random().toString(36).slice(2,6);
   let log,recs=[];
   if(lg.sel==="hiit"){
-    const L={};for(const [k,v] of ((plan.hiit&&plan.hiit.mu)||[]))L[k]=Math.round(((L[k]||0)+(Number(v)||0))*100)/100;
-    log={id,t:T,kind:"hiit",sid:null,name:(plan.hiit&&plan.hiit.name)||"HIIT",ex:[],load:L,cal:[]};
+    const c=carNow(),q=carLog(c);st.car=c;
+    log={id,t:T,kind:"hiit",...q,sid:null,name:cardName(q),ex:[],load:cardLoad(q),cal:[]};
+    if(cardTough(log)){log.rp={};for(const m in log.load)log.rp[m]=muscleState(m,logs,st.k[m]??K0[m],T).pct;}
   }else{
     const s=plan.sessions.find(x=>x.id===lg.sel);if(!s){$("#lg-msg").textContent="Scegli una seduta.";return;}
     const ticked=lg.ex.some(e=>e.sets.some(x=>x.done));
@@ -2877,7 +2949,7 @@ async function saveLogNow(){
   }
   const xb=xpCalc().total;
   /* contro il consiglio dell'app? vale solo per le sedute registrate sul momento */
-  if(!lg.edited||Math.abs(T-Date.now())<3*H){const q=recommend(T);log.ad=log.kind==="hiit"?(hiitCheck(T,q).lv===2?1:0):!log.pick&&q.n&&q.pick===-1?1:0;}else log.ad=0;
+  if(!lg.edited||Math.abs(T-Date.now())<3*H){const q=recommend(T);log.ad=log.kind==="hiit"?(cardTough(log)&&hiitCheck(T,q).lv===2?1:0):!log.pick&&q.n&&q.pick===-1?1:0;}else log.ad=0;
   if(!pgOf().sz)pgGrow();obNew();
   logs.push(log);sortLogs();
   const md=newMedals();clearLive();const X=xpCalc(),lc=lvCheck(),gr=growItems(log.id);
@@ -2887,7 +2959,7 @@ async function saveLogNow(){
   lg.sel=null;lg.edited=false;lg.ex=[];lg.rb=null;
   const hi=log.kind==="hiit",items=[];
   if(!hi){const sets=log.ex.reduce((a,e)=>a+(e.sets||0),0),fail=log.ex.reduce((a,e)=>a+(e.sd||[]).filter(x=>x.rir===0).length,0);items.push(`<li><b>${sets}</b> serie${fail?`, <b>${fail}</b> a cedimento`:""}</li>`);}
-  else items.push(`<li>HIIT registrato: ${esc(fmtT(log.t))}</li>`);
+  else{const q=cardCyc(logs,Date.now());items.push(`<li>Vale <b>${cpT(cardPt(log))}</b> · ${esc(cardLine(Date.now()).replace(/\.$/,""))}</li>`);if(q.done.includes(log.t))items.push(`<li class="ko-med"><i aria-hidden="true">★</i> <b>Cardio del ciclo completo:</b> premio di ${q.xp(log.t)} XP</li>`);}
   for(const r of recs)items.push(`<li class="ko-rec">★ Nuovo record: ${esc(r.n)}, ${fk(r.kg)} kg × ${r.reps}${r.rir?` a RIR ${r.rir}`:""}</li>`);
   items.push(...medalItems(md.nw||[]));
   items.unshift(`<li class="ko-xp"><b>+${Math.max(0,X.total-xb)} XP</b> · livello ${X.lv.L}, ${X.lv.into} su ${X.lv.need}</li>`);
@@ -2913,8 +2985,8 @@ function renderView(){
   const mus=e=>{const p=e.mu.filter(m=>m[1]>=1).map(m=>lw(m[0])),s=e.mu.filter(m=>m[1]<1).map(m=>lw(m[0]));return[p.join(", "),s.length?"aiutano "+s.join(", "):""].filter(Boolean).join(" · ");};
   const S=plan.sessions,hm=hasHiit(plan)?plan.hiit.mu:[];
   const C=cycOf(plan);
-  $("#pl-view").innerHTML=(S.length?`<p class="cyl">Ciclo di <b>${C} giorni</b>: ${S.length} ${S.length===1?"seduta":"sedute"}${hasHiit(plan)?" e 2 HIIT":""}, ogni seduta una volta per ciclo.</p>`:"")+(S.length?S.map((s,i)=>`<div class="sv"><div class="svh"><span class="sn">S${i+1}</span><h3>${esc(s.name)}</h3><span class="ss">${s.ex.length} esercizi<br>${totSets(s)} serie</span></div><ol>${s.ex.map(e=>`<li><span class="en">${esc(e.n)}${e.nw?"<em>nuovo</em>":""}</span><span class="es">${e.sets}×${e.r?` ${esc(repTxt(e.r))}`:""}</span><small>${esc(mus(e))}</small></li>`).join("")}</ol></div>`).join(""):"<p class=\"mut\">La scheda è vuota: apri Modifica la scheda e aggiungi la prima seduta.</p>")
-  +(hasHiit(plan)?`<div class="sv"><div class="svh"><span class="sn">HIIT</span><h3>${esc(plan.hiit.name)}</h3><span class="ss">2 a ciclo</span></div><ol><li><span class="en">4×4 oppure 15/15</span><span class="es"></span><small>${esc("carica "+hm.map(m=>`${lw(m[0])} ${nf(m[1],1).replace(",0","")}`).join(", ")+" (serie equivalenti)")}</small></li></ol></div>`:"");
+  $("#pl-view").innerHTML=(S.length?`<p class="cyl">Ciclo di <b>${C} giorni</b>: ${S.length} ${S.length===1?"seduta":"sedute"}${hasCard(plan)?` e ${cardN(plan)} cardio`:""}, ogni seduta una volta per ciclo.</p>`:"")+(S.length?S.map((s,i)=>`<div class="sv"><div class="svh"><span class="sn">S${i+1}</span><h3>${esc(s.name)}</h3><span class="ss">${s.ex.length} esercizi<br>${totSets(s)} serie</span></div><ol>${s.ex.map(e=>`<li><span class="en">${esc(e.n)}${e.nw?"<em>nuovo</em>":""}</span><span class="es">${e.sets}×${e.r?` ${esc(repTxt(e.r))}`:""}</span><small>${esc(mus(e))}</small></li>`).join("")}</ol></div>`).join(""):"<p class=\"mut\">La scheda è vuota: apri Modifica la scheda e aggiungi la prima seduta.</p>")
+  +(hasCard(plan)?`<div class="sv"><div class="svh"><span class="sn">Cardio</span><h3>${esc(hasHiit(plan)?plan.hiit.name:"LISS o breve")}</h3><span class="ss">${cardN(plan)} a ciclo</span></div><ol>${hasHiit(plan)?`<li><span class="en">HIIT: 4×4 oppure 15/15</span><span class="es"></span><small>${esc("carica "+hm.map(m=>`${lw(m[0])} ${nf(m[1],1).replace(",0","")}`).join(", ")+" (serie equivalenti)")}</small></li>`:""}<li><span class="en">LISS o cardio breve</span><span class="es"></span><small>tapis roulant, corsa, camminata, bici, ellittica o vogatore: contano allo stesso modo</small></li></ol></div>`:"");
 }
 const hasMag=pl=>pl.sessions.some(x=>x.ex.some(e=>e.mu.some(m=>m[0]==="add_mag")))||((pl.hiit&&pl.hiit.mu)||[]).some(m=>m[0]==="add_mag");
 const myRep=n=>{const k=exKey(n);for(const [a,b] of Object.entries(MY_REPS))if(exKey(a)===k)return b;return"";};
@@ -2938,24 +3010,26 @@ function renderPlan(){
    $("#pl-reps").hidden=!n;$("#pl-reps-n").textContent=n?`${n} ${n===1?"esercizio non ha":"esercizi non hanno"} ancora le ripetizioni concordate.`:"";}
   if(!draft)draft=clone(plan);
   const S=draft.sessions,C=cycOf(draft),nS=S.length;
-  $("#pl-cyc").innerHTML=`<label id="cyc-l">In quanti giorni completi la scheda</label><div class="nap stp" role="group" aria-labelledby="cyc-l"><button data-a="cyc" data-d="-1" aria-label="Un giorno in meno"${C<=CYC_MIN?" disabled":""}>−</button><output aria-live="polite">${C} giorni</output><button data-a="cyc" data-d="1" aria-label="Un giorno in più"${C>=CYC_MAX?" disabled":""}>+</button></div><small class="cyh">${nS>C?`Hai ${nS} sedute in ${C} giorni: in qualche giorno dovresti farne due. Allunga il ciclo o togli una seduta.`:`Ogni seduta si fa una volta ogni ${C} giorni: ${nS} ${nS===1?"giorno":"giorni"} di allenamento coi pesi e ${C-nS} senza${hasHiit(draft)?", dove trovano posto anche i 2 HIIT":""}. Il ciclo parte il giorno in cui fai la seduta 1 e finisce dopo ${C} giorni esatti: una seduta già fatta non viene riproposta prima del ciclo successivo.`}</small>`;
+  $("#pl-cyc").innerHTML=`<label id="cyc-l">In quanti giorni completi la scheda</label><div class="nap stp" role="group" aria-labelledby="cyc-l"><button data-a="cyc" data-d="-1" aria-label="Un giorno in meno"${C<=CYC_MIN?" disabled":""}>−</button><output aria-live="polite">${C} giorni</output><button data-a="cyc" data-d="1" aria-label="Un giorno in più"${C>=CYC_MAX?" disabled":""}>+</button></div><small class="cyh">${nS>C?`Hai ${nS} sedute in ${C} giorni: in qualche giorno dovresti farne due. Allunga il ciclo o togli una seduta.`:`Ogni seduta si fa una volta ogni ${C} giorni: ${nS} ${nS===1?"giorno":"giorni"} di allenamento coi pesi e ${C-nS} senza${hasCard(draft)?`, dove trovano posto anche ${cardN(draft)} cardio`:""}. Il ciclo parte il giorno in cui fai la seduta 1 e finisce dopo ${C} giorni esatti: una seduta già fatta non viene riproposta prima del ciclo successivo.`}</small>`;
   $("#pl-list").innerHTML=S.map((s,i)=>`<details class="ses" data-s="${i}"${openS.has(i)?" open":""}><summary>S${i+1} ${esc(s.name)}<small>${s.ex.length} esercizi · ${totSets(s)} serie</small></summary>
   <div class="fld"><label for="sn-${i}">Nome della seduta</label><input id="sn-${i}" data-f="ses-name" data-s="${i}" value="${esc(s.name)}"></div>
   ${s.ex.map((e,j)=>exEd(i,j,e)).join("")}
   <div class="row"><button class="btn sm" data-a="cat-open" data-s="${i}">+ dal catalogo</button><button class="btn sm" data-a="ex-add" data-s="${i}">+ a mano</button><button class="btn sm" data-a="ses-up" data-s="${i}" aria-label="Sposta seduta su">↑</button><button class="btn sm" data-a="ses-dn" data-s="${i}" aria-label="Sposta seduta giù">↓</button><button class="btn sm warn" data-a="ses-del" data-s="${i}" data-confirm>Togli seduta</button></div></details>`).join("");
-  if(!hasHiit(draft)){$("#pl-hiit").innerHTML=`<div class="row"><button class="btn" data-a="hiit-on">+ seduta HIIT</button></div>`;setDirty(dirty);return;}
+  if(!hasCard(draft)){$("#pl-hiit").innerHTML=`<div class="row"><button class="btn" data-a="card-on">+ cardio</button></div>`;setDirty(dirty);return;}
+  const cn=cardN(draft),c2=cardDef(C),head=`<div class="cdm"><span id="cn-l">Sessioni per ciclo</span><div class="nap stp" role="group" aria-labelledby="cn-l"><button data-a="card-n" data-d="-1" aria-label="Una in meno"${cn<=1?" disabled":""}>−</button><output aria-live="polite">${cn}</output><button data-a="card-n" data-d="1" aria-label="Una in più"${cn>=10?" disabled":""}>+</button></div></div><p class="mut">Se le fai tutte, a ogni ciclo ricevi un premio di ${Math.round(XP.card*Math.min(1,cn/c2))} XP. Per portare Resistenza a 100 servono 2 sessioni piene a settimana: in ${C} giorni sono ${c2}${cn<c2?", più di quelle che hai scelto":""}.</p>`;
+  if(!hasHiit(draft)){$("#pl-hiit").innerHTML=`<details class="ses"${openS.has("h")?" open":""} data-s="h"><summary>Cardio<small>${cn} a ciclo</small></summary>${head}<div class="row"><button class="btn sm" data-a="hiit-on">+ HIIT</button><button class="btn sm warn" data-a="card-off" data-confirm>Togli il cardio</button></div></details>`;setDirty(dirty);return;}
   const hm=draft.hiit;
-  $("#pl-hiit").innerHTML=`<details class="ses"${openS.has("h")?" open":""} data-s="h"><summary>${esc(hm.name)}<small>conta come serie equivalenti</small></summary>
+  $("#pl-hiit").innerHTML=`<details class="ses"${openS.has("h")?" open":""} data-s="h"><summary>Cardio<small>${cn} a ciclo</small></summary>${head}<h3 class="cdh">HIIT</h3>
   <div class="fld"><label for="hn">Nome</label><input id="hn" data-f="hiit-n" value="${esc(hm.name)}"></div>
   <div class="mh" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 44px"><span>Muscolo</span><span>Serie equiv.</span><span></span></div>
   ${hm.mu.map((m,h)=>`<div class="mur" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) 44px"><select id="hk-${h}" data-f="hiit-k" data-h="${h}" aria-label="Muscolo">${MU.map(x=>`<option value="${x[0]}"${x[0]===m[0]?" selected":""}>${x[1]}</option>`).join("")}</select><input id="hv-${h}" data-f="hiit-v" data-h="${h}" inputmode="decimal" value="${esc(m[1])}" aria-label="Serie equivalenti"><button class="x" data-a="hiit-del" data-h="${h}" aria-label="Togli muscolo">✕</button></div>`).join("")}
-  <div class="row"><button class="btn sm" data-a="hiit-add">+ muscolo</button><button class="btn sm warn" data-a="hiit-off" data-confirm>Togli la seduta HIIT</button></div></details>`;
+  <div class="row"><button class="btn sm" data-a="hiit-add">+ muscolo</button><button class="btn sm warn" data-a="hiit-off" data-confirm>Togli l'HIIT</button><button class="btn sm warn" data-a="card-off" data-confirm>Togli il cardio</button></div></details>`;
   setDirty(dirty);
 }
 function validPlan(o){
   if(o&&o.plan)o=o.plan;
   if(!o||!Array.isArray(o.sessions))throw"Manca l'elenco delle sedute.";
-  if(!o.sessions.length&&!hasHiit(o))throw"Aggiungi almeno una seduta.";
+  if(!o.sessions.length&&!hasCard(o))throw"Aggiungi almeno una seduta.";
   const ids=new Set();
   const out={v:1,name:String(o.name||"Scheda"),cyc:cycOf(o),sessions:o.sessions.map((s,i)=>{
     if(!s||!Array.isArray(s.ex))throw`Seduta ${i+1}: manca l'elenco degli esercizi.`;
@@ -2964,6 +3038,7 @@ function validPlan(o){
   })};
   const hm=o.hiit&&o.hiit.mu;
   if(Array.isArray(hm))out.hiit={name:String(o.hiit.name||"HIIT").slice(0,40),mu:hm.filter(m=>LBL[m[0]]).map(m=>[m[0],Math.max(0,Number(m[1])||0)])};
+  if(o.cardio&&+o.cardio.n>0)out.cardio={n:Math.max(1,Math.min(10,Math.round(+o.cardio.n)))};
   return out;
 }
 
@@ -3062,7 +3137,7 @@ function dataOut(){const s=clone(st);delete s.live;const me=prof.list.find(p=>p.
 function dataIn(txt){let o;try{o=JSON.parse(String(txt).trim())}catch(e){throw"Questi dati non sono completi o non vengono da Sendō."}
   if(!o||o.app!=="sendo"||!o.plan||!Array.isArray(o.plan.sessions)||!o.st||typeof o.st!=="object"||!Array.isArray(o.logs))throw"Questi dati non vengono da Sendō.";
   if(!(o.v<=1))throw"Questo backup viene da una versione più recente: aggiorna l'app e riprova.";
-  let pl;if(o.plan.sessions.length||hasHiit(o.plan)){try{pl=validPlan(clone(o.plan))}catch(e){throw"La scheda nel backup non è leggibile."}}else pl=emptyPlan();
+  let pl;if(o.plan.sessions.length||hasCard(o.plan)){try{pl=validPlan(clone(o.plan))}catch(e){throw"La scheda nel backup non è leggibile."}}else pl=emptyPlan();
   const L=o.logs.filter(l=>l&&typeof l==="object"&&Number.isFinite(l.t)&&(l.kind==="plan"||l.kind==="hiit")).map((l,i)=>({...l,id:String(l.id||"r"+l.t+i),name:String(l.name||"Seduta"),ex:Array.isArray(l.ex)?l.ex.filter(e=>e&&typeof e==="object"&&e.n).map(e=>({...e,n:String(e.n)})):[],load:l.load&&typeof l.load==="object"?l.load:{}}));
   return{t:+o.t||0,name:String(o.name||"").slice(0,24)||"Giocatore 1",lv:Math.max(1,parseInt(o.lv,10)||1),plan:pl,st:o.st,logs:L};}
 let impD=null;
@@ -3138,7 +3213,7 @@ function renderWeek(){
   const lab=a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MO[b.getMonth()]}${y}`:`${a.getDate()} ${MO[a.getMonth()]} – ${b.getDate()} ${MO[b.getMonth()]}${y}`;
   const rel=wkOff===0?"Questa settimana":wkOff===-1?"Settimana scorsa":wkOff===1?"Settimana prossima":wkOff<0?`${-wkOff} settimane fa`:`Tra ${wkOff} settimane`;
   const nP=L.filter(l=>l.kind==="plan").length,nH=L.filter(l=>l.kind==="hiit").length,nS=L.reduce((t,l)=>t+(l.ex||[]).reduce((u,e)=>u+(+e.sets||0),0),0);
-  const sum=nP||nH?[nP?`${nP} ${nP===1?"seduta":"sedute"}`:"",nH?`${nH} HIIT`:"",nS?`${nS} serie`:""].filter(Boolean).join(" · "):wkOff>0?"Settimana ancora da allenare":"Nessun allenamento";
+  const sum=nP||nH?[nP?`${nP} ${nP===1?"seduta":"sedute"}`:"",nH?`${nH} cardio`:"",nS?`${nS} serie`:""].filter(Boolean).join(" · "):wkOff>0?"Settimana ancora da allenare":"Nessun allenamento";
   const rows=days.map((d,i)=>{const k=dayKey(d.getTime()),fut=k>tk,ls=L.filter(l=>dayKey(l.t)===k),dt=d.getTime();
     const cy=CY.find(c=>dt>=c.s&&dt<c.e),cn=cy?dDiff(cy.s,dt)+1:0;
     const pills=cy&&(cn===1||cn===C)?`<span class="cyp">${cn===1?"Inizio ciclo":`Fine ciclo · ${C}° giorno`}</span>`:"";
@@ -3279,8 +3354,12 @@ document.addEventListener("click",async ev=>{
     case"mu-add":S[i].ex[j].mu.push(["dorsali",0.5,1]);setDirty(true);renderPlan();break;
     case"mu-del":S[i].ex[j].mu.splice(h,1);setDirty(true);renderPlan();break;
     case"hiit-add":draft.hiit.mu.push(["polpacci",1]);setDirty(true);renderPlan();break;
-    case"hiit-on":draft.hiit=HIIT_NEW();openS.add("h");setDirty(true);renderPlan();$("#pl-msg").textContent="Seduta HIIT aggiunta: premi Salva la scheda per tenerla.";break;
-    case"hiit-off":delete draft.hiit;openS.delete("h");setDirty(true);renderPlan();$("#pl-msg").textContent="Seduta HIIT tolta: premi Salva la scheda per confermare.";break;
+    case"car":{const c=carNow(),k=b.dataset.k,v=b.dataset.v;if(k==="min"){const q=c.ct==="liss"?"ml":"mb";c[q]+=+v;}else c[k]=k==="hard"||k==="red"?v==="1":v;lg.car=carFix(c);play("blip",6);renderLog();const f=document.querySelector(`#lg-car [data-k="${k}"][data-v="${v}"]`);if(f&&!f.disabled)f.focus({preventScroll:true});break;}
+    case"card-on":draft.cardio={n:cardDef(cycOf(draft))};openS.add("h");setDirty(true);renderPlan();$("#pl-msg").textContent="Cardio aggiunto: premi Salva la scheda per tenerlo.";break;
+    case"card-off":delete draft.cardio;delete draft.hiit;openS.delete("h");setDirty(true);renderPlan();$("#pl-msg").textContent="Cardio tolto: premi Salva la scheda per confermare.";break;
+    case"card-n":draft.cardio={n:Math.max(1,Math.min(10,cardN(draft)+(+b.dataset.d)))};setDirty(true);renderPlan();break;
+    case"hiit-on":draft.hiit=HIIT_NEW();openS.add("h");setDirty(true);renderPlan();$("#pl-msg").textContent="HIIT aggiunto: premi Salva la scheda per tenerlo.";break;
+    case"hiit-off":if(!draft.cardio)draft.cardio={n:cardN(draft)};delete draft.hiit;setDirty(true);renderPlan();$("#pl-msg").textContent="HIIT tolto: premi Salva la scheda per confermare.";break;
     case"hiit-del":draft.hiit.mu.splice(h,1);setDirty(true);renderPlan();break;
     case"plan-save":{let np;try{np=validPlan(clone(draft));}catch(e){$("#pl-msg").textContent=String(e);break;}
       const live=liveHas();
