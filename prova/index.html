@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.25.8", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.25.9", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -1279,6 +1279,13 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 :root[data-skin=lilla] :is(.cby,.cbm) button.go{background:var(--ok);color:#2b2340}
 :root[data-skin=lilla] .cbd{border:1px solid var(--bd);border-radius:20px;box-shadow:0 10px 30px #2b234022}
 :root[data-skin=lilla] .cbd>b{border:0;border-radius:99px;font-family:inherit;font-weight:700}
+.arb{width:100%;margin-top:12px;min-height:50px}
+.cbo2 p{min-height:0;font-size:16px}
+.cbo2>.btn.pri{width:100%;margin:4px 0 0}
+.sar{display:block!important}
+.sar>span{display:block;margin-bottom:5px;font-size:14px;font-weight:700}
+.cbt-h{display:block;margin-top:5px;padding-top:5px;border-top:2px dashed #0b0b1233;font-weight:700}
+.sal{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.6;text-align:center}
 .cbn>b{font:400 34px/1 Bungee,sans-serif;color:var(--blue)}
 .cbn.lose>b{color:var(--low)}
 .cbn p{margin:0;max-width:34em;font-size:16px;line-height:1.4}
@@ -1356,6 +1363,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
   <div id="cb-y" class="cby" role="group" aria-label="Stile"></div>
   <div id="cb-m" class="cbm" role="group" aria-label="Mossa"></div>
   <div id="cb-d" class="cbd" role="group" aria-label="Dialogo" hidden><b id="cb-dn"></b><p id="cb-dt"></p><div><button class="lnk" data-a="ta-skip">Salta</button><button class="btn pri" data-a="ta-next">Avanti</button></div></div>
+  <div id="cb-s" class="cbd cbo2" role="group" aria-label="Impostazioni dell'allenamento" hidden></div>
   <div id="cb-end" class="cbn" hidden><b id="cb-et"></b><p id="cb-ed"></p><div id="cb-eb"></div></div>
 </div>
 <div id="rnd" class="rnd" aria-hidden="true" hidden><b></b></div>
@@ -1544,7 +1552,7 @@ let kMigPending=false;
 const newState=()=>({kMig:2,k:{...K0},exp:{},last:{},check:{t:0,sleep:7,wake:"07:00",bed:"",auto:false,stress:1,nap:0,doms:{},score:null}});
 function pgFix(p){p=p||{};const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0)),l=p.look||{};
   if(+p.rv!==2)p={...p,s:1};
-  return{rv:2,s:Math.max(1,n(p.s,PG_ST.length)),...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cg:(Array.isArray(p.cg)?p.cg:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),...(PG_BK[p.bk]?{bk:p.bk}:{}),...(Array.isArray(p.sty)?{sty:[...new Set(p.sty)].filter(k=>["primate","canino","felino"].includes(k))}:{}),...(p.ar&&typeof p.ar==="object"?{ar:{s:n(p.ar.s,99),g:n(p.ar.g,99),b:n(p.ar.b,10),n:n(p.ar.n,1e6),w:n(p.ar.w,1e6)}}:{}),...(+p.dt>0?{dt:+p.dt}:{}),...(p.mz&&+p.mz.t>0?{mz:{t:+p.mz.t,v:Object.fromEntries(Object.entries(p.mz.v&&typeof p.mz.v==="object"?p.mz.v:{}).filter(([k,v])=>["schiena","petto","spalle","braccia","cosce","polpacci","addome"].includes(k)&&+v>0&&+v<=100).map(([k,v])=>[k,+v]))}}:{}),ph:(Array.isArray(p.ph)?p.ph:[]).filter(x=>Array.isArray(x)&&x.length===4&&Number.isFinite(x[0])&&x[1]>0&&Array.isArray(x[2])&&x[3]>=0).map(x=>[x[0],+x[1],x[2].map(String).slice(0,30),+x[3]]).slice(-40),cc:(Array.isArray(p.cc)?p.cc:[]).map(Number).filter(t=>t>0).slice(-400),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
+  return{rv:2,s:Math.max(1,n(p.s,PG_ST.length)),...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cg:(Array.isArray(p.cg)?p.cg:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),...(PG_BK[p.bk]?{bk:p.bk}:{}),...(Array.isArray(p.sty)?{sty:[...new Set(p.sty)].filter(k=>["primate","canino","felino"].includes(k))}:{}),...(p.ar&&typeof p.ar==="object"?{ar:{...(p.ar.o&&typeof p.ar.o==="object"?{o:{s:String(p.ar.o.s||""),d:String(p.ar.o.d||""),t:p.ar.o.t===0?0:1}}:{}),s:n(p.ar.s,99),g:n(p.ar.g,99),b:n(p.ar.b,10),n:n(p.ar.n,1e6),w:n(p.ar.w,1e6)}}:{}),...(+p.dt>0?{dt:+p.dt}:{}),...(p.mz&&+p.mz.t>0?{mz:{t:+p.mz.t,v:Object.fromEntries(Object.entries(p.mz.v&&typeof p.mz.v==="object"?p.mz.v:{}).filter(([k,v])=>["schiena","petto","spalle","braccia","cosce","polpacci","addome"].includes(k)&&+v>0&&+v<=100).map(([k,v])=>[k,+v]))}}:{}),ph:(Array.isArray(p.ph)?p.ph:[]).filter(x=>Array.isArray(x)&&x.length===4&&Number.isFinite(x[0])&&x[1]>0&&Array.isArray(x[2])&&x[3]>=0).map(x=>[x[0],+x[1],x[2].map(String).slice(0,30),+x[3]]).slice(-40),cc:(Array.isArray(p.cc)?p.cc:[]).map(Number).filter(t=>t>0).slice(-400),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
 const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-600)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(s.car&&typeof s.car==="object"?{car:carFix(s.car)}:{}),...(s.ckOld&&typeof s.ckOld==="object"?{ckOld:{...Object.fromEntries(["n","s","ra","ro","w"].map(k=>[k,Math.max(0,Math.round(+s.ckOld[k])||0)])),...(s.ckOld.rc&&/^\d{4}-\d\d-\d\d$/.test(s.ckOld.rc.d)&&Number.isFinite(+s.ckOld.rc.v)?{rc:{d:s.ckOld.rc.d,v:Math.max(1,Math.min(100,+s.ckOld.rc.v)),nb:Math.min(3,Math.max(0,+s.ckOld.rc.nb||0)),hs:Math.max(0,+s.ckOld.rc.hs||0)}}:{})}}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
 
 /* Catalogo esercizi: [gruppo, nome, muscoli [chiave, quota, allungamento], multiarticolare pesante] */
@@ -2520,7 +2528,7 @@ function renderArena(){
   const s0=!(P.ar&&P.ar.s);$("#ar-r").hidden=s0;
   const face=(c,im,col,x0,y0)=>{const W=86,H=78;c.width=W;c.height=H;const d=new ImageData(W,H),bg=pbRgb(col);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=(y*W+x)*4,sx=im.width-1-(x+x0),sy=y+y0,q=(sy*im.width+sx)*4,h=sx>=0&&sx<im.width&&sy>=0&&im.data[q+3];for(let k=0;k<3;k++)d.data[p+k]=h?im.data[q+k]:bg[k];d.data[p+3]=255;}c.getContext("2d").putImageData(d,0,0);};
   if(s0){$("#ar-n").innerHTML=`<div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><small>Capitolo 1</small><b>La reception</b><span>Un'insegna accesa a metà, una porta aperta. Entra e impara a combattere.</span></div></div><button class="btn pri" data-a="ta-go">Entra in palestra</button><button class="lnk" data-a="ta-skip">Salta la storia</button>`;face($("#ar-c"),pvSprite(0),PG_SC.palestra.sky[4],-14,-6);}
-  else if(!AR_OPEN){$("#ar-n").innerHTML=`<p class="wip"><span>Lavori in corso</span></p><div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><b>La reception</b><span>La palestra è in manutenzione. G però è sempre lì.</span></div></div><button class="btn pri" data-a="ta-hub">Parla con G</button><button class="lnk" data-a="ta-go">Rivedi il capitolo 1</button>`;face($("#ar-c"),pvSprite(0),PG_SC.palestra.sky[4],-14,-6);}
+  else if(!AR_OPEN){$("#ar-n").innerHTML=`<p class="wip"><span>Lavori in corso</span></p><div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><b>La reception</b><span>La palestra è in manutenzione, ma con G puoi fare pratica quanto vuoi.</span></div></div><button class="btn pri" data-a="sa-open">Allenati con G</button><button class="btn arb" data-a="ta-hub">Parla con G</button><button class="lnk" data-a="ta-go">Rivedi il capitolo 1</button>`;face($("#ar-c"),pvSprite(0),PG_SC.palestra.sky[4],-14,-6);}
   else $("#ar-n").innerHTML=(b>=FO.length?`<p><b>Hai battuto tutti.</b> Puoi rifare qualunque incontro.</p>`:"")
     +`<div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><small>${b>=FO.length?"Ultimo avversario":`Avversario ${i+1} di ${FO.length}`}</small><b>${esc(o.n)}</b>${o.sty.length>1?"<span>Usa tutti gli stili</span>":stChip(o.sty[0])}<span>Potenza <b>${o.r}</b> · la tua <b>${fPot(me)}</b></span></div></div>`
     +(wk?`<p class="mut">Punto debole: ${FS[wk].n}${own.includes(wk)?", ce l'hai.":", non ancora sbloccato."}</p>`:"")+`<button class="btn pri" data-a="fi-go" data-i="${i}">Combatti</button>`;
@@ -2543,7 +2551,7 @@ function pvSprite(bob){
 const FV={n:"G",sty:["base"],r:5,sc:"palestra",im:pvSprite,nm:{pugno:"Borsettata",calcio:"Pedata",jab:"Doppia borsettata"}};
 /* v = chi parla (null = voce narrante), e = cosa succede in scena */
 const TA=[[null,"Una via laterale, un'insegna accesa a metà: Palestra Sendō. La porta è aperta."],["G","Ehi, ciao! Prima volta qui? Io sono G. Solo G. Sto alla reception.","in"],["G","Di giorno si sollevano pesi. Di sera si spostano i tappeti e si combatte."],["G","Per avere la tessera c'è una sola regola: prima devi battere me. Niente paura, vado piano."],["G","Ti spiego tutto strada facendo.","go"]];
-const TZ=()=>[["G","Ok, ok, basta così! Mi hai pure spettinata."],["G","Tieni, questa è la tua tessera. Da oggi la palestra è anche tua."],["G","Ecco, a proposito della palestra: al momento non si può entrare. È in manutenzione."],["G","Cosa si è rotto? Eh. Un po' di tutto. Ci stanno lavorando, giuro."],["G","Tu intanto continua ad allenarti. Quando riapriamo, Forza, Resistenza e Disciplina ti serviranno tutte."],[null,"Hai ottenuto la tessera della Palestra Sendō.","end"]];
+const TZ=()=>[["G","Ok, ok, basta così! Mi hai pure spettinata."],["G","Tieni, questa è la tua tessera. Da oggi la palestra è anche tua."],["G","Ecco, a proposito della palestra: al momento non si può entrare. È in manutenzione."],["G","Cosa si è rotto? Eh. Un po' di tutto. Ci stanno lavorando, giuro."],["G","Tu intanto continua ad allenarti. Quando riapriamo, Forza, Resistenza e Disciplina ti serviranno tutte."],["G","E se vuoi fare pratica con i colpi, ci sono io. Quante volte vuoi: la borsa è rinforzata."],[null,"Hai ottenuto la tessera della Palestra Sendō.","end"]];
 /* finché è chiusa, G accoglie ogni volta con una scusa diversa e un consiglio vero */
 const TG=["No, è ancora chiuso. Ma mi fa piacere vederti.","I lavori sono a buon punto. Cioè, hanno trovato il cacciavite.","Ho chiesto quando finiscono. Mi hanno risposto «presto». Lo dicono da un po'.","Se senti martellare è tutto normale. Se senti silenzio, preoccupati.","Oggi hanno montato una cosa. Poi l'hanno smontata. Ma con molta convinzione.","Hanno detto che manca solo una vite. Non hanno detto quale."];
 function taHub(){
@@ -2578,7 +2586,7 @@ function taNext(){
   const f=fi;if(!f||!f.ta)return;const{L,i,full}=f.ta,e=L[i][2];if(!full){clearInterval(taT);$("#cb-dt").textContent=L[i][1];f.ta.full=true;return;}
   if(e==="go"){taFight();return;}if(e==="end"||e==="bye"){fiClose();return;}taSay(L,i+1);
 }
-function taHide(){clearInterval(taT);$("#cbt").classList.remove("tale");$("#cb-d").hidden=true;if(fi)fi.ta=null;}
+function taHide(){clearInterval(taT);$("#cbt").classList.remove("tale");$("#cb-d").hidden=$("#cb-s").hidden=true;if(fi)fi.ta=null;}
 function taFight(){const f=fi;taHide();f.off=[0,0];f.hid=null;f.tale=false;f.busy=false;f.msg="";play("fight");buzz([30,40,60]);fiHud();fiDraw();const b=$("#cb-m .go");if(b)b.focus({preventScroll:true});}
 /* dopo ogni turno guidato: la lezione successiva */
 function taStep(){
@@ -2590,6 +2598,44 @@ function taDone(){const P=pgOf(),ar=P.ar||(P.ar={b:0,n:0,w:0});ar.s=1;saveState(
 function taSkip(){const f=fi,e=f&&f.ta&&f.ta.L[f.ta.i][2];if(e!=="end")taDone();fiClose();}
 /* cosa si può toccare durante una lezione */
 const taOk=(k,st)=>{const f=fi;if(!f||f.tut===undefined)return true;const s=TU[f.tut];return st?(!s.ok||k===(s.st||"base")):(!s.ok||s.ok.includes(k));};
+/* ---------- Allenamento con G: libero, senza limiti e senza premi ----------
+   lei ha la tua stessa forza, più o meno secondo la difficoltà; gli stili sono tutti prestati */
+const SA_D={facile:["Leggera",.75,.8],pari:["Normale",1.05,1],dura:["Dura",1.3,1.15]},SA_S={base:"Base",primate:"Primate",canino:"Canino",felino:"Felino",mix:"A sorpresa"};
+const SA_N={pugno:"Borsettata",calcio:"Pedata",manata:"Borsettata",martello:"Borsata dall'alto",presa:"Presa",jab:"Doppia borsettata",giro:"Pedata girata",raffica:"Raffica di borsettate",affondo:"Affondo",balzo:"Balzo",contro:"Contrattacco"};
+const saOf=()=>{const o=(pgOf().ar||{}).o||{};return{s:SA_S[o.s]?o.s:"base",d:SA_D[o.d]?o.d:"facile",t:o.t!==0};};
+function saOpen(){taStage([0,0]);fi.set=true;$("#cbt").classList.add("tale");$("#cb-n").textContent="Allenamento";saSet();const b=$("#cb-s .pri");if(b)b.focus({preventScroll:true});}
+function saSet(){
+  const o=saOf(),g=(k,t,L)=>`<div class="sar"><span>${t}</span><div class="pgo" role="group" aria-label="${t}">${L.map(([v,n])=>`<button data-a="sa-o" data-k="${k}" data-v="${v}" aria-pressed="${String(o[k]===true?1:o[k]===false?0:o[k])===String(v)}">${n}</button>`).join("")}</div></div>`;
+  $("#cb-s").innerHTML=`<b>G</b><p>Come vuoi allenarti? Ti presto tutti gli stili, vai avanti quanto vuoi.</p>${g("s","Lo stile di G",Object.entries(SA_S))}${g("d","Quanto picchia",Object.entries(SA_D).map(([k,v])=>[k,v[0]]))}${g("t","Consigli a ogni turno",[[1,"Sì"],[0,"No"]])}<button class="btn pri" data-a="sa-go">Cominciamo</button>`;
+  $("#cb-s").hidden=false;fiDraw();
+}
+function saGo(){
+  const o=saOf(),[,k,hk]=SA_D[o.d],me=fMe(true),b=me.pw.base*k,sty=o.s==="mix"?["primate","canino","felino"]:[o.s];if(!me.pw.canino)me.pw.canino=1;
+  const F={p:[fMake(me),fMake({foe:1,hk,massa:me.massa*k,recupero:80,pw:{base:b,primate:b,canino:b,felino:b},sty,cur:sty[0]})],n:0,over:0};F.next=fPlan(F.p[1],F,Math.random);
+  fi={i:-1,test:true,soft:true,hint:o.t,o:{...FV,sty,nm:SA_N},F,me,sel:"base",busy:false,used:new Set(),fr:0,off:[0,0],fl:[0,0],sh:0,gd:[0,0],down:[0,0],fx:null,msg:"Quando vuoi.",rp:{at:0,ad:0,hv:0,hu:0}};
+  taHide();$("#cb-end").hidden=true;play("fight");buzz([30,40,60]);fiHud();fiLoop();const m=$("#cb-m button");if(m)m.focus({preventScroll:true});
+}
+/* consiglio: prova ogni mossa contro quello che G sta per fare, un turno avanti, e spiega il perché della migliore */
+function saHint(){
+  const F=fi.F,[a,b]=F.p,nx=FM[F.next],cl=()=>{const p=F.p.map(q=>({...q}));return{p,n:F.n,over:0,next:F.next,cs:F.cs};};let best=null;
+  for(const id of Object.keys(FM)){const m=FM[id];if(m.k==="n"||m.c>a.en||m.st&&!a.sty.includes(m.st))continue;let v=0;for(const r of[.15,.5,.85]){const G=cl();fTurn(G,id,()=>r);const[x,y]=G.p;v+=(x.hp/x.max-y.hp/y.max)*100+(x.en-y.en)*1.3+(G.over===1?60:G.over===2?-60:0);}if(!best||v>best[1])best=[id,v];}
+  const id=best[0],m=FM[id],g=nx.st&&(nx.k==="g"||F.next==="contro")?nx.st:b.cur,w=m.st&&fAdv(m.st,g)>1?`${FS[m.st].n} batte ${FS[g].n}`:"";let y;
+  if(id==="guardia")y=nx.k==="p"||nx.k==="s"?"il suo colpo è forte, tu riduci i danni e riprendi energia":a.en<5?"sei a corto di energia":"meglio non attaccare adesso";
+  else if(id==="presa"&&nx.k==="g")y="la guardia non la ferma";else if(id==="presa"&&F.next==="contro")y="spezza il contrattacco";
+  else if(id==="contro")y=`lei sta per attaccare e tu le restituisci il colpo${w?`; in più ${w}`:""}`;
+  else if(id==="raffica"&&nx.c>b.en-2)y=`le togli energia e il suo colpo salta${w?`; in più ${w}`:""}`;
+  else if(w)y=w;else if(id==="raffica")y="fa danno e le toglie energia";else if(m.k==="p")y="hai energia da spendere ed è il colpo più forte";else y="costa poco e tieni energia per dopo";
+  return`${m.n}${m.st&&m.st!=="base"?` (${FS[m.st].n})`:""}: ${y}.`;
+}
+function saEnd(){
+  const f=fi,w=f.F.over===1,r=f.rp,o=saOf(),L=[];
+  if(r.at&&o.s!=="base")L.push(`<li>Colpi con lo stile in vantaggio: <b>${r.ad} su ${r.at}</b></li>`);if(r.hv)L.push(`<li>Colpi pesanti presi in pieno: <b>${r.hu} su ${r.hv}</b></li>`);L.push(`<li>Vita rimasta: <b>${f.F.p[0].hp} su ${f.F.p[0].max}</b></li>`);
+  const say=w?(o.t?`${o.d==="dura"?"Ok, questa non me l'aspettavo.":"Niente male!"} Ora prova senza consigli.`:o.s!=="base"&&r.at&&r.ad*2<r.at?"Hai vinto. Con più colpi in vantaggio facevi anche prima.":o.d==="dura"?"Ok, questa non me l'aspettavo.":"Niente male. Prova ad alzare la difficoltà.")
+    :!o.t?(r.hu>1?`Hai preso ${r.hu} colpi pesanti in pieno: con la Guardia ne senti meno della metà.`:"Riproviamo. Se vuoi, accendi i consigli."):o.d==="dura"?"Questa volta picchiavo forte davvero. Riproviamo?":"Riproviamo: nel riquadro trovi cosa conviene fare.";
+  $("#cb-et").textContent=w?"Vittoria!":"Sconfitta";$("#cb-ed").textContent=`G: "${say}"`;$("#cb-end").classList.toggle("lose",!w);
+  $("#cb-eb").innerHTML=`<ul class="sal">${L.join("")}</ul><button class="btn pri" data-a="sa-go">Ancora</button><button class="btn" data-a="sa-x">Cambia impostazioni</button><button class="btn" data-a="fi-x">Torna al lottatore</button>`;
+  $("#cb-end").hidden=false;setTimeout(()=>{if(fi===f){play(w?"clear":"undo");const b=$("#cb-eb .pri");b&&b.focus({preventScroll:true});}},300);
+}
 /* ---------- incontro ---------- */
 let fi=null,fiT=0;
 function fiOpen(i,test){
@@ -2604,7 +2650,7 @@ function fiEst(id){const[a,b]=fi.F.p,m=FM[id],nx=fi.F.next,g=nx==="guardia",c=nx
 function fiHud(){
   const f=fi,[a,b]=f.F.p,o=f.o,side=(p,n,k)=>`<div class="cbs"><b>${esc(n)}</b>${stChip(p.cur)}<div class="cbl" role="img" aria-label="Vita ${p.hp} su ${p.max}"><i style="width:${p.hp/p.max*100}%"></i></div><small>${p.hp} / ${p.max}</small><div class="cbe" role="img" aria-label="Energia ${p.en} su ${p.emax}">${Array.from({length:p.emax},(_,i)=>`<u class="${i<p.en?"on":""}"></u>`).join("")}</div></div>`;
   $("#cb-h").innerHTML=side(a,curProf().name)+side(b,o.n.split(" ")[0]);$("#cb-n").textContent=f.F.over?"Fine":"Turno "+(f.F.n+1);
-  $("#cb-i").innerHTML=f.F.over||f.tale?"":f.tut!==undefined&&!f.free?`<b>${esc(o.n)}:</b> ${esc(TU[f.tut].t)}`:`<b>${esc(o.n.split(" ")[0])}:</b> ${esc(fiIntent())}.`;$("#cb-g").textContent=f.msg;
+  $("#cb-i").innerHTML=f.F.over||f.tale?"":f.tut!==undefined&&!f.free?`<b>${esc(o.n)}:</b> ${esc(TU[f.tut].t)}`:`<b>${esc(o.n.split(" ")[0])}:</b> ${esc(fiIntent())}.${f.hint&&!f.busy?`<span class="cbt-h">Consiglio: ${esc(saHint())}</span>`:""}`;$("#cb-g").textContent=f.msg;
   $("#cb-y").innerHTML=Object.keys(FS).map(k=>{const own=f.me.sty.includes(k),x=fAdv(k,b.cur);return`<button data-a="fi-st" data-k="${k}" aria-pressed="${f.sel===k}"${f.tut!==undefined&&!f.busy&&f.sel!==k&&TU[f.tut].st===k?' class="go"':""} style="--s:${FC[k]}"${own&&!f.busy&&taOk(k,true)?"":" disabled"}><i aria-hidden="true">${own?FS[k].i:'<svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M3 5V4a3 3 0 0 1 6 0v1h1v6H2V5h1zm1.6 0h2.8V4a1.4 1.4 0 0 0-2.8 0z"/></svg>'}</i>${FS[k].n}<small>${!own?`${FSN[FS[k].s]}`:x>1?"+25%":x<1?"−20%":"="}</small></button>`;}).join("");
   $("#cb-m").innerHTML=[...Object.keys(FM).filter(k=>FM[k].st===f.sel),"guardia"].map(k=>{const m=FM[k],no=m.c>a.en;return`<button data-a="fi-mv" data-k="${k}"${f.tut!==undefined&&!f.busy&&TU[f.tut].ok&&taOk(k)?' class="go"':""}${no||f.busy||f.F.over||!taOk(k)?" disabled":""}><b>${m.n}</b><small>${m.d?`danno ${k==="contro"?Math.round(m.d*fPow(a.pw.felino)*fAdv("felino",FM[f.F.next].st||b.cur)):fiEst(k)}`:"danni ridotti"} · energia ${m.c||"+3"}</small>${m.t&&k!=="guardia"?`<small>${m.t}</small>`:""}</button>`;}).join("");
 }
@@ -2632,7 +2678,8 @@ async function fiMove(id){
   const pre=f.F.next,hp=f.F.p.map(p=>p.hp),out=(f.gd=[id==="guardia"||id==="contro"?1:0,pre==="guardia"||pre==="contro"?1:0],fTurn(f.F,id,Math.random)),q=calm(),me=curProf().name,nm=f.o.n.split(" ")[0];
   /* la barra scende colpo per colpo: si riparte da prima del turno */
   const bar=()=>{$$("#cb-h .cbl i").forEach((e,w)=>e.style.width=Math.max(0,hp[w])/f.F.p[w].max*100+"%");$$("#cb-h .cbs>small").forEach((e,w)=>e.textContent=`${Math.max(0,hp[w])} / ${f.F.p[w].max}`);};
-  $$("#cb-m button,#cb-y button").forEach(b=>b.disabled=true);let ln=[];const say=t=>{ln.push(t);f.msg=ln.slice(-3).join("\n");$("#cb-g").textContent=f.msg;};
+  $$("#cb-m button,#cb-y button").forEach(b=>b.disabled=true);let ln=[];if(f.rp)for(const e of out)if(e.t==="h"){if(!e.who&&!e.back){f.rp.at++;if(e.ef>0)f.rp.ad++;}if(e.who&&FM[e.id].k==="p"){f.rp.hv++;if(!e.g&&id!=="contro")f.rp.hu++;}}
+  const say=t=>{ln.push(t);f.msg=ln.slice(-3).join("\n");$("#cb-g").textContent=f.msg;};
   for(const e of out){if(fi!==f)return;const w=e.who,m=FM[e.id],chi=w?nm:"Tu",mn=w&&f.o.nm&&f.o.nm[e.id]||m.n;
     if(e.t==="n"){say(`${nm} ti guarda e sorride.`);await fiW(q?200:380);continue;}
     if(e.t==="g"){say(w?`${nm} resta in guardia e riprende fiato.`:"Resti in guardia e riprendi energia.");if(!w){play("blip",4);fiPop(0,"+"+(e.e||0)+" energia","en");}await fiW(q?250:420);continue;}
@@ -2645,12 +2692,13 @@ async function fiMove(id){
       f.fx=null;f.fl[t]=0;f.sh=0;}
     say(`${e.back?(w?`${nm} contrattacca`:"Contrattacchi"):`${chi}: ${mn}`}, ${e.d} danni.${e.ef>0?" Stile in vantaggio!":e.ef<0?" Stile in svantaggio.":""}${e.g?" La guardia ha retto.":""}${e.br?" Guardia rotta!":""}${e.dr?` ${w?"Perdi":"Toglie"} ${e.dr} energia.`:""}`);
     if(!q)for(const x of[12,5,0]){f.off[w]=x;f.off[t]=0;fiDraw();await fiW(38);if(fi!==f)return;}else fiDraw();
-    if(e.ko&&f.tut!==undefined){await fiW(300);break;}if(e.ko){play("ko");buzz([60,40,160]);for(let s=1;s<=(q?1:8);s++){f.down[t]=q?1:s/8;f.fr++;fiDraw();await fiW(60);if(fi!==f)return;}break;}
+    if(e.ko&&(f.tut!==undefined||f.soft)){await fiW(300);break;}if(e.ko){play("ko");buzz([60,40,160]);for(let s=1;s<=(q?1:8);s++){f.down[t]=q?1:s/8;f.fr++;fiDraw();await fiW(60);if(fi!==f)return;}break;}
     await fiW(q?350:520);
   }
   if(fi!==f)return;f.off=[0,0];f.gd=[0,0];f.busy=false;if(f.tut!==undefined){taStep();if(f.tale){fiHud();return;}}fiHud();fiDraw();if(f.F.over)fiEnd();else{const b=$("#cb-y .go")||$("#cb-m .go")||$(`#cb-m button[data-k="${id}"]:not(:disabled)`)||$("#cb-m button:not(:disabled)");if(b)b.focus({preventScroll:true});}
 }
 function fiEnd(){
+  if(fi.soft){saEnd();return;}
   const f=fi,w=f.F.over===1,P=pgOf(),ar=P.ar||(P.ar={b:0,n:0,w:0}),o=f.o;let tip="",nx=null;
   if(!f.test){ar.n++;if(w){ar.w++;if(f.i===ar.b){ar.b++;nx=FO[ar.b];}}saveState();}
   if(w)tip=f.test?"Era una prova: la scala non cambia.":nx?`Prossimo avversario: ${nx.n}.`:ar.b>=FO.length?"Hai battuto il Campione: nessuno è rimasto in piedi.":"";
@@ -3514,6 +3562,10 @@ document.addEventListener("click",async ev=>{
     case"fi-x":fiClose();break;
     case"ta-go":taOpen();break;
     case"ta-hub":taHub();break;
+    case"sa-open":saOpen();break;
+    case"sa-x":$("#cb-end").hidden=true;saOpen();break;
+    case"sa-go":saGo();break;
+    case"sa-o":{const P=pgOf(),ar=P.ar||(P.ar={b:0,n:0,w:0}),k=b.dataset.k,v=b.dataset.v;ar.o={...saOf()};ar.o.t=ar.o.t?1:0;ar.o[k]=k==="t"?+v:v;saveState();play("blip",8);saSet();const x=$(`#cb-s [data-k="${k}"][data-v="${v}"]`);if(x)x.focus({preventScroll:true});break;}
     case"ta-next":taNext();break;
     case"ta-skip":fi?taSkip():(taDone(),renderArena());break;
     case"fi-st":if(fi&&!fi.busy&&fi.me.sty.includes(b.dataset.k)&&taOk(b.dataset.k,true)){fi.sel=b.dataset.k;play("blip",8);fiHud();const x=$("#cb-m .go")||$(`#cb-y [data-k="${fi.sel}"]`);if(x)x.focus({preventScroll:true});}break;
