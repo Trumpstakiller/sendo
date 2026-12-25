@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.25.5", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.25.6", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -565,6 +565,21 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
     <p class="pgn"><b id="pg-n"></b><small id="pg-m"></small></p>
     <button id="pg-ev" class="btn pri evob" data-a="pg-evo" hidden>Evolvi</button>
     <div id="pg-nx"></div>
+  </div>
+  <div class="panel" id="ar-pn">
+    <h2>Arena</h2>
+    <div id="ar-n"></div>
+    <h3 class="cdh">I tuoi stili</h3>
+    <ul id="ar-s" class="ars"></ul>
+    <details class="xpd"><summary>Tutti gli avversari</summary><ol id="ar-l" class="arl"></ol></details>
+    <details class="xpd"><summary>Come si combatte</summary><ul>
+      <li>A ogni turno vedi cosa sta per fare l'avversario e scegli stile e mossa. Colpisci tu per primo.</li>
+      <li><b>Primate</b> batte Felino, <b>Felino</b> batte Canino, <b>Canino</b> batte Primate: 25% di danni in più. Al contrario, 20% in meno. Conta anche quando li subisci: il tuo stile è quello dell'ultima mossa.</li>
+      <li>La potenza di ogni stile viene dalla sua caratteristica: Forza, Resistenza, Disciplina. Base usa la media. La vita viene dalla massa, l'energia da Recupero.</li>
+      <li>Il primo stile si sblocca quando una caratteristica tocca 20, il secondo quando un'altra tocca 35, il terzo quando l'ultima tocca 50. Poi restano.</li>
+      <li>La guardia riduce i danni del 60% e ridà energia, ma la Presa la rompe.</li>
+    </ul></details>
+    <div id="ar-p" class="arp" hidden></div>
   </div>
   <div class="panel" id="pg-evp" hidden>
     <h2>Prova le taglie</h2>
@@ -1182,6 +1197,85 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 #pg-lk[open]>summary::after{content:"−"}
 #pg-lkb h3{margin:14px 0 6px;font-size:14px;color:var(--mut)}
 /* evoluzione a tutto schermo */
+/* ---------- Arena e incontri ---------- */
+.arc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.arc canvas{width:129px;height:117px;border:3px solid var(--ink);image-rendering:pixelated;background:#2b1a5e}
+.arc>div{display:grid;gap:5px;justify-items:start;font-size:15px}
+.arc>div>b{font:400 19px/1.15 Bungee,sans-serif}
+.arc small{font-size:13px;color:var(--mut)}
+.sch{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border:2px solid var(--ink);background:#fff;color:#0b0b12;font-size:13px;font-weight:700;line-height:1.3}
+.sch i{font-style:normal;color:var(--s);-webkit-text-stroke:1px #0b0b12;font-size:13px}
+.ars,.arl{list-style:none;margin:6px 0 0;padding:0}
+.ars li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:2px dashed var(--line)}
+.ars li:first-child,.arl li:first-child{border-top:0}
+.ars small{font-size:13px;color:var(--mut);line-height:1.35}
+.ars .no .sch{background:#d6d9ea;border-style:dashed}
+.ars .no .sch i{color:#8a8fa8}
+.arl li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 0;border-top:2px dashed var(--line)}
+.arl small{display:block;font-size:13px;color:var(--mut)}
+.arl .no{color:var(--mut)}
+.arp{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.arp p{margin:0 0 8px;font-size:14px}
+.cbo{overflow:hidden}
+.cbt{position:fixed;inset:0;z-index:57;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:var(--bg);color:#fff;overflow:auto}
+.cbt[hidden],.cbn[hidden]{display:none}
+.cbt>*{width:100%;max-width:560px;margin-inline:auto;flex:none}
+.cbx{display:flex;justify-content:space-between;align-items:center}
+.cbx b{font:400 15px/1 "Press Start 2P",monospace;color:var(--yel)}
+.cbx button{min-width:44px;min-height:44px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 18px/1 inherit}
+.cbh{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cbs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-items:center;min-width:0}
+.cbs>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.cbs .sch{padding:1px 6px 1px 5px;font-size:12px}
+.cbl{grid-column:1/-1;height:18px;border:3px solid var(--ink);background:#3b0a10}
+.cbl i{display:block;height:100%;background:var(--yel);transition:width .2s linear}
+.cbs>small{font-size:13px;font-weight:700}
+.cbe{display:flex;gap:2px;justify-content:flex-end}
+.cbe u{width:7px;height:12px;border:2px solid var(--ink);background:#0b0b1266}
+.cbe u.on{background:#5fe0ff}
+.cbt>.cba{position:relative;flex:1 1 260px;min-height:190px;max-height:460px;border:4px solid var(--ink);background:#2b1a5e;overflow:hidden}
+.cba canvas{position:absolute;left:50%;bottom:0;transform:translateX(-50%);image-rendering:pixelated}
+.cbp{position:absolute;top:26%;transform:translateX(-50%);font:400 22px/1 Bungee,sans-serif;color:#fff;text-shadow:2px 2px 0 #0b0b12,-2px -2px 0 #0b0b12,2px -2px 0 #0b0b12,-2px 2px 0 #0b0b12;white-space:nowrap;animation:cbUp .95s ease-out both;pointer-events:none}
+.cbp.hi{color:#ffd94f;font-size:28px}.cbp.lo{color:#c8d0e8;font-size:18px}.cbp.en{color:#8fe8ff;font-size:16px}
+@keyframes cbUp{from{opacity:1;translate:0 8px}70%{opacity:1}to{opacity:0;translate:0 -46px}}
+.cbi{margin:0;padding:8px 10px;border:3px solid var(--ink);background:#fff;color:#0b0b12;font-size:15px;line-height:1.3;font-weight:500}
+.cbi:empty{visibility:hidden}
+.cbg{margin:0;min-height:2.6em;font-size:14px;line-height:1.3;font-weight:700;white-space:pre-line}
+.cby{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cby button{display:grid;justify-items:center;gap:1px;min-height:54px;padding:5px 2px;border:3px solid var(--ink);background:#fff;color:#0b0b12;font:700 13px/1.15 "Chakra Petch",system-ui,sans-serif}
+.cby button i{font-style:normal;color:var(--s);-webkit-text-stroke:1px #0b0b12;line-height:1}
+.cby button small{font-size:12px;font-weight:500}
+.cby button[aria-pressed=true]{background:var(--yel)}
+.cby button:disabled:not([aria-pressed=true]){background:#c6cbe6;color:#3a3f58}
+.cbm{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cbm button{display:grid;align-content:center;gap:2px;min-height:58px;padding:6px 8px;border:3px solid var(--ink);background:#fff;color:#0b0b12;text-align:left;font:500 14px/1.2 "Chakra Petch",system-ui,sans-serif;box-shadow:3px 3px 0 var(--ink)}
+.cbm button b{font-size:16px}
+.cbm button small{font-size:12.5px}
+.cbm button:last-child:nth-child(odd){grid-column:1/-1}
+.cbm button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.cbm button:disabled{background:#c6cbe6;color:#3a3f58;box-shadow:none}
+.cbt>.cbn{position:absolute;left:0;right:0;bottom:0;max-width:none;display:grid;justify-items:center;gap:10px;padding:22px 18px max(20px,env(safe-area-inset-bottom));border-top:5px solid var(--ink);background:#fff;color:#0b0b12;text-align:center;animation:cbIn .28s ease-out}
+@keyframes cbIn{from{transform:translateY(100%)}}
+.cbn>b{font:400 34px/1 Bungee,sans-serif;color:var(--blue)}
+.cbn.lose>b{color:var(--low)}
+.cbn p{margin:0;max-width:34em;font-size:16px;line-height:1.4}
+.cbn>div{display:grid;gap:10px;width:100%;max-width:420px}
+.cbn .btn.pri{margin-top:4px}
+:root[data-skin=lilla] .cbt{color:var(--ink)}
+:root[data-skin=lilla] .cbx b{font:700 17px/1 system-ui,sans-serif;color:var(--ink)}
+:root[data-skin=lilla] :is(.cbx button,.cbi,.cby button,.cbm button){border:1px solid var(--bd);border-radius:14px;box-shadow:none;font-family:inherit}
+:root[data-skin=lilla] .cba,:root[data-skin=lilla] .arc canvas{border:0;border-radius:18px}
+:root[data-skin=lilla] .sch{border:1px solid var(--bd);border-radius:99px}
+:root[data-skin=lilla] .cbl{height:12px;border:0;border-radius:99px;background:#dcd3ee;overflow:hidden}
+:root[data-skin=lilla] .cbl i{background:var(--red)}
+:root[data-skin=lilla] .cbe u{border:0;border-radius:3px;background:#dcd3ee}
+:root[data-skin=lilla] .cbe u.on{background:#6fb8e8}
+:root[data-skin=lilla] .cby button[aria-pressed=true]{background:var(--ok);color:#2b2340}
+:root[data-skin=lilla] :is(.cby,.cbm) button:disabled:not([aria-pressed=true]){background:#e6e0f0;color:#6e6585}
+:root[data-skin=lilla] .cbp{font:800 24px/1 system-ui,sans-serif;text-shadow:0 0 5px #2b2340,0 0 5px #2b2340,0 2px 3px #2b2340!important}
+:root[data-skin=lilla] .cbn{border:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px #2b234033}
+:root[data-skin=lilla] :is(.cbn>b,.arc>div>b){font-family:inherit;font-weight:800}
+@media (max-height:700px){.cbt{gap:5px}.cbt>.cba{min-height:150px}.cbm button{min-height:50px;padding:4px 8px}.cby button{min-height:48px}.cbg{min-height:1.3em;font-size:13px}}
 .evo{position:fixed;inset:0;z-index:56;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;overflow:hidden;background:#0b0b12;color:#fff;text-align:center;cursor:pointer}
 .evo[hidden]{display:none}
 .evo .evr{position:absolute;left:50%;top:44%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(var(--e1,#2f60d6) 0 7deg,var(--e0,#12296e) 7deg 15deg);opacity:0;animation:fgRay 18s linear infinite}
@@ -1229,6 +1323,16 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 @media (max-height:640px){.pgar{height:306px}}
 </style>
 <div id="evo" class="evo" data-a="evo-x" role="dialog" aria-modal="true" aria-labelledby="evo-t" hidden><div class="evr" aria-hidden="true"></div><canvas id="evo-c" aria-hidden="true"></canvas><b id="evo-t"></b><p><span id="evo-d"></span><small>Tocca per continuare</small></p></div>
+<div id="cbt" class="cbt" role="dialog" aria-modal="true" aria-labelledby="cb-n" hidden>
+  <div class="cbx"><b id="cb-n"></b><button data-a="fi-x" aria-label="Esci dall'incontro">✕</button></div>
+  <div id="cb-h" class="cbh"></div>
+  <div id="cb-a" class="cba"><canvas id="cb-c" aria-hidden="true"></canvas></div>
+  <p id="cb-i" class="cbi"></p>
+  <p id="cb-g" class="cbg" role="status"></p>
+  <div id="cb-y" class="cby" role="group" aria-label="Stile"></div>
+  <div id="cb-m" class="cbm" role="group" aria-label="Mossa"></div>
+  <div id="cb-end" class="cbn" hidden><b id="cb-et"></b><p id="cb-ed"></p><div id="cb-eb"></div></div>
+</div>
 <div id="rnd" class="rnd" aria-hidden="true" hidden><b></b></div>
 <div id="fgt" class="fgt" data-a="tm-stop" role="alert" hidden><div class="fgr" aria-hidden="true"></div><b class="fgw">FIGHT!</b><p class="fgn"><span id="fg-l"></span><small>Tocca per continuare</small></p></div>
 <div id="tbar" class="tbar" role="timer" aria-label="Recupero tra le serie" hidden><i id="tb-i"></i><button id="tb-o" data-a="tm-max" aria-label="Timer a tutto schermo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><span class="tbc"><small id="tb-l">Recupero</small><b id="tb-t">2:00</b></span><span class="tbj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></span><button id="tb-x" data-a="tm-stop" aria-label="Ferma il timer">✕</button></div>
@@ -1415,7 +1519,7 @@ let kMigPending=false;
 const newState=()=>({kMig:2,k:{...K0},exp:{},last:{},check:{t:0,sleep:7,wake:"07:00",bed:"",auto:false,stress:1,nap:0,doms:{},score:null}});
 function pgFix(p){p=p||{};const n=(v,m)=>Math.max(0,Math.min(m,Math.round(+v)||0)),l=p.look||{};
   if(+p.rv!==2)p={...p,s:1};
-  return{rv:2,s:Math.max(1,n(p.s,PG_ST.length)),...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cg:(Array.isArray(p.cg)?p.cg:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),...(PG_BK[p.bk]?{bk:p.bk}:{}),...(+p.dt>0?{dt:+p.dt}:{}),...(p.mz&&+p.mz.t>0?{mz:{t:+p.mz.t,v:Object.fromEntries(Object.entries(p.mz.v&&typeof p.mz.v==="object"?p.mz.v:{}).filter(([k,v])=>["schiena","petto","spalle","braccia","cosce","polpacci","addome"].includes(k)&&+v>0&&+v<=100).map(([k,v])=>[k,+v]))}}:{}),ph:(Array.isArray(p.ph)?p.ph:[]).filter(x=>Array.isArray(x)&&x.length===4&&Number.isFinite(x[0])&&x[1]>0&&Array.isArray(x[2])&&x[3]>=0).map(x=>[x[0],+x[1],x[2].map(String).slice(0,30),+x[3]]).slice(-40),cc:(Array.isArray(p.cc)?p.cc:[]).map(Number).filter(t=>t>0).slice(-400),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
+  return{rv:2,s:Math.max(1,n(p.s,PG_ST.length)),...(p.ob&&Array.isArray(p.ob.k)?{ob:{n:n(p.ob.n,6),k:p.ob.k.map(String).slice(0,12)}}:{}),look:{b:n(l.b,1),sk:n(l.sk,4),h:n(l.h,4),hc:n(l.hc,6),cl:n(l.cl,4)},rn:n(p.rn,9999),tg:(Array.isArray(p.tg)?p.tg:[]).filter(x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),cg:(Array.isArray(p.cg)?p.cg:[]).filter(x=>Array.isArray(x)&&x.length===4&&x.every(Number.isFinite)&&x[1]>0&&x[2]>0).slice(-40),...(PG_BK[p.bk]?{bk:p.bk}:{}),...(Array.isArray(p.sty)?{sty:[...new Set(p.sty)].filter(k=>["primate","canino","felino"].includes(k))}:{}),...(p.ar&&typeof p.ar==="object"?{ar:{b:n(p.ar.b,10),n:n(p.ar.n,1e6),w:n(p.ar.w,1e6)}}:{}),...(+p.dt>0?{dt:+p.dt}:{}),...(p.mz&&+p.mz.t>0?{mz:{t:+p.mz.t,v:Object.fromEntries(Object.entries(p.mz.v&&typeof p.mz.v==="object"?p.mz.v:{}).filter(([k,v])=>["schiena","petto","spalle","braccia","cosce","polpacci","addome"].includes(k)&&+v>0&&+v<=100).map(([k,v])=>[k,+v]))}}:{}),ph:(Array.isArray(p.ph)?p.ph:[]).filter(x=>Array.isArray(x)&&x.length===4&&Number.isFinite(x[0])&&x[1]>0&&Array.isArray(x[2])&&x[3]>=0).map(x=>[x[0],+x[1],x[2].map(String).slice(0,30),+x[3]]).slice(-40),cc:(Array.isArray(p.cc)?p.cc:[]).map(Number).filter(t=>t>0).slice(-400),cy:(Array.isArray(p.cy)?p.cy:[]).map(Number).filter(t=>t>0).slice(-400),...(p.sz&&typeof p.sz==="object"?{sz:Object.fromEntries(["schiena","petto","spalle","braccia","cosce","polpacci","addome"].filter(k=>p.sz[k]).map(k=>[k,Math.max(1,n(p.sz[k],4))]))}:{})};}
 const fixState=s=>{const n=newState();s=s||{};const o={k:{...n.k,...(s.k||{})},exp:{...(s.exp||{})},last:{...(s.last||{})},check:{...n.check,...(s.check||{}),doms:{...((s.check&&s.check.doms)||{})}},...(s.theme==="arcade"||s.theme==="lilla"?{theme:s.theme}:{}),...(s.live&&typeof s.live==="object"?{live:s.live}:{}),...(Array.isArray(s.checks)?{checks:s.checks.slice(-600)}:{}),...(Array.isArray(s.medals)?{medals:s.medals}:{}),...(typeof s.lv==="number"?{lv:s.lv}:{}),...(s.repsDone?{repsDone:true}:{}),...(s.pg&&typeof s.pg==="object"?{pg:pgFix(s.pg)}:{}),...(s.kl&&typeof s.kl==="object"?{kl:s.kl}:{}),...(s.km&&typeof s.km==="object"?{km:s.km}:{}),...(s.dh&&typeof s.dh==="object"?{dh:s.dh}:{}),...(s.car&&typeof s.car==="object"?{car:carFix(s.car)}:{}),...(s.ckOld&&typeof s.ckOld==="object"?{ckOld:{...Object.fromEntries(["n","s","ra","ro","w"].map(k=>[k,Math.max(0,Math.round(+s.ckOld[k])||0)])),...(s.ckOld.rc&&/^\d{4}-\d\d-\d\d$/.test(s.ckOld.rc.d)&&Number.isFinite(+s.ckOld.rc.v)?{rc:{d:s.ckOld.rc.d,v:Math.max(1,Math.min(100,+s.ckOld.rc.v)),nb:Math.min(3,Math.max(0,+s.ckOld.rc.nb||0)),hs:Math.max(0,+s.ckOld.rc.hs||0)}}:{})}}:{}),...(Array.isArray(s.anaOk)?{anaOk:s.anaOk.slice(-300)}:{}),...(s.restS?{restS:Math.max(30,Math.min(300,parseInt(s.restS,10)||120))}:{}),kMig:2};if(s.kMig!==2){o.k={...K0};delete o.kl;delete o.km;kMigPending=true;}return o;};
 
 /* Catalogo esercizi: [gruppo, nome, muscoli [chiave, quota, allungamento], multiarticolare pesante] */
@@ -2177,7 +2281,7 @@ function statItems(id){
 }
 /* a fine seduta: muscoli allenati senza il riposo giusto */
 const restItems=l=>{const a=l&&l.rp?Object.entries(l.rp).filter(([,p])=>p<75).sort((x,y)=>x[1]-y[1]):[];return a.length?[`<li class="ko-rst">Riposo non rispettato: ${a.map(([m,p])=>`${esc(LBL[m].toLowerCase())} ${alP(recDisp(p/100))}`).join(", ")}. ${l.kind==="hiit"?"Per la Resistenza questa sessione vale":"Per la Forza queste serie valgono"} ${a[0][1]<=35?"zero o quasi":"meno"}.</li>`]:[];};
-const growItems=id=>[...restItems(logs.find(l=>l.id===id)),...statItems(id),...pgZoneItems(id),...obItems()];
+const growItems=id=>[...restItems(logs.find(l=>l.id===id)),...statItems(id),...pgZoneItems(id),...styItems(),...obItems()];
 const pgZoneItems=id=>{const T=Date.now(),a=pgMassa(logs.filter(l=>l.id!==id),T),b=pgMassa(logs,T),d=Object.keys(b).map(k=>[PG_ZONE[k][0].split(" ")[0],Math.round((b[k].v-a[k].v)*10)/10]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,4);
   return[...(d.length?[`<li class="ko-med"><i aria-hidden="true">▲</i> Massa: ${d.map(([n,x])=>`<b>${n}</b> +${nd(x)}`).join(" · ")}</li>`]:[]),...pgGrow().map(([k,q])=>`<li class="ko-med"><i aria-hidden="true">▲</i> Il tuo lottatore cresce: <b>${PG_ZONE[k][0]}</b>, taglia ${q}</li>`)];};
 const pgName=s=>PG_ST[s-1]||"";
@@ -2238,13 +2342,17 @@ function pbDraw(o){
   if(o.shut&&!o.back)for(const[a,b,y]of[[98,103,54],[110,111,55]])for(let X=a;X<=b;X++){const g=i=>(i-24)*PB_W+X-36;t[g(y)]=t[g(y+1)]=PB_PAL.indexOf("#f6c192");t[g(y+2)]=OUT;}
   if(o.bob){ /* respiro: il busto scende, gli addominali si comprimono, i gomiti scendono interi */
     const d=o.bob,a=t.slice();for(let y=0;y<(o.back?126:98)+d;y++)for(let x=0;x<PB_W;x++){const L=o.back?x<30||x>89:x<35;if(!L&&y>93)continue;t[y*PB_W+x]=y<d?0:a[(y-d)*PB_W+x];}}
-  const tn=pbTone(o.sk),hc=PB_HC[o.hc]||PB_HC[0],pal=PB_PAL.map((c,i)=>!c?null:c[1]==="h"?pbRgb(hc[+c[2]]):tn&&sk.has(i)?tn(pbRgb(c)):pbRgb(c)),d=new Uint8ClampedArray(n*4);
+  /* avversari: pantaloncini e fascia con altre tinte, e niente ciocche di Sendō */
+  if(o.ks){const Y=["#ffe98a","#ffd000","#b07406","#6b3a08","#b06a08","#dc9a04","#f0b800","#a86a08","#e6a800"],D=["#8c0f1c","#ff6a5a","#ff2a2a","#b0121f","#5c0a16","#ff5a4a"],A=["#1538d6","#4a72ff","#0a1f8a"],hk=new Set([...Y,...D,...A].map(c=>PB_PAL.indexOf(c)));
+    for(let y=0;y<56;y++)for(let x=0;x<PB_W;x++){const i=y*PB_W+x;if(hk.has(t[i])){const l=lum[t[i]];t[i]=l>520?4:l>330?3:l>200?2:1;}}
+    o.pk={};for(const[F,k]of[[Y,o.ks],[D,o.kb]])for(const c of F){const j=PB_PAL.indexOf(c),l=lum[j];o.pk[j]=k[l>560?3:l>380?2:l>210?1:0];}}
+  const tn=pbTone(o.sk),hc=PB_HC[o.hc]||PB_HC[0],pal=PB_PAL.map((c,i)=>!c?null:c[1]==="h"?pbRgb(hc[+c[2]]):tn&&sk.has(i)?tn(pbRgb(c)):pbRgb(o.pk&&o.pk[i]||c)),d=new Uint8ClampedArray(n*4);
   for(let i=0;i<n;i++){const c=pal[t[i]];if(c){d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255;}}
   return new ImageData(d,PB_W,PB_H);
 }
 /* ---------- Lottatore: disegno e sezione ---------- */
 let pgSee=null,pgBack=false,pgT=0,pgF=0,pgQ=0;const pgCache=new Map();
-function pgSprite(o){const k=JSON.stringify(o);let r=pgCache.get(k);if(!r){r=pbDraw(o);if(pgCache.size>40)pgCache.delete(pgCache.keys().next().value);pgCache.set(k,r);}return r;}
+function pgSprite(o){const k=JSON.stringify(o);let r=pgCache.get(k);if(!r){r=pbDraw(o);if(pgCache.size>60)pgCache.delete(pgCache.keys().next().value);pgCache.set(k,r);}return r;}
 function pgShade(im,c){const d=new Uint8ClampedArray(im.data.length);for(let i=0;i<d.length;i+=4)if(im.data[i+3]){d[i]=c[0];d[i+1]=c[1];d[i+2]=c[2];d[i+3]=255;}return new ImageData(d,im.width,im.height);}
 function pgPut(c,im,w,hh){const r=window.devicePixelRatio||1,IW=im.width,IH=im.height,k=Math.max(1,Math.floor((hh?hh/IH:w/IW)*r));if(c.width!==IW||c.height!==IH){c.width=IW;c.height=IH;}c.style.width=IW*k/r+"px";c.style.height=IH*k/r+"px";c.getContext("2d").putImageData(im,0,0);}
 function pgOpt(x){const P=pgOf(),C=pgCalc(),Q=zqOf(),q={};for(const k in C.z)q[k]=pgSee&&pgSee.z&&pgSee.z[k]||Q[k];return{q,sk:P.look.sk,hc:P.look.hc,...x};}
@@ -2302,9 +2410,157 @@ function renderPg(){
   if(pv){const al=[1,2,3,4].find(q=>pgSee&&Object.keys(PG_ZONE).every(k=>now[k]===q)),cs=pgBack0();lab.innerHTML=`<p><b>Solo nella versione di prova.</b> Tocca una zona per farla crescere, il tuo lottatore vero non cambia.</p><div class="pgo">${Object.keys(PG_ZONE).map(k=>`<button data-a="pg-lab" data-z="${k}" aria-label="${PG_ZONE[k][0]}, taglia ${now[k]}: passa alla successiva">${PG_ZONE[k][0].split(" ")[0]} <b>${now[k]}</b></button>`).join("")}</div><div class="pgo" role="group" aria-label="Tutto il corpo">${[1,2,3,4].map(q=>`<button data-a="pg-lab" data-q="${q}" aria-pressed="${al===q}">Tutto ${q}</button>`).join("")}</div><div class="pgo" role="group" aria-label="Stadio">${PG_ST.map((n,i)=>`<button data-a="pg-lab" data-s="${i+1}" aria-pressed="${(pgSee&&pgSee.s||P.s)===i+1}">${n}</button>`).join("")}</div><div class="pgo" role="group" aria-label="Sfondo">${Object.keys(PG_SC).map(k=>`<button data-a="pg-lab" data-c="${k}" aria-pressed="${cs===k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div>`;}
   const l=P.look,op=(k,t,arr)=>`<h3>${t}</h3><div class="pgo" role="group" aria-label="${t}">${arr.map(([n,c],i)=>`<button data-a="pg-look" data-k="${k}" data-n="${i}" aria-pressed="${l[k]===i}" class="sw2" style="--k:${c}" aria-label="${n}"></button>`).join("")}</div>`;
   $("#pg-lkb").innerHTML=op("sk","Pelle",PG_SKIN.map((x,i)=>["Pelle "+(i+1),i?x[3]:"#f6c192"]))+op("hc","Colore dei capelli",PB_HC.map(x=>[x[0],x[3]]))+`<p class="mut">Le tre ciocche blu, rossa e gialla sono il segno di Sendō e non cambiano.</p>`;
-  pgTick();
+  renderArena();pgTick();
 }
 function pgBadge(){const b=$('.tabs button[data-v="lottatore"]');if(b)b.classList.toggle("nw",pgPend()&&store.mode!=="wait");}
+/*FIGHT*/
+/* ---------- Incontri a turni ----------
+   tre stili in cerchio (Primate > Felino > Canino > Primate) più quello Base, senza vantaggi. Lo stile è quello dell'ultima mossa: vale in attacco e in difesa.
+   La potenza viene dalla caratteristica dello stile, la vita dalla massa, l'energia da Recupero. A ogni turno il nemico mostra cosa sta per fare */
+const FS={base:{n:"Base",i:"◆"},primate:{n:"Primate",i:"●",s:"forza",w:"felino"},canino:{n:"Canino",i:"▲",s:"resistenza",w:"primate"},felino:{n:"Felino",i:"■",s:"disciplina",w:"canino"}};
+/* k: v veloce, p pesante, s speciale, g guardia · d danno, c energia */
+const FM={
+  pugno:{n:"Pugno",st:"base",k:"v",d:15,c:2},calcio:{n:"Calcio",st:"base",k:"p",d:27,c:4},
+  manata:{n:"Manata",st:"primate",k:"v",d:15,c:2},martello:{n:"Martellata",st:"primate",k:"p",d:27,c:4},presa:{n:"Presa",st:"primate",k:"s",d:19,c:3,t:"La guardia non la ferma"},
+  jab:{n:"Doppio colpo",st:"canino",k:"v",d:15,c:2},giro:{n:"Calcio girato",st:"canino",k:"p",d:27,c:4},raffica:{n:"Raffica",st:"canino",k:"s",d:18,c:3,t:"Toglie 2 energia"},
+  affondo:{n:"Affondo",st:"felino",k:"v",d:15,c:2},balzo:{n:"Balzo",st:"felino",k:"p",d:27,c:4},contro:{n:"Contrattacco",st:"felino",k:"s",d:16,c:3,t:"Colpisce chi attacca"},
+  guardia:{n:"Guardia",st:null,k:"g",d:0,c:0,t:"Meno danni, +3 energia"}};
+const FQ={adv:1.25,dis:.8,guard:.4,ctr:.6,reg:2,gua:3,rnd:.1,max:30,p0:.55,p1:1.45,h0:60,h1:1.4,fh:1.3};
+const fAdv=(a,b)=>FS[a].w===b?FQ.adv:FS[b].w===a?FQ.dis:1,fPow=v=>FQ.p0+FQ.p1*Math.max(1,v)/100;
+/* un combattente: st = potenza per stile, hp dalla massa, en da Recupero */
+function fMake(o){const hp=Math.round((FQ.h0+FQ.h1*o.massa)*(o.foe?FQ.fh*(o.hk||1):1)),en=5+Math.floor(o.recupero/20);return{hp,max:hp,en,emax:en,cur:o.cur||"base",pw:o.pw,sty:o.sty,g:false,ct:false};}
+/* un'azione di a contro b: restituisce cosa succede, colpo per colpo */
+function fAct(a,b,id,rnd,out,who){
+  const m=FM[id];a.en-=m.c;if(m.st)a.cur=m.st;a.g=m.k==="g";a.ct=id==="contro";
+  if(a.g){const e=Math.min(a.emax,a.en+FQ.gua)-a.en;a.en+=e;out.push({who,id,t:"g",e});return;}
+  if(a.ct){out.push({who,id,t:"c"});return;}
+  const x=fAdv(m.st,b.cur),grab=id==="presa";let d=m.d*fPow(a.pw[m.st])*x*(1-FQ.rnd+2*FQ.rnd*rnd()),ef=x>1?1:x<1?-1:0;
+  if(b.g&&!grab)d*=FQ.guard;if(b.g&&grab)d*=1.3;const ctr=b.ct&&!grab;if(ctr)d*=FQ.ctr;d=Math.max(1,Math.round(d));b.hp=Math.max(0,b.hp-d);
+  let dr=0;if(id==="raffica"){dr=Math.min(2,b.en);b.en-=dr;}
+  out.push({who,id,t:"h",d,ef,g:b.g&&!grab,br:(b.g||b.ct)&&grab,dr,ko:b.hp<=0});if(b.ct)b.ct=false;
+  if(ctr&&b.hp>0){const y=fAdv("felino",a.cur),r=Math.max(1,Math.round(FM.contro.d*fPow(b.pw.felino)*y*(1-FQ.rnd+2*FQ.rnd*rnd())));a.hp=Math.max(0,a.hp-r);out.push({who:1-who,id:"contro",t:"h",d:r,ef:y>1?1:y<1?-1:0,back:1,ko:a.hp<=0});}
+}
+/* turno: prima il giocatore, poi il nemico con la mossa che aveva annunciato. Le guardie valgono per tutto il turno */
+function fTurn(F,id,rnd){
+  const[a,b]=F.p,out=[],nx=F.next,em=FM[nx];
+  b.g=em.k==="g";b.ct=nx==="contro"; /* il nemico è già in posizione mentre attacchi */
+  if(em.st&&(b.g||b.ct))b.cur=em.st;
+  a.g=a.ct=false;fAct(a,b,id,rnd,out,0);
+  if(b.hp>0&&a.hp>0){if(b.g||nx==="contro"){b.en=Math.max(0,b.en-em.c);if(b.g){const e=Math.min(b.emax,b.en+FQ.gua)-b.en;b.en+=e;out.push({who:1,id:nx,t:"g",e});}else out.push({who:1,id:nx,t:"c"});b.g=b.ct=false;}
+    else if(b.en>=em.c)fAct(b,a,nx,rnd,out,1);else out.push({who:1,id:nx,t:"x"});}
+  a.g=a.ct=false;for(const q of F.p)q.en=Math.min(q.emax,q.en+FQ.reg);F.n++;
+  F.over=a.hp<=0?2:b.hp<=0?1:F.n>=FQ.max?(a.hp/a.max>=b.hp/b.max?1:2):0;if(!F.over)F.next=fPlan(b,F,rnd);
+  return out;
+}
+/* intenzione del nemico: a caso tra quello che può pagare; il campione cambia stile */
+function fPlan(b,F,rnd){
+  let st=b.sty[0];if(b.sty.length>1){if(!F.cs||F.n%3===0)F.cs=b.sty[Math.floor(rnd()*b.sty.length)];st=F.cs;}
+  const M=Object.keys(FM).filter(k=>FM[k].st===st&&FM[k].c<=b.en),w={v:5,p:3.5,s:3.5},q=M.map(k=>[k,w[FM[k].k]]);q.push(["guardia",b.en<=2?9:b.en>=b.emax-1?.6:1.8]);
+  let r=rnd()*q.reduce((a,x)=>a+x[1],0);for(const x of q){r-=x[1];if(r<=0)return x[0];}return q[0][0];
+}
+/*END FIGHT*/
+/* avversari: potenza fissa, si battono allenandosi. hk = quota di vita dei primi, q = taglie, ks/kb = tinte di pantaloncini e fascia */
+const FO=[
+  {n:"Tobia",sty:["base"],r:8,hk:.5,q:1,sk:1,hc:1,ks:["#2a3a2a","#4f7a4a","#7fb06a","#c8e8a8"],kb:["#3a2a1a","#7a5a30","#b08a4a","#e8d0a0"],sc:"sera"},
+  {n:"Nando Gong",sty:["base"],r:10,hk:.72,q:1,qz:{braccia:2,petto:2},sk:2,hc:0,ks:["#3a1420","#7a2a3a","#b84a50","#f09a90"],kb:["#1a1a2a","#3a3a5a","#6a6a9a","#b8b8e0"],sc:"canyon"},
+  {n:"Berto Macigno",sty:["primate"],r:12,hk:.9,q:2,qz:{spalle:3,braccia:3},sk:0,hc:3,ks:["#3a2410","#6a4420","#9a6a34","#d8b078"],kb:["#0f2a1a","#1f5a34","#3a9a58","#9ae0a8"],sc:"giungla"},
+  {n:"Dario Freccia",sty:["canino"],r:29,q:2,qz:{cosce:3,polpacci:3},sk:0,hc:4,ks:["#10203a","#1f4a7a","#3a86c8","#a0d8ff"],kb:["#2a2a3a","#5a5a7a","#9a9ac0","#f0f0ff"],sc:"neve"},
+  {n:"Milo Ombra",sty:["felino"],r:30,q:2,qz:{addome:3,spalle:2},sk:3,hc:5,ks:["#160a30","#371a66","#6b38b8","#b084f0"],kb:["#0b0b12","#23233a","#44446a","#8888b8"],sc:"savana"},
+  {n:"Bruno Pilone",sty:["primate"],r:48,q:3,qz:{schiena:4,braccia:4},sk:2,hc:0,ks:["#1a1a22","#33333f","#55556a","#a0a0b8"],kb:["#3a2410","#7a4a10","#d08a20","#ffd880"],sc:"canyon"},
+  {n:"Enea Raffica",sty:["canino"],r:65,q:3,qz:{cosce:4,polpacci:4},sk:1,hc:2,ks:["#3a0a14","#8a1628","#d83048","#ff9aa8"],kb:["#102a3a","#1f5a7a","#3a9ac8","#a8e8ff"],sc:"neve"},
+  {n:"Leandro Attesa",sty:["felino"],r:90,q:3,qz:{addome:4,petto:4},sk:4,hc:4,ks:["#0a2a2a","#14605a","#28a898","#98f0e0"],kb:["#2a0a30","#5a1a68","#9a3ab0","#e098f0"],sc:"sera"},
+  {n:"Otto Muraglia",sty:["primate"],r:97,q:4,sk:0,hc:1,ks:["#2a1a0a","#5a3a1a","#8a6030","#d0a870"],kb:["#3a0a0a","#7a1a14","#c03a28","#ff9a80"],sc:"giungla"},
+  {n:"Zeno il Campione",sty:["primate","canino","felino"],r:115,q:4,sk:2,hc:6,ks:["#0b0b12","#1f1f2c","#3a3a4e","#9090a8"],kb:["#5a3a00","#a87400","#f0b800","#fff0a0"],sc:"vulcano"}];
+const FC={base:"#ffffff",primate:"#ff8a00",canino:"#35b6ff",felino:"#c07cff"},FTH=[20,35,50],FSN={forza:"Forza",resistenza:"Resistenza",disciplina:"Disciplina"};
+/* stili sbloccati: il primo quando una caratteristica tocca 20, il secondo quando un'altra tocca 35, il terzo quando l'ultima tocca 50. Restano per sempre */
+function styNew(){const P=pgOf(),S=pgCalc().stat,had=P.sty||(P.sty=[]),up=[];for(;had.length<3;){const q=["primate","canino","felino"].filter(k=>!had.includes(k)).map(k=>[k,(S.find(a=>a.k===FS[k].s)||{v:0}).v]).filter(x=>x[1]>=FTH[had.length]).sort((a,b)=>b[1]-a[1])[0];if(!q)break;had.push(q[0]);up.push(q[0]);}return up;}
+const styItems=()=>styNew().map(k=>`<li class="ko-med"><i aria-hidden="true">◆</i> Nuovo stile di combattimento: <b>${FS[k].n}</b></li>`);
+function fMe(all){const C=pgCalc(),g=k=>{const a=C.stat.find(x=>x.k===k);return a?a.v:null;},f=g("forza"),r=g("resistenza"),d=g("disciplina"),b=[f,r,d].filter(x=>x!==null),mz=Object.values(C.ms).reduce((a,m)=>a+m.v,0)/Object.keys(C.ms).length;
+  return{massa:mz,recupero:g("recupero"),pw:{base:b.reduce((a,x)=>a+x,0)/b.length,primate:f,canino:r||1,felino:d},sty:["base",...(all?["primate","canino","felino"]:pgOf().sty||[])]};}
+const fPot=o=>Math.round((Math.max(...o.sty.map(k=>o.pw[k]))+o.massa)/2),fEn=i=>FO[i];
+/* ---------- pannello Arena ---------- */
+const stChip=k=>`<span class="sch" style="--s:${FC[k]}"><i aria-hidden="true">${FS[k].i}</i>${FS[k].n}</span>`;
+function styNeed(k){const P=pgOf(),a=pgCalc().stat.find(x=>x.k===FS[k].s),t=FTH[(P.sty||[]).length];return a?`${FSN[FS[k].s]} a ${t}, ora ${a.v}`:"serve il cardio nella scheda";}
+function renderArena(){
+  const P=pgOf(),b=(P.ar&&P.ar.b)||0,i=Math.min(b,FO.length-1),o=FO[i],me=fMe(),pv=!!(APP&&APP.ch==="prova"),own=me.sty,wk=o.sty.length<2?Object.keys(FS).find(k=>FS[k].w===o.sty[0]):null;
+  $("#ar-n").innerHTML=(b>=FO.length?`<p><b>Hai battuto tutti.</b> Puoi rifare qualunque incontro.</p>`:"")
+    +`<div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><small>${b>=FO.length?"Ultimo avversario":`Avversario ${i+1} di ${FO.length}`}</small><b>${esc(o.n)}</b>${o.sty.length>1?"<span>Usa tutti gli stili</span>":stChip(o.sty[0])}<span>Potenza <b>${o.r}</b> · la tua <b>${fPot(me)}</b></span></div></div>`
+    +(wk?`<p class="mut">Punto debole: ${FS[wk].n}${own.includes(wk)?", ce l'hai.":", non ancora sbloccato."}</p>`:"")+`<button class="btn pri" data-a="fi-go" data-i="${i}">Combatti</button>`;
+  $("#ar-s").innerHTML=["base","primate","canino","felino"].map(k=>`<li class="${own.includes(k)?"":"no"}">${stChip(k)}<small>${k==="base"?"Nessun vantaggio, nessun punto debole":own.includes(k)?`Usa ${FSN[FS[k].s]}. Forte contro ${FS[FS[k].w].n}`:`Si sblocca con ${styNeed(k)}`}</small></li>`).join("");
+  $("#ar-l").innerHTML=FO.map((x,j)=>`<li class="${j<b?"ok":j===b?"now":"no"}"><span>${j+1}. <b>${j<=b?esc(x.n):"???"}</b>${j<=b?`<small>${x.sty.length>1?"Tutti gli stili":FS[x.sty[0]].n} · potenza ${x.r}</small>`:""}</span>${j<b?`<button class="btn sm" data-a="fi-go" data-i="${j}" aria-label="Rivincita con ${esc(x.n)}">Rivincita</button>`:""}</li>`).join("");
+  $("#ar-p").hidden=!pv;if(pv)$("#ar-p").innerHTML=`<p><b>Solo nella versione di prova.</b> Sfida chiunque con tutti gli stili sbloccati: non conta per la scala.</p><div class="pgo">${FO.map((x,j)=>`<button data-a="fi-go" data-i="${j}" data-t="1" aria-label="Prova contro ${esc(x.n)}">${j+1}</button>`).join("")}</div>`;
+  const c=$("#ar-c"),im=pgSprite(fLook(o)),W=86,H=78,x0=26;c.width=W;c.height=H;const d=new ImageData(W,H),bg=pbRgb(PG_SC[o.sc].sky[3]);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=(y*W+x)*4,s=(y*PB_W+(PB_W-1-(x+x0-8)))*4,h=x+x0-8>=0&&x+x0-8<PB_W&&im.data[s+3];for(let k=0;k<3;k++)d.data[p+k]=h?im.data[s+k]:bg[k];d.data[p+3]=255;}c.getContext("2d").putImageData(d,0,0);
+}
+const fLook=o=>{const q={};for(const k in PG_ZONE)q[k]=o.qz&&o.qz[k]||o.q;return{q,sk:o.sk,hc:o.hc,ks:o.ks,kb:o.kb};};
+/* ---------- incontro ---------- */
+let fi=null,fiT=0;
+function fiOpen(i,test){
+  const o=FO[i],me=fMe(test),f={i,test:!!test,o,F:{p:[fMake(me),fMake({foe:1,hk:o.hk,massa:o.r,recupero:80,pw:{base:o.r,primate:o.r,canino:o.r,felino:o.r},sty:o.sty,cur:o.sty[0]})],n:0,over:0},me,sel:"base",busy:false,used:new Set(),fr:0,off:[0,0],fl:[0,0],sh:0,gd:[0,0],down:[0,0],fx:null,msg:`${o.n} ti sfida.`};
+  f.F.next=fPlan(f.F.p[1],f.F,Math.random);fi=f;pgSee=null;$("#cbt").hidden=false;$("#cb-end").hidden=true;document.documentElement.classList.add("cbo");play("fight");buzz([30,40,60]);fiHud();fiLoop();const b=$("#cb-m button");if(b)b.focus({preventScroll:true});
+}
+function fiClose(){if(!fi)return;fi=null;clearTimeout(fiT);$("#cbt").hidden=true;document.documentElement.classList.remove("cbo");if(view==="lottatore"){renderPg();const b=$("#ar-n [data-a=fi-go]");if(b)b.focus({preventScroll:true});}}
+const FIW={v:"Attacco veloce",p:"Sta caricando un colpo pesante",g:"Si mette in guardia"};
+function fiIntent(){const m=FM[fi.F.next];return m.k==="s"?({presa:"Vuole afferrarti: la guardia non basta",raffica:"Prepara una raffica: ti toglie energia",contro:"Aspetta il tuo colpo per contrattaccare"})[fi.F.next]:FIW[m.k];}
+/* danno previsto contro quello che il nemico sta per fare */
+function fiEst(id){const[a,b]=fi.F.p,m=FM[id],nx=fi.F.next,g=nx==="guardia",c=nx==="contro",est=FM[nx].st&&(g||c)?FM[nx].st:b.cur;let d=m.d*fPow(a.pw[m.st])*fAdv(m.st,est);if(id==="presa"){if(g)d*=1.3;}else if(g)d*=FQ.guard;else if(c)d*=FQ.ctr;return Math.max(1,Math.round(d));}
+function fiHud(){
+  const f=fi,[a,b]=f.F.p,o=f.o,side=(p,n,k)=>`<div class="cbs"><b>${esc(n)}</b>${stChip(p.cur)}<div class="cbl" role="img" aria-label="Vita ${p.hp} su ${p.max}"><i style="width:${p.hp/p.max*100}%"></i></div><small>${p.hp} / ${p.max}</small><div class="cbe" role="img" aria-label="Energia ${p.en} su ${p.emax}">${Array.from({length:p.emax},(_,i)=>`<u class="${i<p.en?"on":""}"></u>`).join("")}</div></div>`;
+  $("#cb-h").innerHTML=side(a,curProf().name)+side(b,o.n.split(" ")[0]);$("#cb-n").textContent=f.F.over?"Fine":"Turno "+(f.F.n+1);
+  $("#cb-i").innerHTML=f.F.over?"":`<b>${esc(o.n.split(" ")[0])}:</b> ${esc(fiIntent())}.`;$("#cb-g").textContent=f.msg;
+  $("#cb-y").innerHTML=Object.keys(FS).map(k=>{const own=f.me.sty.includes(k),x=fAdv(k,b.cur);return`<button data-a="fi-st" data-k="${k}" aria-pressed="${f.sel===k}" style="--s:${FC[k]}"${own&&!f.busy?"":" disabled"}><i aria-hidden="true">${own?FS[k].i:'<svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor"><path d="M3 5V4a3 3 0 0 1 6 0v1h1v6H2V5h1zm1.6 0h2.8V4a1.4 1.4 0 0 0-2.8 0z"/></svg>'}</i>${FS[k].n}<small>${!own?`${FSN[FS[k].s]}`:x>1?"+25%":x<1?"−20%":"="}</small></button>`;}).join("");
+  $("#cb-m").innerHTML=[...Object.keys(FM).filter(k=>FM[k].st===f.sel),"guardia"].map(k=>{const m=FM[k],no=m.c>a.en;return`<button data-a="fi-mv" data-k="${k}"${no||f.busy||f.F.over?" disabled":""}><b>${m.n}</b><small>${m.d?`danno ${k==="contro"?Math.round(m.d*fPow(a.pw.felino)*fAdv("felino",FM[f.F.next].st||b.cur)):fiEst(k)}`:"danni ridotti"} · energia ${m.c||"+3"}</small>${m.t&&k!=="guardia"?`<small>${m.t}</small>`:""}</button>`;}).join("");
+}
+/* scena: i due lottatori sulla stessa griglia di pixel; il nemico è specchiato */
+function fiDraw(){
+  const f=fi,ar=$("#cb-a"),c=$("#cb-c");if(!f||!ar.clientWidth)return;const r=window.devicePixelRatio||1,aw=ar.clientWidth,ah=ar.clientHeight,k=Math.max(1,Math.floor(Math.min(aw*r/212,ah*r/224))),W=Math.ceil(aw*r/k),H=Math.ceil(ah*r/k),key="f"+f.o.sc+W+"x"+H;
+  let bg=pgBg.get(key);if(!bg){const q=pgScene(f.o.sc,W,H);bg={d:pgImg(q).d,sh:q.sh};if(pgBg.size>4)pgBg.clear();pgBg.set(key,bg);}
+  const d=new Uint8ClampedArray(bg.d),set=(x,y,q)=>{if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;d[i]=q[0];d[i+1]=q[1];d[i+2]=q[2];d[i+3]=255;},sh=pbRgb(bg.sh),oy=H-PB_H-6,g=Math.max(-18,Math.min(8,W-2*PB_W)),X=[Math.round((W-g)/2)-PB_W,Math.round((W+g)/2)],still=calm();
+  if(!still)pgFx(f.o.sc,f.fr,W,H,(x,y,q)=>set(x,y,pbRgb(q)));const bob=i=>still||f.down[i]?0:[0,0,0,1,1,2,2,2,1,1][(f.fr+i*4)%10];
+  const im=[pgSprite(pgOpt({bob:bob(0)})),pgSprite({...fLook(f.o),bob:bob(1)})];
+  [1,0].forEach(w=>{const S=im[w],ox=X[w]+Math.round(f.off[w])*(w?-1:1),dn=f.down[w],dy=dn?Math.round(dn*26):0,oc=pbRgb(FC[f.F.p[w].cur]),fl=f.fl[w],gd=f.gd[w];
+    for(let y=-4;y<=4;y++)for(let x=-52;x<=52;x++)if(x*x/2704+y*y/18<1)set(ox+(w?PB_W-60:60)+x,oy+PB_H-5+y,sh);
+    const at=(x,y)=>x>=0&&y>=0&&x<PB_W&&y<PB_H?S.data[(y*PB_W+x)*4+3]:0;
+    if(dn>=1||(dn>.2&&f.fr%2&&!still))return; /* chi perde lampeggia e sparisce */
+    for(let y=-1;y<PB_H-dy;y++)for(let x=-1;x<=PB_W;x++){const sx=w?PB_W-1-x:x,i=(y*PB_W+sx)*4;if(at(sx,y)){set(ox+x,oy+y+dy,fl?[255,255,255]:[S.data[i],S.data[i+1],S.data[i+2]]);}
+      else if(!dn&&y<PB_H-4&&(at(sx+1,y)||at(sx-1,y)||at(sx,y+1)||at(sx,y-1))){const m=(y+x+PB_H*4-f.fr*5)%36;if(gd)set(ox+x,oy+y,[120,210,255]);else if(m<16)set(ox+x,oy+y,oc);}}});
+  if(f.fx){const{x,y,t,c:cl}=f.fx,cx=x?X[1]+40:X[0]+80,cy=oy+y,q=pbRgb(cl);for(let a=0;a<8;a++){const an=a*Math.PI/4+(t%2)*.3,r0=3+t*3,r1=r0+7+(a%2)*5;for(let z=r0;z<r1;z++){const px=Math.round(cx+Math.cos(an)*z),py=Math.round(cy+Math.sin(an)*z);for(const[i,j]of[[0,0],[1,0],[0,1]])set(px+i,py+j,z<r1-3?[255,255,255]:q);}}}
+  const sx=f.sh&&!still?(f.fr%2?2:-2):0;if(c.width!==W||c.height!==H){c.width=W;c.height=H;}c.style.width=W*k/r+"px";c.style.height=H*k/r+"px";c.style.transform=`translateX(calc(-50% + ${sx*k/r}px))`;c.getContext("2d").putImageData(new ImageData(d,W,H),0,0);
+}
+function fiLoop(){clearTimeout(fiT);if(!fi)return;if(!fi.busy)fiDraw();if(calm())return;fi.fr++;fiT=setTimeout(fiLoop,document.hidden?800:130);}
+const fiW=ms=>new Promise(r=>setTimeout(r,ms));
+function fiPop(w,t,cl){const e=document.createElement("span");e.className="cbp "+(cl||"");e.style.left=w?"72%":"28%";e.textContent=t;$("#cb-a").append(e);setTimeout(()=>e.remove(),1000);}
+async function fiMove(id){
+  const f=fi;if(!f||f.busy||f.F.over||FM[id].c>f.F.p[0].en)return;f.busy=true;if(FM[id].st)f.used.add(FM[id].st);
+  const pre=f.F.next,hp=f.F.p.map(p=>p.hp),out=(f.gd=[id==="guardia"||id==="contro"?1:0,pre==="guardia"||pre==="contro"?1:0],fTurn(f.F,id,Math.random)),q=calm(),me=curProf().name,nm=f.o.n.split(" ")[0];
+  /* la barra scende colpo per colpo: si riparte da prima del turno */
+  const bar=()=>{$$("#cb-h .cbl i").forEach((e,w)=>e.style.width=Math.max(0,hp[w])/f.F.p[w].max*100+"%");$$("#cb-h .cbs>small").forEach((e,w)=>e.textContent=`${Math.max(0,hp[w])} / ${f.F.p[w].max}`);};
+  $$("#cb-m button,#cb-y button").forEach(b=>b.disabled=true);let ln=[];const say=t=>{ln.push(t);f.msg=ln.slice(-3).join("\n");$("#cb-g").textContent=f.msg;};
+  for(const e of out){if(fi!==f)return;const w=e.who,m=FM[e.id],chi=w?nm:"Tu";
+    if(e.t==="g"){say(w?`${nm} resta in guardia e riprende fiato.`:"Resti in guardia e riprendi energia.");if(!w){play("blip",4);fiPop(0,"+"+(e.e||0)+" energia","en");}await fiW(q?250:420);continue;}
+    if(e.t==="c"){say(w?`${nm} aspettava il tuo colpo: niente da contrattaccare.`:"Aspetti il suo colpo…");await fiW(q?250:420);continue;}
+    if(e.t==="x"){say(`${nm} non ha più energia: il colpo salta!`);fiPop(1,"a vuoto","lo");await fiW(600);continue;}
+    const hits=e.id==="raffica"?3:1,t=1-w;
+    if(!q)for(const x of[5,13,20]){f.off[w]=x;fiDraw();await fiW(38);if(fi!==f)return;}
+    for(let h=0;h<hits;h++){const part=h===hits-1?e.d-Math.floor(e.d/hits)*(hits-1):Math.floor(e.d/hits);play("punch",10);buzz(m.k==="p"?40:18);f.sh=1;f.fl[t]=1;hp[t]-=part;bar();fiPop(t,"−"+part,e.ef>0?"hi":e.ef<0?"lo":"");
+      for(let s=0;s<(q?1:4);s++){f.fx={x:t,y:62+(h*9)%22,t:s,c:FC[m.st]};if(s===1)f.fl[t]=0;f.off[t]=q?0:-[4,7,4,2][s];f.fr++;fiDraw();await fiW(q?60:55);if(fi!==f)return;}
+      f.fx=null;f.fl[t]=0;f.sh=0;}
+    say(`${e.back?(w?`${nm} contrattacca`:"Contrattacchi"):`${chi}: ${m.n}`}, ${e.d} danni.${e.ef>0?" Stile in vantaggio!":e.ef<0?" Stile in svantaggio.":""}${e.g?" La guardia ha retto.":""}${e.br?" Guardia rotta!":""}${e.dr?` ${w?"Perdi":"Toglie"} ${e.dr} energia.`:""}`);
+    if(!q)for(const x of[12,5,0]){f.off[w]=x;f.off[t]=0;fiDraw();await fiW(38);if(fi!==f)return;}else fiDraw();
+    if(e.ko){play("ko");buzz([60,40,160]);for(let s=1;s<=(q?1:8);s++){f.down[t]=q?1:s/8;f.fr++;fiDraw();await fiW(60);if(fi!==f)return;}break;}
+    await fiW(q?350:520);
+  }
+  if(fi!==f)return;f.off=[0,0];f.gd=[0,0];f.busy=false;fiHud();fiDraw();if(f.F.over)fiEnd();else{const b=$(`#cb-m button[data-k="${id}"]:not(:disabled)`)||$("#cb-m button:not(:disabled)");if(b)b.focus({preventScroll:true});}
+}
+function fiEnd(){
+  const f=fi,w=f.F.over===1,P=pgOf(),ar=P.ar||(P.ar={b:0,n:0,w:0}),o=f.o;let tip="",nx=null;
+  if(!f.test){ar.n++;if(w){ar.w++;if(f.i===ar.b){ar.b++;nx=FO[ar.b];}}saveState();}
+  if(w)tip=f.test?"Era una prova: la scala non cambia.":nx?`Prossimo avversario: ${nx.n}.`:ar.b>=FO.length?"Hai battuto il Campione: nessuno è rimasto in piedi.":"";
+  else{const bs=o.sty.length<2?Object.keys(FS).find(k=>FS[k].w===o.sty[0]):null;tip=bs&&!f.me.sty.includes(bs)?`Il suo punto debole è lo stile ${FS[bs].n}: si sblocca con ${styNeed(bs)}.`:bs&&!f.used.has(bs)?`Prova lo stile ${FS[bs].n}: contro ${FS[o.sty[0]].n} fa il 25% di danni in più.`:fPot(f.me)<o.r-5?`Lui ha potenza ${o.r}, tu ${fPot(f.me)}: con altri allenamenti ci arrivi.`:"Ci sei vicino: guarda cosa sta per fare prima di scegliere la mossa.";}
+  $("#cb-et").textContent=w?"Vittoria!":"Sconfitta";$("#cb-ed").textContent=`${w?`Hai battuto ${o.n}`:`${o.n} ti ha battuto`} in ${f.F.n} turni. ${tip}`;$("#cb-end").classList.toggle("lose",!w);
+  $("#cb-eb").innerHTML=`<button class="btn pri" data-a="${nx?"fi-go":"fi-again"}" data-i="${f.i+1}">${nx?"Affronta "+esc(nx.n):"Rivincita"}</button><button class="btn" data-a="fi-x">Torna al lottatore</button>`;
+  $("#cb-end").hidden=false;setTimeout(()=>{if(fi===f){w?play("lvup"):play("undo");const b=$("#cb-eb button");b&&b.focus({preventScroll:true});}},w?500:200);
+}
 let evoT=[];
 function evoGo(){
   if(!pgPend())return;const P=pgOf();P.s++;pgSee=null;pgBack=false;saveState();pgBadge();
@@ -2492,7 +2748,7 @@ function lvCheck(){
 }
 let gameReady=false;
 function gameSync(){
-  pgCalc();if(pgNew){pgNew=false;saveState();} /* prima volta: segna da quando il cardio conta per i cicli e da che massa si parte */
+  pgCalc();if(styNew().length)pgNew=true;if(pgNew){pgNew=false;saveState();} /* prima volta: segna da quando il cardio conta per i cicli e da che massa si parte */
   const md=newMedals(),lc=lvCheck(),nw=md.nw||[];gameReady=true;
   if(md.init||lc.init){saveState();
     const msg=[md.init&&md.init.length?`Hai già ${md.init.length} ${md.init.length===1?"medaglia":"medaglie"}.`:"",lc.init&&lc.init.total>0?`Sei al livello ${lc.init.lv.L} con ${lc.init.total} XP: tocca LV per i dettagli.`:""].filter(Boolean).join(" ");
@@ -3155,6 +3411,11 @@ document.addEventListener("click",async ev=>{
     case"pg-tap":{if(calm()||pgHit.length)break;play("punch",10);buzz(25);pgHit=[2,3,3,2,1,0,0,1];pgTick();break;}
     case"pg-back":pgSee=null;renderPg();break;
     case"pg-evo":evoGo();break;
+    case"fi-go":{const i=+b.dataset.i;fiOpen(Math.max(0,Math.min(FO.length-1,i)),!!b.dataset.t);break;}
+    case"fi-again":if(fi)fiOpen(fi.i,fi.test);break;
+    case"fi-x":fiClose();break;
+    case"fi-st":if(fi&&!fi.busy&&fi.me.sty.includes(b.dataset.k)){fi.sel=b.dataset.k;play("blip",8);fiHud();const x=$(`#cb-y [data-k="${fi.sel}"]`);if(x)x.focus({preventScroll:true});}break;
+    case"fi-mv":fiMove(b.dataset.k);break;
     case"evo-x":evoEnd();break;
     case"pg-lab":{const n=pgOpt({}).q,g=pgSee||{};if(b.dataset.c)pgSee={z:n,sc:b.dataset.c,s:g.s};else if(b.dataset.s)pgSee={z:n,sc:g.sc,s:+b.dataset.s};else{if(b.dataset.q)for(const k in n)n[k]=+b.dataset.q;else n[b.dataset.z]=n[b.dataset.z]%4+1;pgSee={z:n,sc:g.sc,s:g.s};}renderPg();$("#pg-ar").getBoundingClientRect().bottom<220&&$("#pg-p").scrollIntoView({block:"start",behavior:calm()?"auto":"smooth"});break;}
     case"pg-look":{pgOf().look[b.dataset.k]=+b.dataset.n;saveState();renderPg();break;}
@@ -3287,6 +3548,7 @@ window.addEventListener("popstate",e=>{
   else if(!$("#pf").hidden)closePf();
   else if(!$("#ko").hidden)closeKO();
   else if(!$("#evo").hidden)evoEnd();
+  else if(fi)fiClose();
   else if(!$("#imp").hidden)impClose();
   else if(!$("#ob").hidden){}
   else if(view!=="oggi"){go("oggi");}
@@ -3303,7 +3565,7 @@ async function init(){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(view==="oggi")renderOggi();}).catch(()=>{});
   $("#pf").addEventListener("click",e=>{if(e.target.id==="pf")closePf();});
   $("#cat").addEventListener("click",e=>{if(e.target.id==="cat"){closeCat();renderPlan();}});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#cat").hidden){closeCat();renderPlan();return;}if(e.key==="Enter"&&e.target&&e.target.id==="pf-ed"){e.preventDefault();const b=$("#pf-me [data-a=pf-save]");b&&b.click();return;}if(e.key!=="Escape")return;if(!$("#pf").hidden)closePf();else if(!$("#ko").hidden)closeKO();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#cat").hidden){closeCat();renderPlan();return;}if(e.key==="Enter"&&e.target&&e.target.id==="pf-ed"){e.preventDefault();const b=$("#pf-me [data-a=pf-save]");b&&b.click();return;}if(e.key!=="Escape")return;if(!$("#pf").hidden)closePf();else if(!$("#ko").hidden)closeKO();else if(fi)fiClose();});
   syncMotion();syncSfx();profLoadLocal();appInit();
   lsLoad();chk=freshChk();if(kMigPending&&!(window.claude&&window.claude.use)){kMigPending=false;lsSave();}applySkin(st.theme||localSkin());restoreLive();
   store.mode=window.claude&&window.claude.use?"wait":"local";
