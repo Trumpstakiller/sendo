@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.26.4", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.26.5", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -2965,9 +2965,9 @@ function tfStep(S,dt){
   tfEnd(S);
 }
 /*END TFCORE*/
-/* ---------- Combattimento a gesti (prototipo, solo nella versione di prova) ----------
+/* ---------- Combattimento a gesti (prototipo) ----------
    Verticale con un pollice; quando la combo si completa la scena gira di 90° e si finisce in orizzontale con due pollici. */
-const TF_ON=!!(APP&&APP.ch==="prova");
+const TF_ON=!!APP; /* versioni installate, ufficiale e di prova: le immagini stanno insieme all'app */
 let tf=null,tfA=null;const tfP=new Map();
 const TF_SEQ=[[0,0,120],[1,0,80],[2,0,50],[2,4,50],[2,6,60],[3,6,50],[3,3,50],[4,0,90],[5,0,120]],TF_LEN=TF_SEQ.reduce((a,x)=>a+x[2],0),TF_ST=["●","●","●","→","↑"];
 function tfLoad(){
@@ -3010,7 +3010,7 @@ function tfCard(k){
   else if(k==="err")c.innerHTML=`<h2>Serve la connessione</h2><p>La prima volta la palestra va scaricata. Poi resta sul telefono.</p>${b("tf-open","Riprova",1)}${b("tf-x","Chiudi")}`;
   else if(k==="menu")c.innerHTML=`<h2>Tu contro G</h2><ul class="gfl"><li><i>↔</i><span><b>Trascina</b> per muoverti</span></li><li><i>●</i><span><b>Tocca</b> per un pugno</span></li><li><i>→</i><span><b>Striscia verso G</b>: calcio</span></li><li><i>↑</i><span><b>Striscia in su</b>: montante</span></li><li><i>←</i><span><b>Striscia indietro</b>: schivata</span></li><li><i>■</i><span><b>Tieni premuto</b>: guardia</span></li><li><i>!</i><span><b>Ultimate</b>: tieni premuto il pulsante e scuoti</span></li></ul><p class="gfk"><b>La combo</b><span>${TF_ST.map(x=>`<i>${x}</i>`).join("")}</span>Cinque colpi a segno di fila girano la scena. La gira anche l'ultimate.</p><div class="gfd" role="group" aria-label="Quanto è forte G">${Object.entries(TG_D).map(([q,v])=>`<button data-a="tf-d" data-k="${q}" aria-pressed="${o.d===q}">${v.n}</button>`).join("")}</div>${b("tf-go","Comincia",1)}${b("tf-x","Esci")}`;
   else if(k==="pause")c.innerHTML=`<h2>In pausa</h2>${b("tf-res","Riprendi",1)}${b("tf-x","Esci dall'incontro")}`;
-  else{const S=tf.S,q=S.s,w=S.over===1;c.innerHTML=`<h2 class="${w?"":"lose"}">${w?"Vittoria":"Sconfitta"}</h2><p>${S.time?"Tempo scaduto: "+(w?"avevi più vita tu.":"G aveva più vita."):w?(q.ult?"G si rialza piano: «E quella dove la tenevi nascosta?»":q.sup?"G si massaggia la guancia: «Quella combo dove l'hai imparata?»":"G: «Bravo. Ma la combo intera non me l'hai ancora fatta vedere.»"):"G: «Guarda il punto esclamativo: quando appare, tieni premuto.»"}</p><ul class="gfs"><li><b>${q.hit}</b> colpi a segno su ${q.thr}</li><li><b>${q.grd}</b> parate, <b>${q.per}</b> perfette</li><li><b>${q.dod}</b> schivate</li>${tf.shk?`<li>Scossa: <b>${nf(tf.shk,1)}</b>, ne bastava ${nf(tf.sth,1)}</li>`:""}</ul>${b("tf-go","Rivincita",1)}${b("tf-menu","Cambia difficoltà")}${b("tf-x","Esci")}`;}
+  else{const S=tf.S,q=S.s,w=S.over===1;c.innerHTML=`<h2 class="${w?"":"lose"}">${w?"Vittoria":"Sconfitta"}</h2><p>${S.time?"Tempo scaduto: "+(w?"avevi più vita tu.":"G aveva più vita."):w?(q.ult?"G si rialza piano: «E quella dove la tenevi nascosta?»":q.sup?"G si massaggia la guancia: «Quella combo dove l'hai imparata?»":"G: «Bravo. Ma la combo intera non me l'hai ancora fatta vedere.»"):"G: «Guarda il punto esclamativo: quando appare, tieni premuto.»"}</p><ul class="gfs"><li><b>${q.hit}</b> colpi a segno su ${q.thr}</li><li><b>${q.grd}</b> parate, <b>${q.per}</b> perfette</li><li><b>${q.dod}</b> schivate</li>${tf.shk&&APP.ch==="prova"?`<li>Scossa: <b>${nf(tf.shk,1)}</b>, ne bastava ${nf(tf.sth,1)}</li>`:""}</ul>${b("tf-go","Rivincita",1)}${b("tf-menu","Cambia difficoltà")}${b("tf-x","Esci")}`;}
   const f=c.querySelector(".pri");if(f)f.focus({preventScroll:true});
 }
 function tfBig(t,ms,cl){const e=$("#gf-b");e.className="gfb"+(cl?" "+cl:"");e.textContent=t;e.hidden=false;reGo(e,"go");clearTimeout(tf.bt);tf.bt=setTimeout(()=>{e.hidden=true;},ms);}
