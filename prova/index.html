@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.26.5", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.27.1", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -2869,7 +2869,7 @@ const TM={
   hv:{s:.15,a:.08,r:.34,d:6,st:.95,kb:38,re:130,ad:0,mv:48,c:15,lu:0},
   up:{s:.2,a:.07,r:.5,d:5.5,st:.6,kb:26,re:154,ad:12,fw:16,c:13,lu:0},   /* montante breve: carica corta, atterra mezzo passo avanti */
   mo:{s:1.11,a:.07,r:.7,d:10,st:9,kb:0,re:999,ad:0,c:0,lu:0},            /* montante caricato: chiude la combo e gira lo schermo */
-  gl:{s:.44,a:.07,r:.38,d:6,st:.26,kb:14,re:136,lu:34},
+  gl:{s:.445,a:.05,r:.4,d:6,st:.26,kb:8,bk:13,re:166,lu:0,mi:137},   /* borsettata: è il colpo da lontano, G lo sceglie spesso già da mi */
   gc:{s:.17,a:.07,r:.42,d:6,st:.3,kb:34,re:146,lu:38},
   gh:{s:.7,a:.09,r:.6,d:10,st:.42,kb:30,re:160,lu:50}};
 /* quanto è reattiva G: p = para il primo colpo, c = contrattacca dopo la parata, b = si libera a metà combo (sempre meno, più è stanca), w = pausa tra una decisione e l'altra, d = danni */
@@ -2877,7 +2877,7 @@ const TG_D={facile:{n:"Leggera",p:.17,c:.35,b:.42,w:[.7,1.3],d:.7,h:.9},pari:{n:
 const tfK=v=>.84+.32*Math.max(0,Math.min(100,v||0))/100; /* ogni statistica pesa da -16% a +16% */
 function tfMake(o,rnd){
   const g=TG_D[o.d]||TG_D.pari,f=(x,hp)=>({x,hp,max:hp,m:null,t:0,stun:0,guard:false,gt:0,gh:0,dg:0,inv:0,row:0,hit:false});
-  const p=f(560,Math.round(145*tfK(o.massa))),e=f(690,Math.round(200*g.h));
+  const p=f(560,Math.round(145*tfK(o.massa))),e=f(710,Math.round(200*g.h));
   Object.assign(p,{fia:100,fw:0,ch:0,cht:0,k:tfK(o.forza),kr:tfK(o.resistenza),kc:tfK(o.recupero),q:[]});Object.assign(e,{wait:1.1,go:0,got:0,gp:0,k:g.d*.95});
   return{p,e,g,rnd,t:0,left:TC.T,timed:!!o.timed,u:1,mv:0,sep:o.sep||176,C:{n:0,t:0,t0:0},used:false,over:0,ev:[],s:{hit:0,thr:0,grd:0,per:0,dod:0,sup:0,ult:0,best:0,got:0,free:0,vary:0,hv:0}};
 }
@@ -2895,20 +2895,20 @@ function tfDo(S,a){
   const e=S.e;if(!e.nob&&!e.stun&&!e.m&&!e.guard&&!S.punish&&e.x-p.x<176&&S.rnd()<S.g.p){e.guard=true;e.gt=0;e.gp=.42+S.rnd()*.3;}
 }
 function tfHurt(S,w,m){ /* w = 0 colpisce il giocatore, 1 colpisce G */
-  const M=TM[m],a=w?S.e:S.p,b=w?S.p:S.e,s=w?-1:1,ev=o=>S.ev.push({t:"hit",w:1-w,m,...o});let d=M.d*a.k*(a.weak&&!w?.5:1);
+  const M=TM[m],a=w?S.e:S.p,b=w?S.p:S.e,s=w?-1:1,rm=w?Math.max(0,S.sep-a.x+b.x):99,kb=Math.min(M.kb,rm),ev=o=>S.ev.push({t:"hit",w:1-w,m,kb,...o});let d=M.d*a.k*(a.weak&&!w?.5:1);
   if(m==="mo"){b.hp=Math.max(1,b.hp-d);S.used=true;S.s.sup++;S.s.hit++;S.C.n=5;S.ev.push({t:"hit",w:1,m,d});S.ev.push({t:"super",s:S.t-S.C.t0});return;}
   if(b.inv>0){S.ev.push({t:"miss",w:1-w});if(w){S.s.dod++;S.open=.55;}return;}
   /* a metà combo G prova a liberarsi, ma non se l'hai aperta con una parata perfetta o una schivata */
   if(!w&&!b.nob&&m==="hv"&&S.C.n===3&&!S.C.sure&&S.t-S.C.t<.9&&S.rnd()<S.g.b*(.3+.7*b.hp/b.max)){b.guard=true;b.gt=0;b.gp=.3;b.stun=0;S.s.free++;S.ev.push({t:"free"});}
   if(b.guard){
     const pf=w&&b.gt<.24;if(w){S.s.grd++;if(pf)S.s.per++;b.fia=Math.max(0,b.fia-(pf?0:12));if(b.fia<=0){b.guard=false;b.want=false;b.stun=.5;S.ev.push({t:"broke"});}}
-    d*=pf?0:.18;b.hp=Math.max(w?0:1,b.hp-d);b.x+=s*M.kb*.7;S.ev.push({t:pf?"perfect":"block",w:1-w,d});
-    if(w){a.m=null;a.stun=pf?.95:.34;if(pf)S.open=.95;}else{S.C.n=0;a.stun=m[0]==="j"?.12:.3;a.m=null;b.ctr=.7;b.gp=Math.min(b.gp,m[0]==="j"?.2:.1);}
+    d*=pf?0:.18;b.hp=Math.max(w?0:1,b.hp-d);const gk=Math.min(rm,!pf&&M.bk||M.kb*.7);b.x+=s*gk;S.ev.push({t:pf?"perfect":"block",w:1-w,d,m,kb:gk});
+    if(w){a.m=null;a.sk=0;a.stun=pf?.95:.34;if(pf)S.open=.95;}else{S.C.n=0;a.stun=m[0]==="j"?.12:.3;a.m=null;b.ctr=.7;b.gp=Math.min(b.gp,m[0]==="j"?.2:.1);}
     return;
   }
   const arm=!w&&(b.m==="gh"&&b.t<TM.gh.s||b.m==="gc")&&m[0]==="j"; /* il colpo pesante e il contrattacco di G non si fermano con un pugno */
   b.hp-=d;if(w){S.s.got++;S.C.n=0;}else{S.s.hit++;b.row=S.t-(b.last||-9)<.9?b.row+1:1;b.last=S.t;S.s.best=Math.max(S.s.best,b.row);}
-  if(!arm){b.m=null;b.stun=M.st;b.sk=M.st;b.x+=s*M.kb;b.guard=false;}
+  if(!arm){b.m=null;b.stun=M.st;b.sk=M.st;b.x+=s*kb;b.guard=false;}
   if(!w){const C=S.C;
     if(S.t-C.t>.9)C.n=0;
     if(m[0]==="j"){if(C.n<3){C.n++;C.x=0;}else if(C.n===3)C.x++;else C.n=1;}else if(m==="hv"){S.s.hv++;C.n=C.n===3?4:0;}else C.n=C.n===4?5:0;
@@ -2946,8 +2946,8 @@ function tfStep(S,dt){
   if(!e.stun&&!e.m&&!e.guard){
     if(e.got>0){e.got-=dt;e.x+=e.go*66*dt;}else e.go=0;
     e.wait-=dt;
-    if(e.wait<=0){const[w0,w1]=S.g.w;e.wait=w0+R()*(w1-w0);const r=R();
-      if(D>136){e.go=-1;e.got=Math.min(.6,(D-120)/66);if(D<158&&r<.3){e.m="gh";}}
+    if(e.wait<=0){const[w0,w1]=S.g.w;e.wait=w0+R()*(w1-w0);const r=R(),B=TM.gl;
+      if(D>136){e.go=-1;e.got=Math.min(.6,(D-(D>B.re?148:120))/66);if(D<158&&r<.3)e.m="gh";else if(D>=B.mi&&D<=B.re-2&&r<.72)e.m="gl";}
       else if(r<.42)e.m="gl";else if(r<.66)e.m="gh";else if(r<.8){e.guard=true;e.gt=0;e.gp=.5+R()*.5;}else{e.go=1;e.got=.35;}
       if(e.m){e.t=0;e.hit=false;e.go=0;S.ev.push({t:"tell",m:e.m});}}
   }
@@ -2974,10 +2974,12 @@ function tfLoad(){
   if(tfA)return Promise.resolve(tfA);const im=n=>new Promise((y,n2)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n2;i.src="lotta/"+n+".webp";});
   const cv=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),c);return c;},wh=c=>cv(c.width,c.height,g=>{g.drawImage(c,0,0);g.globalCompositeOperation="source-in";g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);});
   /* fogli: nome, larghezza di un fotogramma, dove sta il lottatore dentro il fotogramma */
-  const F={me:["saltello",126,61],pj:["pugno",176,73],kc:["calcio2",204,101],gu:["guardia",128,63],wa:["camminata",148,71],mo:["montante",162,95],sc:["schivata",150,73],ar:["scia",68,-7]},K=Object.keys(F);
+  const F={me:["saltello",126,61],pj:["pugno",176,73],kc:["calcio2",204,101],gu:["guardia",128,63],wa:["camminata",148,71],mo:["montante",162,95],sc:["schivata",150,73],ar:["scia",68,-7],gb:["borsettata",199,145]},K=Object.keys(F);
   return Promise.all([im("palestra"),im("poltrona"),...K.map(k=>im(F[k][0]))]).then(([bg,fg,...L])=>{
-    const H={};K.forEach((k,i)=>H[k]={im:L[i],w:F[k][1],a:F[k][2],h:240});
-    const me=H.me,mw={im:wh(cv(me.im.width,240,g=>g.drawImage(me.im,0,0))),w:me.w,a:me.a,h:240},G=[0,1,2].map(b=>{const s=pvSprite(b);return cv(s.width,s.height,(x,c)=>{const t=document.createElement("canvas");t.width=c.width;t.height=c.height;t.getContext("2d").putImageData(s,0,0);x.translate(c.width,0);x.scale(-1,1);x.drawImage(t,0,0);});}),sg=c=>({im:c,w:c.width,a:30,h:c.height});
+    const H={};K.forEach((k,i)=>H[k]={im:L[i],w:F[k][1],a:F[k][2],h:240});H.gb.c=8;
+    const me=H.me,mw={im:wh(cv(me.im.width,240,g=>g.drawImage(me.im,0,0))),w:me.w,a:me.a,h:240},
+    /* G in attesa: il primo disegno della borsettata; nel respiro scende di un punto tutto ciò che sta sopra le ginocchia */
+      G=[0,1].map(b=>cv(199,240,g=>{const d=(y,h,q)=>g.drawImage(H.gb.im,0,y,199,h,0,q,199,h);d(0,170-b,b);d(170,70,170);})),sg=c=>({im:c,w:199,a:145,h:240});
     return tfA={bg,fg,H,mw,g:G.map(sg),gw:sg(wh(G[0]))};});
 }
 /* ---- tempi delle mosse: [da quando in secondi, fotogramma] ---- */
@@ -2987,6 +2989,12 @@ TF_MO=[[0,-1],[60,0],[170,1],[300,2],[400,3],[470,14],[540,15],[1040,4],[1071,5]
 TF_SC=[[0,-1],[.033,0],[.07,1],[.099,2],[.127,3],[.17,4],[.22,5],[.25,6],[.285,7],[.315,8],[.343,9],[.374,10],[.42,-1]],
 TF_KC=[[0,0],[.03,1],[.06,2],[.105,3],[.14,4],[.34,5],[.38,6],[.43,7],[.48,8]],
 TF_WK=[0,.041,.082,.1304,.2007,.2785,.3709,.4412,.5116,.5747,.6671,.7375,.8225,.9149],TF_WL=128,TF_GI={7:13,8:14,9:14,10:12,11:5}; /* in volo il disegno è più basso: il salto lo fa il gioco */
+/* borsettata di G: gli stessi tempi dell'animazione approvata, a 0,45 la borsetta arriva in faccia */
+const TF_GB=[0,2,4,6,7,8,9,10,11,12,13,15,17,19,21,22,23,24,25,26,27,30,32,34,35,36,37,40,41,43,44,46,48,50,51,53,55,57,59].map((q,i)=>[q/60-.004,i]),TF_GE=1.0167,
+/* centro della borsetta dal disegno 16 al 20: distanza da G, altezza da terra */
+TF_GP=[[14,-159],[38,-170],[67,-180],[96,-190],[134,-188]],
+/* c = fin dove arriva: 20 braccio disteso e schiocco; da vicino il viso è già a tiro con la borsetta in mano (19, 18) e la mano rientra senza lasciarla. b = parata: la borsetta si ferma sulle mani e rimbalza */
+tfGc=D=>D>=138?20:D>=108?19:18,tfGi=(t,c,b)=>{const k=tfAt(TF_GB,t);if(k<17||k>25)return k;if(c>19)return!b||k<20?k:[22,23,24,25,25,25][k-20];return k<20?Math.min(k,c-1):k<22?c:t<.546?18:t<.579?39:25;}; /* 39 = la mano rientra con la borsetta ancora in pugno */
 const tfWi=q=>{const u=((q%TF_WL)+TF_WL)%TF_WL/TF_WL;let k=0;while(k<13&&TF_WK[k+1]<=u)k++;return k;},tfHop=h=>h<=0||h>=1?0:Math.pow(Math.sin(Math.PI*h),.65);
 const tfWide=()=>!!tf&&(tf.wide||innerWidth>innerHeight*1.12),tfRot=()=>tfWide()&&innerWidth<=innerHeight*1.12;
 function tfLay(){
@@ -2994,7 +3002,7 @@ function tfLay(){
   $("#gf").classList.toggle("wide",w);Object.assign(r.style,{width:lw+"px",height:lh+"px",left:(W-lw)/2+"px",top:(H-lh)/2+"px",transform:rot?"rotate(90deg)":"none"});
   const c=$("#gf-c"),a=$("#gf-a"),aw=a.clientWidth,ah=a.clientHeight;if(!aw||!ah)return;
   let s=w?Math.max(ah/338,aw/1100):aw/290;let vh=Math.min(404,ah/s),vw=aw/s;if(vh<ah/s-1){s=ah/404;vh=404;vw=aw/s;if(vw<250){s=aw/250;vw=250;vh=Math.min(404,ah/s);}}
-  f.vw=Math.round(vw);f.vh=Math.round(vh);f.sc=s;c.width=f.vw;c.height=f.vh;Object.assign(c.style,{width:f.vw*s+"px",height:f.vh*s+"px"});if(f.S){f.S.sep=Math.max(150,Math.min(430,f.vw-104));if(w)f.S.timed=true;} /* il limite di tempo esiste solo con la scena girata */f.cx=null;
+  f.vw=Math.round(vw);f.vh=Math.round(vh);f.sc=s;c.width=f.vw;c.height=f.vh;Object.assign(c.style,{width:f.vw*s+"px",height:f.vh*s+"px"});if(f.S){f.S.sep=Math.max(150,Math.min(430,f.vw-90));if(w)f.S.timed=true;} /* il limite di tempo esiste solo con la scena girata */f.cx=null;
 }
 function tfOpen(){
   if(!TF_ON)return;const d=((pgOf().ar||{}).tf||{}).d;tf={ph:"load",wide:false,o:{d:TG_D[d]?d:"pari"}};pgSee=null;$("#gf").hidden=false;document.documentElement.classList.add("cbo");tfLay();tfHud(true);tfCard("load");tfMt=-1e9;tfMg=null;addEventListener("devicemotion",tfMot);
@@ -3003,7 +3011,7 @@ function tfOpen(){
 function tfNew(){const C=pgCalc(),g=k=>{const a=C.stat.find(x=>x.k===k);return a?a.v:0;},ms=Object.values(C.ms);return tfMake({d:tf.o.d,forza:g("forza"),resistenza:g("resistenza"),recupero:g("recupero"),massa:ms.reduce((a,m)=>a+m.v,0)/ms.length,sep:Math.max(150,(tf.vw||290)-104)},Math.random);}
 function tfClose(){if(!tf)return;cancelAnimationFrame(tf.raf);removeEventListener("devicemotion",tfMot);tf=null;tfP.clear();$("#gf").hidden=true;$("#gf-f").textContent="";document.documentElement.classList.remove("cbo");if(view==="lottatore"){renderPg();const b=$("#ar-n [data-a=tf-open]");if(b)b.focus({preventScroll:true});}}
 function tfBack(){if(!tf)return;if(tf.ph==="ult"){tf.ph="play";$("#gf-b").hidden=true;}if(tf.ph==="play"||tf.ph==="turn"){tf.was=tf.ph;tf.ph="pause";tfP.clear();tf.S.mv=0;tfAct(tf.S,"gOff");tfCard("pause");}else tfClose();}
-function tfStart(){tf.wide=false;tfP.clear();$("#gf-f").textContent="";tf.S=tfNew();tfLay();tf.ph="intro";tf.pt=0;tf.hs=0;tf.sh=0;tf.tip="";tf.turn=0;tf.shk=0;tf.cu=false;tfCard();tfHud(true);play("fight");buzz([30,40,60]);tfBig("Fight!",900);}
+function tfStart(){tf.wide=false;tfP.clear();$("#gf-f").textContent="";tf.S=tfNew();tfLay();tf.ph="intro";tf.pt=0;tf.hs=0;tf.sh=0;tf.tip="";tf.turn=0;tf.shk=0;tf.cu=false;tf.gv=null;tf.gp=tf.pe=0;tfCard();tfHud(true);play("fight");buzz([30,40,60]);tfBig("Fight!",900);}
 function tfCard(k){
   const c=$("#gf-m");c.hidden=!k;c.className="gfm "+(k||"");if(!k)return;const o=tf.o,b=(a,t,p)=>`<button class="btn${p?" pri":""}" data-a="${a}">${t}</button>`;
   if(k==="load")c.innerHTML=`<p>Apro la palestra…</p>`;
@@ -3014,7 +3022,9 @@ function tfCard(k){
   const f=c.querySelector(".pri");if(f)f.focus({preventScroll:true});
 }
 function tfBig(t,ms,cl){const e=$("#gf-b");e.className="gfb"+(cl?" "+cl:"");e.textContent=t;e.hidden=false;reGo(e,"go");clearTimeout(tf.bt);tf.bt=setTimeout(()=>{e.hidden=true;},ms);}
-function tfPop(w,t,cl){const f=tf,x=(w?f.S.e.x:f.S.p.x)-f.cx,e=document.createElement("span");e.className="gfp "+(cl||"");e.style.left=Math.max(8,Math.min(92,x/f.vw*100))+"%";e.style.top=(TC.F-190-(410-f.vh))/f.vh*100+"%";e.textContent=t;$("#gf-f").append(e);setTimeout(()=>e.remove(),900);}
+/* quanto resta fuori in alto: sugli schermi bassi si taglia il pavimento, non la testa di G */
+const tfCy=()=>Math.min(410-tf.vh,58);
+function tfPop(w,t,cl){const f=tf,up=!tfWide()&&TC.F-264-tfCy()>8,x=(w?f.S.e.x+(up?0:62):f.S.p.x)-f.cx,e=document.createElement("span");e.className="gfp "+(cl||"");e.style.left=Math.max(8,Math.min(92,x/f.vw*100))+"%";e.style.top=(TC.F-(w&&up?264:190)-tfCy())/f.vh*100+"%";e.textContent=t;$("#gf-f").append(e);setTimeout(()=>e.remove(),900);}
 function tfHud(all){
   const f=tf,S=f.S,put=(id,k,v,fn)=>{if(!all&&f[k]===v)return;f[k]=v;fn($(id),v);},wd=(e,v)=>e.style.transform=`scaleX(${v})`;
   if(all){$("#gf-n0").textContent=curProf().name;$("#gf-k").innerHTML=TF_ST.map(x=>`<i>${x}</i>`).join("");}
@@ -3029,9 +3039,9 @@ function tfHud(all){
 function tfEv(){
   const f=tf,S=f.S,q=calm();
   for(const e of S.ev.splice(0)){
-    if(e.t==="hit"){play("punch");buzz(e.w?(e.m[0]==="j"?18:38):55);const J=e.m[0]==="j",hv=e.m==="hv";f.hs=q?0:J?.045:hv?.15:.1;f.sh=q?0:J?2:hv?7:4;f.wf=[e.w,J?.05:.09];if(e.w&&!J&&!q&&TM[e.m].kb)f.ek=TM[e.m].kb;if(hv)buzz([70,30,30]);f.sp={x:e.w?(e.m!=="up"&&e.m!=="mo"?Math.min(S.e.x+6,S.p.x+(e.m==="hv"?97:99)):S.p.x+84):S.p.x+26,y:TC.F-(e.m==="up"||e.m==="mo"?170:e.m==="hv"?118:e.w?157:142),t:0,b:e.m[0]!=="j"};tfPop(e.w,"−"+Math.max(1,Math.round(e.d)),e.w?(e.m[0]==="j"?"":"hi"):"lo");}
-    else if(e.t==="block"){play("blip",2);buzz(12);f.sp={x:e.w?S.e.x-30:S.p.x+40,y:TC.F-130,t:0,g:1};tfPop(e.w,"parato","gd");if(e.w&&!f.tp){f.tp=1;f.tip="G ha parato e sta per rispondere: tieni premuto.";f.tt=2.6;}}
-    else if(e.t==="perfect"){play("coin");buzz([20,30,20]);f.hs=q?0:.1;f.sp={x:S.p.x+40,y:TC.F-130,t:0,g:1,b:1};tfPop(0,"Parata perfetta!","gd");f.tip="G è scoperta: attacca!";f.tt=1.4;}
+    if(e.t==="hit"){play("punch");buzz(e.w?(e.m[0]==="j"?18:38):55);const J=e.m[0]==="j",hv=e.m==="hv";f.hs=q?0:J?.045:hv?.15:.1;f.sh=q?0:J?2:hv?7:4;f.wf=[e.w,J?.05:.09];if(e.w)f.gv=null;if(e.w&&!J&&!q&&TM[e.m].kb)f.ek=TM[e.m].kb;if(hv)buzz([70,30,30]);f.sp={x:e.w?(e.m!=="up"&&e.m!=="mo"?Math.min(S.e.x+6,S.p.x+(e.m==="hv"?97:99)):S.p.x+84):S.p.x+26,y:TC.F-(e.m==="up"||e.m==="mo"?170:e.m==="hv"?118:e.w?157:142),t:0,b:e.m[0]!=="j"};if(e.m==="gl"){tfGh(e.kb);f.wf=[0,.03,.6];f.sh=q?0:2;}tfPop(e.w,"−"+Math.max(1,Math.round(e.d)),e.w?(e.m[0]==="j"?"":"hi"):"lo");}
+    else if(e.t==="block"){play("blip",2);buzz(12);f.sp={x:e.w?S.e.x-30:S.p.x+40,y:TC.F-130,t:0,g:1};if(e.m==="gl"){f.hs=q?0:.1;tfGh(e.kb,1);}tfPop(e.w,"parato","gd");if(e.w&&!f.tp){f.tp=1;f.tip="G ha parato e sta per rispondere: tieni premuto.";f.tt=2.6;}}
+    else if(e.t==="perfect"){play("coin");buzz([20,30,20]);f.hs=q?0:.1;f.sp={x:S.p.x+40,y:TC.F-130,t:0,g:1,b:1};if(e.m==="gl"){tfGh(e.kb,1);f.gp=1;}tfPop(0,"Parata perfetta!","gd");f.tip="G è scoperta: attacca!";f.tt=1.4;}
     else if(e.t==="vary"){f.tip="Dopo tre pugni si copre: striscia verso di lei.";f.tt=2.6;f.tp=1;}
     else if(e.t==="free"){f.tip="G si è liberata. Dopo una parata perfetta o una schivata non ci riesce.";f.tt=3.2;f.tp=1;}
     else if(e.t==="broke"){play("undo");tfPop(0,"Guardia rotta","lo");}
@@ -3044,6 +3054,13 @@ function tfEv(){
     else if(e.t==="ko"){play("ko");buzz([60,40,160]);f.ph="over";f.pt=0;f.dn=e.w;tfBig("K.O.",1400);}
     else if(e.t==="time"){play("ko");f.ph="over";f.pt=0;f.dn=-1;tfBig("Tempo!",1400);}
   }
+}
+/* la borsetta è arrivata: la scintilla sta dov'è lei e la spinta si vede solo dopo il fermo immagine */
+function tfGh(kb,b){const f=tf,S=f.S,P=TF_GP[f.gc-16],X=S.e.x-P[0];f.gv=.45;f.gb=b;f.go=calm()?0:.05;f.pe=calm()?0:b?Math.max(0,kb-4):kb+Math.max(-6,Math.min(6,X-17-S.p.x-kb));f.sp={...f.sp,x:b?S.p.x+f.pe+26:X-8,y:TC.F+(b?-186:P[1])};} /* go: il gioco aggiunge un fermo immagine, il ritorno ne recupera metà */
+/* orologio del disegno: segue la mossa e, se il colpo è andato o è stato parato, finisce il gesto con calma */
+function tfGv(dt){
+  const f=tf,S=f.S,e=S.e;if(e.m==="gl"&&f.ph==="play"){if(!e.hit)f.gc=tfGc(e.x-S.p.x);if(f.gv==null||e.t<f.gv-.1)f.gp=f.go=f.gb=0;f.gv=e.t;return;}
+  if(f.gv==null)return;if(e.m&&e.m!=="gl"||e.guard||!["play","over","ult"].includes(f.ph)||f.ph==="over"&&f.dn===1||(f.gv+=dt)>=TF_GE-(f.go||0))f.gv=null;
 }
 /* ---- combo completa: tutto si ferma, la scena gira, il colpo finale lo lancia il giocatore ---- */
 function tfTurn(){
@@ -3124,9 +3141,11 @@ function tfLoop(t){
     if(f.ph==="play"){tfHold(performance.now());if(f.hs>0)f.hs-=dt;else{f.ac=(f.ac||0)+dt;while(f.ac>=1/60&&f.ph==="play"){f.ac-=1/60;tfStep(S,1/60);if(S.ev.length)tfEv();if(f.hs>0){f.ac=0;break;}}}}
     else if(f.ph==="turn")tfFly(dt);
     else if(f.ph==="cine")tfCine(dt);
+    else if(f.ph==="over"&&f.hs>0)f.hs-=dt; /* il colpo del K.O. finisce il suo gesto */
     else if(f.ph==="over"&&f.pt>1.7&&$("#gf-m").hidden){tfSave();tfCard("end");}
     if(f.sp&&(f.sp.t+=dt)>.22)f.sp=null;if(f.al&&(f.al.t+=dt)>.7)f.al=null;if(f.wf&&(f.wf[1]-=dt)<=0)f.wf=null;if(f.sh)f.sh=Math.max(0,f.sh-dt*22);if(f.fl>0)f.fl-=dt;if(f.ek&&!(f.hs>0)){f.ek*=Math.exp(-dt*13);if(Math.abs(f.ek)<.6)f.ek=0;}
-    if(!(f.hs>0))tfWalk(dt);
+    if(f.pe&&!(f.hs>0)){f.pe*=Math.exp(-dt*13);if(f.pe<.6)f.pe=0;}
+    tfGv(f.hs>0?0:dt);if(!(f.hs>0))tfWalk(dt);
     if(f.tt>0&&(f.tt-=dt)<=0)f.tip="";
     const tp=f.ph==="play"?f.tip:"";if(tp!==f._tip){f._tip=tp;$("#gf-i").textContent=tp||"";}
     tfHud();}
@@ -3150,7 +3169,7 @@ function tfCine(){
 }
 function tfDraw(){
   const f=tf,A=tfA,c=$("#gf-c");if(!A||!f.S||!c.width||!f.vw)return;const g=c.getContext("2d"),S=f.S,p=S.p,e=S.e,W=f.vw,H=f.vh,q=calm(),cine=f.ph==="cine",t=f.pt;
-  const mid=f.ph==="play"&&p.m==="mo"?p.x+(p.t<1.04?32:44):(p.x+e.x-(f.ek||0))/2+4-(p.m==="hv"?20:0),want=Math.max(0,Math.min(TC.W-W,mid-W/2));f.cx=f.cx===null||f.cx===undefined?want:f.cx+(want-f.cx)*(cine?.12:.16);const cx=Math.round(f.cx),cy=410-H;
+  const mid=f.ph==="play"&&p.m==="mo"?p.x+(p.t<1.04?32:44):(p.x+(f.pe||0)+e.x-(f.ek||0))/2-(f.gv>.44||p.stun?10:4)-(p.m==="hv"?12:0),want=Math.max(0,Math.min(TC.W-W,mid-W/2));f.cx=f.cx===null||f.cx===undefined?want:f.hs>0&&f.ph==="play"?f.cx:f.cx+(want-f.cx)*(cine?.12:.16);const cx=Math.round(f.cx),cy=tfCy();
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
   const sx=f.sh?Math.round((Math.floor(f.at*30)%2?1:-1)*f.sh):0;let z=1;
   if(cine&&!q){z=t<.5?1+.16*Math.min(1,t/.3):t<.95?1.16:Math.max(1,1.16-(t-.95)*.4);const fx=(t<.5?p.x+30:e.x-20)-cx,fy=TC.F-150-cy;g.translate(fx,fy);g.scale(z,z);g.translate(-fx,-fy);}
@@ -3170,43 +3189,47 @@ function tfDraw(){
     if(m==="up"){const M=TM.up,k=tfAt(TF_UP,T),h=(T-.31)/.33,D=Math.max(0,Math.min(44,e.x-(f.ek||0)-p.x-80));o.s=Y.mo;o.i=k;o.l=28*tfHop(h);o.y=Math.min(TF_GI[k]||0,o.l);o.x=D*Math.max(0,Math.min(1,(T-.155)/.045))*(1-Math.max(0,Math.min(1,h)));o.ar=T>=.185&&T<.25?0:T>=.31&&T<.355?1:-1;return o;}
     if(m==="hv"){const M=TM.hv,k=tfAt(TF_KC,T);o.s=Y.kc;o.i=k;o.x=48-48*Math.min(1,T/M.s);o.gh=T>=M.s&&T<M.s+.05;return o;} /* il corpo avanza di mezzo passo mentre carica */
     if(m){const M=TM[m],k=T<M.s?-.2*Math.min(1,T/M.s*1.4):T<M.s+M.a?1:Math.max(0,1-(T-M.s-M.a)/M.r);o.s=Y.pj;o.i=T<.02?2:T<M.s?0:T<M.s+M.a+M.r*.5?1:2;o.x=M.lu*k;return o;}
-    if(p.stun){o.x=-3;o.r=-(p.sk?.1*Math.min(1,p.stun/p.sk+.2):.06);o.i=4;return o;}
+    if(p.stun){const h=f.hs>0;o.x=h?0:-3;o.r=-(p.sk?.1*Math.min(1,p.stun/p.sk+.2):.06)*(h?.25:1);o.i=4;return o;} /* nel fermo immagine la testa resta contro il colpo, poi scatta indietro */
     if(p.dg){const k=tfAt(TF_SC,TC.DG-p.dg);if(k>=0){o.s=Y.sc;o.i=k;}return o;}
     if(p.guard){o.s=Y.gu;o.i=p.gt<.05?0:1;f.gu=f.at;return o;}
     if(f.at-(f.gu||-9)<.055){o.s=Y.gu;return o;}
     if(f.wm&&!q){o.s=Y.wa;o.i=tfWi(f.wk);return o;}
     f.idl=true;let ms=(f.at-f.i0)*1000%TF_LEN,k=0;if(q||S.over)k=0;else while(ms>=TF_SEQ[k][2]){ms-=TF_SEQ[k][2];k++;}o.i=TF_SEQ[k][0];o.l=TF_SEQ[k][1];return o;};
-  /* posa di G: ancora provvisoria */
+  /* G: la borsettata è quella vera, le altre mosse usano ancora la posa d'attesa */
   const hers=()=>{const a=e,M=a.m&&TM[a.m],o={s:A.g[0],x:0,y:0,l:0,r:0,gh:0};
     if(f.ph==="turn"){const n=Math.max(0,(f.mn-1110)/485);if(n<1&&n>0){o.l=54*Math.sin(Math.PI*n);o.r=.34*Math.sin(Math.PI*n);}else if(!n)o.r=.12;else o.r=.03*Math.sin(f.at*5);return o;}
-    if(M){const k=a.t<M.s?-.35*Math.min(1,a.t/M.s*1.4):a.t<M.s+M.a?1:Math.max(0,1-(a.t-M.s-M.a)/M.r);o.x=-M.lu*k;o.r=-(k>0?.09:.06)*k;o.gh=k>.6;}
+    if(f.gv!=null){o.s=Y.gb;o.i=tfGi(f.gv+(f.hs>0?0:f.go||0),f.gc,f.gb);if(f.gp)o.r=.06*Math.min(1,Math.max(0,f.gv-.45)/.12);return o;}
+    if(M&&a.m!=="gl"){const k=a.t<M.s?-.16*Math.min(1,a.t/M.s*1.4):a.t<M.s+M.a?1:Math.max(0,1-(a.t-M.s-M.a)/M.r);o.x=-M.lu*k;o.r=-(k>0?.09:.06)*k;o.gh=k>.6;}
     else if(a.stun){const b=f.ek>4?1.9:1;o.x=3*b;o.r=a.sk?.1*b*Math.min(1,a.stun/a.sk+.2):.06;if(a.stun>1)o.r=.03*Math.sin(f.at*5);else if(f.hs>0)o.r*=.3;}
     else if(a.guard)o.x=4;
-    else{o.s=A.g[q?0:[0,0,1,2,2,1][Math.floor(f.at*4.6)%6]];if(Math.abs(a.go)&&a.got>0&&!q)o.l=Math.abs(Math.sin(f.at*11))*3;}
+    else{o.s=A.g[q?0:Math.floor(f.at/1.3)%2];if(Math.abs(a.go)&&a.got>0&&!q)o.l=Math.abs(Math.sin(f.at*11))*3;}
     return o;};
   const sh=(x,rx,l)=>{g.fillStyle="rgba(10,12,28,.34)";rx=Math.max(rx*.55,rx-l*.8);const a=Math.max(2.5,5-l*.12);g.beginPath();g.ellipse(x,TC.F-1,rx,a,0,0,7);g.fill();g.beginPath();g.ellipse(x,TC.F-1,rx*.8,a*.6,0,0,7);g.fill();};
-  const cel=(s,i,x,y,r,al)=>{g.save();if(al)g.globalAlpha=al;g.translate(Math.round(x),Math.round(y));if(r)g.rotate(r);g.drawImage(s.im,s.w*(i||0),0,s.w,s.h,-s.a,-s.h,s.w,s.h);g.restore();};
+  const cel=(s,i,x,y,r,al)=>{i=i||0;const C=s.c||99;g.save();if(al)g.globalAlpha=al;g.translate(Math.round(x),Math.round(y));if(r)g.rotate(r);g.drawImage(s.im,s.w*(i%C),s.h*Math.floor(i/C),s.w,s.h,-s.a,-s.h,s.w,s.h);g.restore();};
   /* a carica piena trema tutto tranne i piedi: fasce di righe, sempre meno verso terra */
   const trema=(s,i,x,y,v)=>{x=Math.round(x)-s.a;y=Math.round(y)-s.h;for(const[a,b,w]of[[0,172,1],[172,184,.9],[184,196,.65],[196,208,.4],[208,220,.15],[220,240,0]])g.drawImage(s.im,s.w*i,a,s.w,b-a,x+Math.round(v*w),y+a,s.w,b-a);};
   /* il saltello riparte sempre da terra quando torna in guardia */
   const io=()=>{f.idl=false;f.i0=f.i0||0;const o=mine();if(!f.idl)f.i0=f.at;return o;};
   const one=w=>{
-    const a=w?e:p,P=w?hers():io(),by=w?TC.F+1:TC.F+6;let x=a.x+P.x-(w&&f.ek||0),y=by+P.y-P.l,r=P.r;
+    const a=w?e:p,P=w?hers():io(),by=w?TC.F+1:TC.F+6;let x=a.x+P.x-(w?f.ek||0:-(f.pe||0)),y=by+P.y-P.l,r=P.r;
     if(cine&&w&&t>=.8){const k=Math.min(1,(t-.8)/.55);y-=Math.sin(k*Math.PI)*46;const L=t<2||S.over?1:Math.max(0,1-(t-2)/.3);r=1.45*k*L;x-=92*k*L;}
     if(f.ph==="over"&&f.dn===w){const k=q?1:Math.min(1,f.pt/.5);r=(w?1:-1)*1.5*k;x-=(w?1:-1)*92*k;y-=Math.sin(k*Math.PI)*20;}
-    sh(a.x+P.x*.9-(w&&f.ek||0)+(w?0:-1),w?42:62,P.l);
+    sh(a.x+P.x*.9-(w?f.ek||0:1-(f.pe||0)),w?42:62,P.l);
+    /* scia della borsetta mentre schiocca */
+    if(w&&P.s===Y.gb&&P.i>16&&P.i<21&&f.gv<.46&&!q){const L=TF_GP.slice(Math.max(0,P.i-18),P.i-15).map(c=>[x-c[0],by+c[1]]),n=12,up=[],dn=[];for(let j=0;j<=n;j++){const u=j/n*(L.length-1),k=Math.min(L.length-2,Math.floor(u)),v=u-k,A0=L[k],B0=L[k+1],X=A0[0]+(B0[0]-A0[0])*v,Z=A0[1]+(B0[1]-A0[1])*v,dx=B0[0]-A0[0],dy=B0[1]-A0[1],h=Math.hypot(dx,dy)||1,W2=1+10*j/n;up.push([X-dy/h*W2,Z+dx/h*W2]);dn.unshift([X+dy/h*W2,Z-dx/h*W2]);}
+      g.fillStyle="rgba(226,232,246,.34)";g.beginPath();[...up,...dn].forEach((c,j)=>j?g.lineTo(c[0],c[1]):g.moveTo(c[0],c[1]));g.fill();}
     if(P.ar>=0&&!q)cel(Y.ar,P.ar,x,y,0);
     if(P.gh&&!q)for(let i=3;i>0;i--)cel(P.s,P.i,x-(w?-1:1)*i*(cine?26:9),y,r,.13*(4-i));
     if(P.v)trema(P.s,P.i,x,y,P.v);else cel(P.s,P.i,x,y,r);
-    if(f.wf&&f.wf[0]===w&&!q){if(w)cel(A.gw,0,x,y,r,.75);else if(P.s===Y.me)cel(A.mw,P.i,x,y,r,.75);}
+    if(f.wf&&f.wf[0]===w&&!q){if(w)cel(A.gw,0,x,y,r,.75);else if(P.s===Y.me)cel(A.mw,P.i,x,y,r,f.wf[2]||.75);}
     if(a.guard){const s=w?-1:1;g.strokeStyle="rgba(120,215,255,.9)";g.lineWidth=3;g.beginPath();g.arc(a.x+s*14,TC.F-112,58,w?Math.PI-.75:-.75,w?Math.PI+.75:.75);g.stroke();g.strokeStyle="rgba(255,255,255,.7)";g.lineWidth=1;g.stroke();}
-    if(w&&(e.stun>1&&!cine&&f.ph!=="over")&&p.m!=="mo"&&!(f.ph==="turn"&&f.mn<1595))for(let i=0;i<4;i++){const an=f.at*3+i*1.57;g.fillStyle="#ffd000";g.fillRect(Math.round(e.x+Math.cos(an)*26)-2,Math.round(TC.F-222+Math.sin(an)*7)-2,5,5);}
+    if(w&&(e.stun>1&&!cine&&f.ph!=="over")&&p.m!=="mo"&&!(f.ph==="turn"&&f.mn<1595))for(let i=0;i<4;i++){const an=f.at*3+i*1.57;g.fillStyle="#ffd000";g.fillRect(Math.round(e.x+Math.cos(an)*26)-2,Math.round(TC.F-246+Math.sin(an)*7)-2,5,5);}
   };
-  one(1);one(0);
+  const av=f.gv!=null&&f.gv>.3;one(av?0:1);one(av?1:0); /* la borsetta passa davanti a chi la prende */
   /* poltrona in primo piano, più trasparente se ci passi dietro */
   g.globalAlpha=p.x<372&&f.ph!=="menu"?.55:1;g.drawImage(A.fg,208,228);g.globalAlpha=1;
   /* avviso prima del colpo di G */
-  if(f.al&&e.m){const h=f.al.m==="gh",x=Math.round(e.x)-4,y=TC.F-262;g.fillStyle="#0b0b12";g.fillRect(x-3,y-3,h?25:14,33);g.fillStyle=h?"#ff2a2a":"#ffd000";for(const d of h?[0,11]:[0]){g.fillRect(x+d,y,8,17);g.fillRect(x+d,y+20,8,7);}}
+  if(f.al&&e.m&&!e.hit){const h=f.al.m==="gh",hi=TC.F-288>cy,x=Math.round(e.x)-(hi?4:h?68:58),y=TC.F-(hi?284:226);g.fillStyle="#0b0b12";g.fillRect(x-3,y-3,h?25:14,33);g.fillStyle=h?"#ff2a2a":"#ffd000";for(const d of h?[0,11]:[0]){g.fillRect(x+d,y,8,17);g.fillRect(x+d,y+20,8,7);}}
   /* scintille */
   if(f.sp){const s=f.sp,k=s.t/.22,n=s.b?10:7;for(let i=0;i<n;i++){const an=i/n*6.28+.3,r0=4+k*(s.b?34:20),L=(s.b?13:8)*(1-k)+2;g.strokeStyle=s.g?"#8fe0ff":i%2?"#fff":"#ffd000";g.lineWidth=s.b?4:3;g.beginPath();g.moveTo(s.x+Math.cos(an)*r0,s.y+Math.sin(an)*r0);g.lineTo(s.x+Math.cos(an)*(r0+L),s.y+Math.sin(an)*(r0+L));g.stroke();}}
   if(cine&&t>=.66&&t<.95){const k=(t-.66)/.29,x=f.ex-18,y=TC.F-157;g.lineWidth=7*(1-k)+1;for(const[r,cl]of[[20+90*k,"#fff"],[8+60*k,"#ffd000"],[40*k,"#ff2a2a"]]){g.strokeStyle=cl;g.beginPath();g.arc(x,y,r,0,7);g.stroke();}}
@@ -3221,7 +3244,7 @@ function tfBtn(a,b){
 }
 function tfInit(){if(!TF_ON)return;const g=$("#gf-g");g.addEventListener("pointerdown",tfDown);g.addEventListener("pointermove",tfMove);for(const k of["pointerup","pointercancel"])g.addEventListener(k,tfUp);g.addEventListener("contextmenu",e=>e.preventDefault());g.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
   addEventListener("keydown",e=>tfKey(e,true));addEventListener("keyup",e=>tfKey(e,false));addEventListener("resize",()=>{if(tf){tfLay();$("#gf-q").classList.toggle("nr",!tfRot());}});}
-function tfDbg(o){const f=tf;if(o&&f&&f.S)Object.assign(f.S.e,o);return f&&{ph:f.ph,wide:f.wide,rot:tfRot(),ask:!!f.ask,vw:f.vw,vh:f.vh,sc:f.sc,turn:f.turn,uc:f.uc,sth:f.sth,pk:f.pk,shk:f.shk,sens:performance.now()-tfMt<700,S:f.S&&{px:f.S.p.x,ex:f.S.e.x,php:f.S.p.hp,ehp:f.S.e.hp,n:f.S.C.n,pm:f.S.p.m,used:f.S.used,over:f.S.over,left:f.S.left,g:f.S.p.guard,mv:f.S.mv,mn:f.mn,wm:!!f.wm,pt:f.S.p.t,dg:f.S.p.dg,u:f.S.u,timed:f.S.timed,est:f.S.e.stun,em:f.S.e.m,eg:f.S.e.guard,s:f.S.s,fia:f.S.p.fia}};}
+function tfDbg(o){const f=tf;if(o&&f&&f.S)Object.assign(f.S.e,o);return f&&{ph:f.ph,wide:f.wide,rot:tfRot(),ask:!!f.ask,vw:f.vw,vh:f.vh,sc:f.sc,turn:f.turn,uc:f.uc,sth:f.sth,pk:f.pk,shk:f.shk,sens:performance.now()-tfMt<700,S:f.S&&{px:f.S.p.x,ex:f.S.e.x,php:f.S.p.hp,ehp:f.S.e.hp,n:f.S.C.n,pm:f.S.p.m,used:f.S.used,over:f.S.over,left:f.S.left,g:f.S.p.guard,mv:f.S.mv,mn:f.mn,wm:!!f.wm,pt:f.S.p.t,dg:f.S.p.dg,u:f.S.u,timed:f.S.timed,est:f.S.e.stun,gv:f.gv,gc:f.gc,em:f.S.e.m,eg:f.S.e.guard,s:f.S.s,fia:f.S.p.fia}};}
 let rndT=0;
 function roundGo(n){if(calm())return;const r=$("#rnd");r.firstChild.textContent="ROUND "+n;r.hidden=true;void r.offsetWidth;r.hidden=false;clearTimeout(rndT);rndT=setTimeout(()=>{r.hidden=true;},1080);}
 
