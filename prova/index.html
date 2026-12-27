@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.27.2", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.27.3", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -1351,20 +1351,23 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 .gfm .btn{min-height:50px;background:#fff;color:#0b0b12;border:3px solid #0b0b12;border-radius:0;box-shadow:4px 4px 0 #0b0b12}
 .gfm .btn.pri{background:#ffd000;color:#0b0b12}
 .gf.wide .gfh{position:absolute;inset:0 0 auto;z-index:1;padding:8px max(8px,env(safe-area-inset-bottom)) 0 max(14px,env(safe-area-inset-top));background:none;text-shadow:1px 1px 0 #0b0b12,-1px -1px 0 #0b0b12,1px -1px 0 #0b0b12,-1px 1px 0 #0b0b12,0 0 5px #0b0b12}
-.gflh,.gfll{display:none}
-.gf.lab :is(.gfn,#gf-t,.gfzr,.gfu){display:none}
-.gf.lab .gfh{grid-template-columns:minmax(0,1fr) 48px;padding-left:16px}
-.gf.lab .gflh{display:block;font:400 22px/1.1 Bungee,sans-serif;color:#ffd000}
+.gflh,.gfll,.gfsl{display:none}
+.gf.lab :is(.gfn,#gf-t,.gfzr,.gfu,.gfg){display:none}
+.gf.lab .gfh{grid-template-columns:minmax(0,1fr) auto 48px;padding:max(4px,env(safe-area-inset-top)) 6px 4px 16px}
+.gf.lab .gflh{display:block;font:400 19px/1.1 Bungee,sans-serif;color:#ffd000}
+.gf.lab .gfsl{display:block;min-height:44px;padding:0 12px;border:3px solid #fff;background:#0a1f8a;color:#fff;font:700 15px/1 "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums}
 .gf.lab .gfx{font-size:0}.gf.lab .gfx::after{content:"✕";font-size:22px}
-.gf.lab .gfll{display:grid;gap:10px}
-.gfll p{margin:0;font-size:16px;line-height:1.3;font-weight:700}
-.gflt{position:relative;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 14px;border:4px solid #0b0b12;background:#0a1f8a;font-size:17px;font-weight:700}
-.gflt i{position:absolute;left:33.333%;top:0;bottom:0;width:33.333%;background:#ffd000;pointer-events:none}
-.gflt span{position:relative;z-index:1}
-.gflt[data-d=l] span:first-child,.gflt[data-d=r] span:last-child{color:#0b0b12}
-.gfll .gfd{position:relative;z-index:4}
-.gfll .gfd button{min-height:48px}
-:root[data-skin=lilla] :is(.gfb,.gfp,.gfq b,.gfm h2,.gfu b){font-weight:800}
+.gf.lab .gfz{flex:1 1 0;min-height:0;padding:12px 18px max(18px,env(safe-area-inset-bottom));align-content:stretch}
+.gf.lab .gfll{display:grid;min-height:0}
+.gfpd{position:relative;display:grid;place-items:center;overflow:hidden;border:4px solid #0b0b12;background:#0a1f8a;touch-action:none}
+#gf-pc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gf-pn{position:absolute;inset:12px 8px auto;z-index:1;font:400 27px/1.1 Bungee,sans-serif;color:#fff;pointer-events:none}
+#gf-pn.si{color:#ffd000}
+#gf-pn.no{font:700 17px/1.3 "Chakra Petch",sans-serif}
+#gf-pn.go{animation:tfB .2s cubic-bezier(.2,1.4,.4,1) both}
+#gf-ph{margin:0;padding:0 12px;font-size:16px;line-height:1.55;font-weight:700;pointer-events:none;transition:opacity .2s}
+#gf-ph.via{opacity:0}
+:root[data-skin=lilla] :is(#gf-pn,.gflh,.gfb,.gfp,.gfq b,.gfm h2,.gfu b){font-weight:800}
 .gf.wide .gfz{position:absolute;inset:auto 0 0;z-index:1;min-height:0;padding:0 16px 10px;background:none;pointer-events:none}
 .gf.wide :is(.gfz small,.gfkk.off,.gfu){display:none}
 .gf.wide #gf-i{position:static;order:-1;justify-self:center;width:auto;transform:none;padding:5px 12px}
@@ -1457,7 +1460,7 @@ body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
 @media (max-height:640px){.pgar{height:306px}}
 </style>
 <div id="gf" class="gf" role="dialog" aria-modal="true" aria-label="Combattimento contro G" hidden><div id="gf-r" class="gfr">
-  <div class="gfh"><b class="gflh">Banco di prova</b><div class="gfn"><b id="gf-n0"></b><div class="gfhb"><i id="gf-h0"></i></div><div class="gffb"><i id="gf-e0"></i></div></div><b id="gf-t" aria-label="Secondi rimasti">60</b><div class="gfn"><b>G</b><div class="gfhb"><i id="gf-h1"></i></div><div class="gffb" style="visibility:hidden"></div></div><button class="gfx" data-a="tf-p" aria-label="Pausa">❚❚</button></div>
+  <div class="gfh"><b class="gflh">Banco di prova</b><button id="gf-sl" class="gfsl" data-a="tf-sl">Velocità 1×</button><div class="gfn"><b id="gf-n0"></b><div class="gfhb"><i id="gf-h0"></i></div><div class="gffb"><i id="gf-e0"></i></div></div><b id="gf-t" aria-label="Secondi rimasti">60</b><div class="gfn"><b>G</b><div class="gfhb"><i id="gf-h1"></i></div><div class="gffb" style="visibility:hidden"></div></div><button class="gfx" data-a="tf-p" aria-label="Pausa">❚❚</button></div>
   <div id="gf-a" class="gfa"><canvas id="gf-c" aria-hidden="true"></canvas><div id="gf-f" aria-hidden="true"></div><b id="gf-b" class="gfb" hidden></b></div>
   <div class="gfz"><p id="gf-i" role="status"></p><div id="gf-l" class="gfll"></div><div class="gfzr"><small>Combo</small><div id="gf-k" class="gfkk" aria-hidden="true"></div></div><div id="gf-u" class="gfu u-no"><i></i><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="3" y="2" width="18" height="30" rx="3" fill="#fff" stroke="#0b0b12" stroke-width="3"/><path d="M9 27h6" stroke="#0b0b12" stroke-width="2.6"/></svg><p><b>Ultimate</b><span>Tieni premuto</span></p></div></div>
   <div id="gf-g" class="gfg"></div>
@@ -2639,7 +2642,7 @@ function renderArena(){
   const s0=!(P.ar&&P.ar.s);$("#ar-r").hidden=s0;
   const face=(c,im,col,x0,y0)=>{const W=86,H=78;c.width=W;c.height=H;const d=new ImageData(W,H),bg=pbRgb(col);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const p=(y*W+x)*4,sx=im.width-1-(x+x0),sy=y+y0,q=(sy*im.width+sx)*4,h=sx>=0&&sx<im.width&&sy>=0&&im.data[q+3];for(let k=0;k<3;k++)d.data[p+k]=h?im.data[q+k]:bg[k];d.data[p+3]=255;}c.getContext("2d").putImageData(d,0,0);};
   if(s0){$("#ar-n").innerHTML=`<div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><small>Capitolo 1</small><b>La reception</b><span>Un'insegna accesa a metà, una porta aperta. Entra e impara a combattere.</span></div></div><button class="btn pri" data-a="ta-go">Entra in palestra</button><button class="lnk" data-a="ta-skip">Salta la storia</button>`;face($("#ar-c"),pvSprite(0),PG_SC.palestra.sky[4],-14,-6);}
-  else if(!AR_OPEN){$("#ar-n").innerHTML=`<p class="wip"><span>Lavori in corso</span></p><div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><b>La reception</b><span>La palestra è in manutenzione, ma con G puoi fare pratica quanto vuoi.</span></div></div><button class="btn pri" data-a="sa-open">Allenati con G</button>${TF_ON?`<button class="btn arb" data-a="tf-open">Combattimento a gesti <small>prototipo</small></button>${APP.ch==="prova"?`<button class="btn arb" data-a="tf-lab">Banco di prova <small>solo avanti e indietro</small></button>`:""}`:""}<button class="btn arb" data-a="ta-hub">Parla con G</button><button class="lnk" data-a="ta-go">Rivedi il capitolo 1</button>`;face($("#ar-c"),pvSprite(0),PG_SC.palestra.sky[4],-14,-6);}
+  else if(!AR_OPEN){$("#ar-n").innerHTML=`<p class="wip"><span>Lavori in corso</span></p><div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><b>La reception</b><span>La palestra è in manutenzione, ma con G puoi fare pratica quanto vuoi.</span></div></div><button class="btn pri" data-a="sa-open">Allenati con G</button>${TF_ON?`<button class="btn arb" data-a="tf-open">Combattimento a gesti <small>prototipo</small></button>${APP.ch==="prova"?`<button class="btn arb" data-a="tf-lab">Banco di prova <small>movimento e segni</small></button>`:""}`:""}<button class="btn arb" data-a="ta-hub">Parla con G</button><button class="lnk" data-a="ta-go">Rivedi il capitolo 1</button>`;face($("#ar-c"),pvSprite(0),PG_SC.palestra.sky[4],-14,-6);}
   else $("#ar-n").innerHTML=(b>=FO.length?`<p><b>Hai battuto tutti.</b> Puoi rifare qualunque incontro.</p>`:"")
     +`<div class="arc"><canvas id="ar-c" aria-hidden="true"></canvas><div><small>${b>=FO.length?"Ultimo avversario":`Avversario ${i+1} di ${FO.length}`}</small><b>${esc(o.n)}</b>${o.sty.length>1?"<span>Usa tutti gli stili</span>":stChip(o.sty[0])}<span>Potenza <b>${o.r}</b> · la tua <b>${fPot(me)}</b></span></div></div>`
     +(wk?`<p class="mut">Punto debole: ${FS[wk].n}${own.includes(wk)?", ce l'hai.":", non ancora sbloccato."}</p>`:"")+`<button class="btn pri" data-a="fi-go" data-i="${i}">Combatti</button>`;
@@ -2980,6 +2983,38 @@ function tfStep(S,dt){
   tfEnd(S);
 }
 /*END TFCORE*/
+/* ---- riconoscimento dei segni: un tratto è una lista di punti [t in ms, x, y] in pixel dello schermo ---- */
+const SG_N=48,SG_T=(()=>{ /* modelli: S, cerchio e V, tracciati in tutti i versi in cui li fa un pollice */
+  const T=[],f=(n,g)=>{const a=[];for(let i=0;i<64;i++)a.push(g(i/63));T.push([n,a],[n,a.slice().reverse()]);};
+  for(const w of[.8,1,1.25])f("S",u=>{const a=u<.5?-.35-(u*2)*(Math.PI*1.18):0,b=u>=.5?-Math.PI/2+((u-.5)*2)*(Math.PI*1.18):0;return u<.5?[w*Math.cos(a),-1+Math.sin(a)]:[w*Math.cos(b),1+Math.sin(b)];});
+  for(let k=0;k<8;k++)for(const g of[.86,1,1.14])f("O",u=>{const a=k*Math.PI/4+u*g*2*Math.PI;return[Math.cos(a),Math.sin(a)];});
+  for(const w of[.55,.9])f("V",u=>u<.5?[-w+2*u*w,-1+4*u]:[(2*u-1)*w,1-4*(u-.5)]);
+  return T.map(([n,a])=>[n,sgNorm(a)]);
+})();
+function sgLen(a){let s=0;for(let i=1;i<a.length;i++)s+=Math.hypot(a[i][0]-a[i-1][0],a[i][1]-a[i-1][1]);return s;}
+/* stesso numero di punti a distanza uguale, stesso riquadro, centro a zero */
+function sgNorm(a){
+  const I=sgLen(a)/(SG_N-1),o=[a[0]];let d=0,p=a[0];
+  for(let i=1;i<a.length&&o.length<SG_N;i++){let q=a[i],l=Math.hypot(q[0]-p[0],q[1]-p[1]);while(d+l>=I&&l>0&&o.length<SG_N){const k=(I-d)/l;p=[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];o.push(p);l=Math.hypot(q[0]-p[0],q[1]-p[1]);d=0;}d+=l;p=q;}
+  while(o.length<SG_N)o.push(a[a.length-1]);
+  return sgBox(o);
+}
+function sgBox(o){const X=o.map(p=>p[0]),Y=o.map(p=>p[1]),x0=Math.min(...X),y0=Math.min(...Y),w=Math.max(1e-6,Math.max(...X)-x0),h=Math.max(1e-6,Math.max(...Y)-y0),m=Math.max(w,h),W=Math.max(w,m*.35),H=Math.max(h,m*.35),r=o.map(p=>[(p[0]-x0)/W,(p[1]-y0)/H]),cx=r.reduce((s,p)=>s+p[0],0)/r.length,cy=r.reduce((s,p)=>s+p[1],0)/r.length;return r.map(p=>[p[0]-cx,p[1]-cy]);}
+/* il segno più simile, provando a inclinare il tratto fino a 30 gradi per parte: [nome, somiglianza da 0 a 1, distacco dal secondo] */
+function sgCerca(P){
+  const R=[-30,-20,-10,0,10,20,30].map(g=>{const a=g*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return sgNorm(P.map(p=>[p[0]*c-p[1]*s,p[0]*s+p[1]*c]));}),B={};
+  for(const[n,t]of SG_T)for(const q of R){let d=0;for(let i=0;i<SG_N;i++)d+=Math.hypot(q[i][0]-t[i][0],q[i][1]-t[i][1]);const v=Math.max(0,1-d/SG_N/.5);if(!(B[n]>=v))B[n]=v;}
+  const L=Object.entries(B).sort((a,b)=>b[1]-a[1]);return[L[0][0],L[0][1],L[0][1]-L[1][1]];
+}
+/* tratto finito: "→" "←" "↑" "↓" "S" "O" "V" oppure null (non riconosciuto) */
+function sgTratto(H){
+  const P=H.map(h=>[h[1],h[2]]);if(P.length<2)return null;const L=sgLen(P),a=P[0],b=P[P.length-1],dx=b[0]-a[0],dy=b[1]-a[1],D=Math.hypot(dx,dy),t=H[H.length-1][0]-H[0][0];
+  if(D>=30&&D/L>.88)return t<600?Math.abs(dx)>=Math.abs(dy)?dx>0?"→":"←":dy>0?"↓":"↑":null;
+  if(L<90||P.length<5||t>1800)return null;
+  const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),w=Math.max(...X)-Math.min(...X),h=Math.max(...Y)-Math.min(...Y);if(Math.max(w,h)<34||Math.min(w,h)<16)return null;
+  const[n,v,k]=sgCerca(P);if(n==="O"&&D/Math.max(w,h)>.8)return null; /* un arco non è un cerchio */
+  return v>=.66&&k>=.05?n:null;
+}
 /* ---------- Combattimento a gesti (prototipo) ----------
    Verticale con un pollice; quando la combo si completa la scena gira di 90° e si finisce in orizzontale con due pollici. */
 const TF_ON=!!APP; /* versioni installate, ufficiale e di prova: le immagini stanno insieme all'app */
@@ -3011,11 +3046,11 @@ TF_GP=[[14,-159],[38,-170],[67,-180],[96,-190],[134,-188]],
 /* c = fin dove arriva: 20 braccio disteso e schiocco; da vicino il viso è già a tiro con la borsetta in mano (19, 18) e la mano rientra senza lasciarla. b = parata: la borsetta si ferma sulle mani e rimbalza */
 tfGc=D=>D>=138?20:D>=108?19:18,tfGi=(t,c,b)=>{const k=tfAt(TF_GB,t);if(k<17||k>25)return k;if(c>19)return!b||k<20?k:[22,23,24,25,25,25][k-20];return k<20?Math.min(k,c-1):k<22?c:t<.546?18:t<.579?39:25;}; /* 39 = la mano rientra con la borsetta ancora in pugno */
 const tfWi=q=>{const u=((q%TF_WL)+TF_WL)%TF_WL/TF_WL;let k=0;while(k<13&&TF_WK[k+1]<=u)k++;return k;},tfHop=h=>h<=0||h>=1?0:Math.pow(Math.sin(Math.PI*h),.65);
-const tfWide=()=>!!tf&&(tf.wide||innerWidth>innerHeight*1.12),tfRot=()=>tfWide()&&innerWidth<=innerHeight*1.12;
+const tfWide=()=>!!tf&&!tf.lab&&(tf.wide||innerWidth>innerHeight*1.12),tfRot=()=>tfWide()&&innerWidth<=innerHeight*1.12;
 function tfLay(){
-  const f=tf;if(!f)return;const r=$("#gf-r"),w=tfWide(),rot=tfRot(),W=innerWidth,H=innerHeight,lw=rot?H:W,lh=rot?W:H;
+  const f=tf;if(!f)return;const r=$("#gf-r"),w=tfWide(),rot=tfRot(),W=innerWidth,H=innerHeight,lw=rot?H:f.lab?Math.min(W,Math.round(H*.6)):W,lh=rot?W:H;
   $("#gf").classList.toggle("wide",w);Object.assign(r.style,{width:lw+"px",height:lh+"px",left:(W-lw)/2+"px",top:(H-lh)/2+"px",transform:rot?"rotate(90deg)":"none"});
-  const c=$("#gf-c"),a=$("#gf-a"),aw=a.clientWidth,ah=a.clientHeight;if(!aw||!ah)return;
+  const c=$("#gf-c"),a=$("#gf-a"),aw=a.clientWidth,ah=a.clientHeight;if(!aw||!ah)return;if(f.lab){tbLay(aw,lh);return;}
   let s=w?Math.max(ah/338,aw/1100):aw/290;let vh=Math.min(404,ah/s),vw=aw/s;if(vh<ah/s-1){s=ah/404;vh=404;vw=aw/s;if(vw<250){s=aw/250;vw=250;vh=Math.min(404,ah/s);}}
   f.vw=Math.round(vw);f.vh=Math.round(vh);f.sc=s;c.width=f.vw;c.height=f.vh;Object.assign(c.style,{width:f.vw*s+"px",height:f.vh*s+"px"});if(f.S){f.S.sep=Math.max(150,Math.min(430,f.vw-90));if(w)f.S.timed=true;} /* il limite di tempo esiste solo con la scena girata */f.cx=null;
 }
@@ -3024,14 +3059,67 @@ function tfOpen(){
   tfLoad().then(()=>{if(!tf||tf.ph!=="load")return;tf.ph="menu";tf.S=tfNew();tfLay();tfHud(true);tfCard("menu");tfLoop(performance.now());},()=>{if(tf)tfCard("err");});
 }
 /* ---- banco di prova (solo nella versione di prova): il combattimento verticale ridotto all'osso, le mosse nuove si montano qui una alla volta ---- */
-const TF_SL=[["1","Normale"],["0.5","Metà"],["0.25","Un quarto"]];
+const TF_SL=[[1,"1×"],[.5,"½×"],[.25,"¼×"]],TF_LW=360; /* larghezza della scena: 360 punti sono esattamente 3 o 4 pixel l'uno su uno schermo da 1080 o 1440 */
+const SG_NOMI={tap:"Tocco",tap2:"Doppio tocco",hold:"Tieni premuto","→":"Strisciata avanti","←":"Strisciata indietro","↑":"Strisciata in su","↓":"Strisciata in giù",S:"S",O:"Cerchio",V:"V"};
 function tfLab(){
   if(!TF_ON)return;tf={ph:"load",lab:true,sl:1,wide:false,o:{d:"pari"}};pgSee=null;$("#gf").hidden=false;$("#gf").classList.add("lab");document.documentElement.classList.add("cbo");
-  $("#gf-l").innerHTML=`<div class="gflt" aria-hidden="true"><span>Indietro</span><i id="gf-lk"></i><span>Avanti</span></div><p>Trascina il pollice per muoverti</p><div class="gfd" role="group" aria-label="Velocità">${TF_SL.map(([k,n])=>`<button data-a="tf-sl" data-k="${k}" aria-pressed="${k==="1"}">${n}</button>`).join("")}</div>`;
+  $("#gf-l").innerHTML=`<div id="gf-pd" class="gfpd"><canvas id="gf-pc" aria-hidden="true"></canvas><b id="gf-pn" role="status"></b><p id="gf-ph"><b>Trascina e tieni</b> per muoverti<br>Tocco, doppio tocco, tieni premuto<br>Strisciata, S, cerchio, V</p></div>`;$("#gf-sl").textContent="Velocità 1×";tbInit($("#gf-pd"));
   tfLay();tfCard("load");tfLoad().then(()=>{if(!tf||tf.ph!=="load")return;const S=tf.S=tfNew();S.lab=true;S.p.x=790;S.e.x=TC.R;tf.ph="play";tfLay();tfHud(true);tfCard();tfLoop(performance.now());},()=>{if(tf)tfCard("err");});
 }
+/* scena del banco: ogni punto del disegno è un numero intero di pixel dello schermo; in altezza più di metà va alla scena, il resto al riquadro dei segni */
+function tbLay(aw,lh){
+  const f=tf,c=$("#gf-c"),a=$("#gf-a"),dp=devicePixelRatio||1,k=Math.max(1,Math.round(aw*dp/TF_LW)),s=k/dp,hd=$("#gf .gfh").offsetHeight;
+  f.vw=Math.ceil(aw/s);f.vh=Math.max(260,Math.min(TC.H,Math.floor((lh-hd-Math.max(168,lh*.27))/s)));f.sc=s;a.style.flex=`0 0 ${f.vh*s}px`;c.width=f.vw;c.height=f.vh;Object.assign(c.style,{width:f.vw*s+"px",height:f.vh*s+"px",left:"0",top:"0",bottom:"auto",transform:"none"});
+  const r=a.getBoundingClientRect(),q=v=>(Math.round(v*dp)/dp-v)+"px";c.style.left=q(r.left);c.style.top=q(r.top);f.cx=null;
+  const p=$("#gf-pc"),b=$("#gf-pd");if(p){p.width=Math.round(b.clientWidth*dp);p.height=Math.round(b.clientHeight*dp);}
+}
+/* ---- riquadro dei segni ----
+   Il dito che trascina e rallenta muove il lottatore; il dito che traccia e si stacca fa un segno. */
+let tbP=null,tbT=null;
+function tbInit(e){e.addEventListener("pointerdown",tbDown);e.addEventListener("pointermove",tbMove);for(const k of["pointerup","pointercancel"])e.addEventListener(k,tbUp);e.addEventListener("contextmenu",x=>x.preventDefault());e.addEventListener("touchstart",x=>x.preventDefault(),{passive:false});tbP=tbT=null;}
+const tbXY=e=>{const r=$("#gf-pd").getBoundingClientRect();return[performance.now(),e.clientX-r.left,e.clientY-r.top];};
+function tbDown(e){if(!tf||tf.ph!=="play"||e.button>0||tbP)return;e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch(_){}const q=tbXY(e);tbP={id:e.pointerId,h:[q],m:null,w:0};$("#gf-ph").classList.add("via");tf.tr={p:tbP.h,t:0};}
+/* velocità del dito negli ultimi 80 millesimi, in pixel al millesimo, e spostamento netto */
+const tbV=(h,n)=>{let i=h.length-1;while(i>0&&n-h[i-1][0]<=80)i--;const a=h[i],b=h[h.length-1];return{v:sgLen(h.slice(i).map(p=>[p[1],p[2]]))/Math.max(16,n-a[0]),dx:b[1]-a[1],dy:b[2]-a[2]};};
+function tbMove(e){
+  const p=tbP;if(!p||e.pointerId!==p.id||!tf)return;for(const c of e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e]){const q=tbXY(c);q[0]=Math.min(q[0],performance.now());p.h.push(q);}tbSee();
+}
+/* chiamata a ogni fotogramma: il dito può restare fermo senza mandare eventi */
+function tbSee(){
+  const p=tbP,f=tf;if(!p||!f||f.ph!=="play")return;const n=performance.now(),a=p.h[0],b=p.h[p.h.length-1],dx=b[1]-a[1],dy=b[2]-a[2],D=Math.hypot(dx,dy),t=n-a[0];
+  if(!p.m){
+    if(D<12&&t>300&&sgLen(p.h.map(q=>[q[1],q[2]]))<20){p.m="hold";tbDi("hold");return;}
+    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*2&&t>70&&tbV(p.h,n).v<.42){p.m="walk";p.w=n;p.ox=b[1]-Math.sign(dx)*Math.min(40,Math.abs(dx));}
+  }
+  if(p.m==="hold"&&Math.abs(dx)>20&&Math.abs(dx)>Math.abs(dy)*1.3){p.m="walk";p.w=n;p.ox=b[1]-Math.sign(dx)*12;}
+  /* partito come uno spostamento ma il dito scende o sale: è un segno, il lottatore si ferma */
+  if(p.m==="walk"&&t<1400&&Math.abs(dy)>34&&Math.abs(dy)>Math.abs(dx)*.6){p.m="segno";f.S.mv=0;tbN("");}
+  if(p.m==="walk"){let d=b[1]-p.ox;if(Math.abs(d)>54){p.ox=b[1]-Math.sign(d)*54;d=Math.sign(d)*54;}f.S.mv=Math.abs(d)<7?0:Math.max(-1,Math.min(1,d/40));tbN(f.S.mv>0?"Avanti":f.S.mv<0?"Indietro":"");}
+}
+function tbUp(e){
+  const p=tbP;if(!p||e.pointerId!==p.id)return;tbP=null;if(!tf)return;clearTimeout(tf.nt);tf.nt=setTimeout(()=>{if(tf&&tf.lab&&!tbP){tbN("");$("#gf-ph").classList.remove("via");}},1300);const f=tf,n=performance.now(),h=p.h,a=h[0],b=h[h.length-1],t=n-a[0],w=p.m==="walk";f.S.mv=0;if(f.tr)f.tr.t=.35;if(w)tbN("");
+  if(e.type==="pointercancel"||p.m==="hold")return;
+  const L=sgLen(h.map(q=>[q[1],q[2]]));
+  if(!w&&L<18){if(t<300){const d=tbT&&n-tbT[0]<300&&Math.hypot(b[1]-tbT[1],b[2]-tbT[2])<70;tbT=d?null:[n,b[1],b[2]];tbDi(d?"tap2":"tap");}return;}
+  const s=sgTratto(h),Y=h.map(q=>q[2]);
+  if(s&&(!w||("SOV".includes(s)?t<1500&&Math.max(...Y)-Math.min(...Y)>44:n-p.w<170&&t<380&&Math.abs(b[1]-a[1])>56))){tbDi(s);return;}
+  if(w){const v=tbV(h,n);if(v.v>.8&&Math.hypot(v.dx,v.dy)>=40)tbDi(Math.abs(v.dx)>=Math.abs(v.dy)?v.dx>0?"→":"←":v.dy>0?"↓":"↑");return;} /* scatto deciso alla fine di uno spostamento */
+  tbN("Segno non riconosciuto","no");
+}
+function tbN(t,c){const e=$("#gf-pn");if(e.textContent===t&&!c)return;e.textContent=t;e.className=c||"";}
+/* segno riconosciuto: per ora dice solo il suo nome, le mosse si agganciano qui */
+function tbDi(k){tf.segno=k;tbN(SG_NOMI[k],"si");reGo($("#gf-pn"),"go");play("blip",k==="tap"?6:12);buzz(k==="tap"?8:16);}
+/* scia del dito */
+function tbDraw(dt){
+  const f=tf,c=$("#gf-pc");if(!c||!f.tr)return;const g=c.getContext("2d"),dp=devicePixelRatio||1;g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,c.width,c.height);
+  if(!tbP&&(f.tr.t-=dt)<=0){f.tr=null;return;}
+  const P=f.tr.p,w=tbP&&tbP.m==="walk";g.globalAlpha=tbP?1:Math.max(0,f.tr.t/.35);g.lineCap=g.lineJoin="round";
+  if(w){const b=P[P.length-1],o=tbP.ox;g.fillStyle="#0b0b12";g.fillRect(o-62,b[2]-9,124,18);g.fillStyle="#ffd000";g.beginPath();g.arc(Math.max(o-54,Math.min(o+54,b[1])),b[2],25,0,7);g.fill();}
+  else for(const[l,k]of[[15,"#0b0b12"],[9,"#ffd000"]]){g.strokeStyle=k;g.lineWidth=l;g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[1],p[2]):g.moveTo(p[1],p[2]));if(P.length===1)g.lineTo(P[0][1]+.1,P[0][2]);g.stroke();}
+  g.globalAlpha=1;
+}
 function tfNew(){const C=pgCalc(),g=k=>{const a=C.stat.find(x=>x.k===k);return a?a.v:0;},ms=Object.values(C.ms);return tfMake({d:tf.o.d,forza:g("forza"),resistenza:g("resistenza"),recupero:g("recupero"),massa:ms.reduce((a,m)=>a+m.v,0)/ms.length,sep:Math.max(150,(tf.vw||290)-104)},Math.random);}
-function tfClose(){if(!tf)return;$("#gf").classList.remove("lab");cancelAnimationFrame(tf.raf);removeEventListener("devicemotion",tfMot);tf=null;tfP.clear();$("#gf").hidden=true;$("#gf-f").textContent="";document.documentElement.classList.remove("cbo");if(view==="lottatore"){renderPg();const b=$("#ar-n [data-a=tf-open]");if(b)b.focus({preventScroll:true});}}
+function tfClose(){if(!tf)return;if(tf.lab){$("#gf").classList.remove("lab");$("#gf-l").textContent="";$("#gf-a").style.flex="";$("#gf-c").style.cssText="";tbP=null;}cancelAnimationFrame(tf.raf);removeEventListener("devicemotion",tfMot);tf=null;tfP.clear();$("#gf").hidden=true;$("#gf-f").textContent="";document.documentElement.classList.remove("cbo");if(view==="lottatore"){renderPg();const b=$("#ar-n [data-a=tf-open]");if(b)b.focus({preventScroll:true});}}
 function tfBack(){if(!tf)return;if(tf.lab){tfClose();return;}if(tf.ph==="ult"){tf.ph="play";$("#gf-b").hidden=true;}if(tf.ph==="play"||tf.ph==="turn"){tf.was=tf.ph;tf.ph="pause";tfP.clear();tf.S.mv=0;tfAct(tf.S,"gOff");tfCard("pause");}else tfClose();}
 function tfStart(){tf.wide=false;tfP.clear();$("#gf-f").textContent="";tf.S=tfNew();tfLay();tf.ph="intro";tf.pt=0;tf.hs=0;tf.sh=0;tf.tip="";tf.turn=0;tf.shk=0;tf.cu=false;tf.gv=null;tf.gp=tf.pe=0;tfCard();tfHud(true);play("fight");buzz([30,40,60]);tfBig("Fight!",900);}
 function tfCard(k){
@@ -3045,7 +3133,7 @@ function tfCard(k){
 }
 function tfBig(t,ms,cl){const e=$("#gf-b");e.className="gfb"+(cl?" "+cl:"");e.textContent=t;e.hidden=false;reGo(e,"go");clearTimeout(tf.bt);tf.bt=setTimeout(()=>{e.hidden=true;},ms);}
 /* quanto resta fuori in alto: sugli schermi bassi si taglia il pavimento, non la testa di G */
-const tfCy=()=>Math.min(410-tf.vh,58);
+const tfCy=()=>tf.lab?Math.max(0,Math.min(TC.H-tf.vh,58)):Math.min(410-tf.vh,58);
 function tfPop(w,t,cl){const f=tf,up=!tfWide()&&TC.F-264-tfCy()>8,x=(w?f.S.e.x+(up?0:62):f.S.p.x)-f.cx,e=document.createElement("span");e.className="gfp "+(cl||"");e.style.left=Math.max(8,Math.min(92,x/f.vw*100))+"%";e.style.top=(TC.F-(w&&up?264:190)-tfCy())/f.vh*100+"%";e.textContent=t;$("#gf-f").append(e);setTimeout(()=>e.remove(),900);}
 function tfHud(all){
   const f=tf,S=f.S,put=(id,k,v,fn)=>{if(!all&&f[k]===v)return;f[k]=v;fn($(id),v);},wd=(e,v)=>e.style.transform=`scaleX(${v})`;
@@ -3131,7 +3219,7 @@ function tfFly(dt){
 /* ---- gesti ---- */
 function tfXY(e){const r=tfRot();return r?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];}
 function tfFlick(dx,dy){const f=tf;if(f.lab)return;const h=Math.abs(dx)>=Math.abs(dy)*.9;if(f.ph==="turn"){if(f.ask&&(h&&dx>0||performance.now()-f.t0>2500))tfLaunch();return;}if(f.ph!=="play")return;if(h)tfAct(f.S,dx>0?"fwd":"back");else if(dy<0)tfAct(f.S,"up");}
-function tfDown(e){if(!tf||e.button>0)return;
+function tfDown(e){if(!tf||tf.lab||e.button>0)return;
   const ub=!tf.wide&&(r=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)($("#gf-u").getBoundingClientRect());
   if(tf.ph==="ult"&&tf.ug&&ub){tf.ug=0;tfP.set(e.pointerId,{x:0,y:0,t:0,cx:e.clientX,cy:e.clientY,uy:e.clientY,h:[],m:"ult"});try{$("#gf-g").setPointerCapture(e.pointerId);}catch(_){}return;} /* scuotendo il pollice può staccarsi un istante */
   if(!["play","turn"].includes(tf.ph))return;e.preventDefault();const[x,y]=tfXY(e),t=performance.now();try{$("#gf-g").setPointerCapture(e.pointerId);}catch(_){}tfP.set(e.pointerId,{x,y,t,ox:x,cx:x,cy:y,h:[[t,x,y]],m:null,u:ub,L:tfWide()&&x<$("#gf-r").clientWidth*.44});}
@@ -3139,7 +3227,6 @@ function tfMv(p,v){tf.S.mv=v;}
 function tfMove(e){
   const p=tfP.get(e.pointerId);if(!p||!tf)return;const[x,y]=tfXY(e),t=performance.now();p.cx=x;p.cy=y;if(p.m==="ult"){if(t-tfMt>700&&p.uy-y>40)tfFire();return;}p.h.push([t,x,y]);while(p.h.length>2&&t-p.h[0][0]>80)p.h.shift();if(p.m==="done")return;
   const dx=x-p.x,dy=y-p.y,D=Math.hypot(dx,dy),dt=Math.max(1,t-p.t);
-  if(tf.lab){if(!p.m&&Math.abs(dx)>6){p.m="walk";p.ox=x-Math.sign(dx)*8;}if(p.m==="walk"){let d=x-p.ox;if(Math.abs(d)>54){p.ox=x-Math.sign(d)*54;d=Math.sign(d)*54;}tfMv(p,Math.abs(d)<7?0:Math.max(-1,Math.min(1,d/40)));}return;}
   /* strisciata: veloce e decisa, anche se il dito stava già trascinando o parando */
   const a=p.h[0],qx=x-a[1],qy=y-a[2],Q=Math.hypot(qx,qy),qt=Math.max(1,t-a[0]);
   if(p.m===null&&D>=30&&D/dt>=.36||p.m!==null&&Q>=40&&Q/qt>=.7){const u=p.m===null?[dx,dy]:[qx,qy];if(p.m==="walk")tfMv(p,0);if(p.m==="hold")tfAct(tf.S,"gOff");p.m="done";tfFlick(...u);return;}
@@ -3156,7 +3243,7 @@ const TF_K={arrowleft:"L",arrowright:"R",a:"L",d:"R"};
 function tfKey(e,dn){if(!tf||!["play","turn","ult"].includes(tf.ph))return;const k=e.key.toLowerCase(),S=tf.S;if(tf.lab&&!TF_K[k])return;if(k==="u"&&!e.repeat){if(dn)tfArm({cy:0});else if(tf.ph==="ult")tf.ug=performance.now()+1;return;}if(tf.ph==="ult"){if(dn&&k==="k")tfFire();return;}if(TF_K[k]){e.preventDefault();S.mv=dn?(TF_K[k]==="R"?1:-1):0;return;}if(k==="s"||k==="arrowdown"){e.preventDefault();if(!e.repeat)tfAct(S,dn?"gOn":"gOff");return;}if(!dn||e.repeat)return;const a={j:"tap",k:"fwd",l:"up",i:"back"}[k];if(!a)return;e.preventDefault();if(tf.ph==="turn"){if(a==="fwd")tfLaunch();}else tfAct(S,a);}
 /* ---- ciclo ---- */
 function tfLoop(t){
-  const f=tf;if(!f)return;f.raf=requestAnimationFrame(tfLoop);let dt=Math.min(.05,Math.max(0,(t-(f.lt||t))/1000));f.lt=t;if(f.lab){f.dr=dt;dt*=f.sl;if(document.hidden&&f.S){f.S.mv=0;tfP.clear();}const k=$("#gf-lk");if(k&&f.S){const v=f.S.mv;k.parentNode.dataset.d=v>.4?"r":v<-.4?"l":"";k.style.transform=`translateX(${(f.S.mv*100).toFixed(0)}%)`;}}if(f.ph!=="ult")f.at=(f.at||0)+dt;
+  const f=tf;if(!f)return;f.raf=requestAnimationFrame(tfLoop);let dt=Math.min(.05,Math.max(0,(t-(f.lt||t))/1000));f.lt=t;if(f.lab){f.dr=dt;dt*=f.sl;if(document.hidden&&f.S&&tbP){f.S.mv=0;tbP=null;}tbSee();tbDraw(f.dr);}if(f.ph!=="ult")f.at=(f.at||0)+dt;
   if(document.hidden&&!f.lab&&(f.ph==="play"||f.ph==="ult")){tfBack();return;}
   if(f.ph==="ult"){tfHeld();tfHud();}
   else if(f.ph!=="pause"){f.pt=(f.pt||0)+dt;const S=f.S;
@@ -3266,7 +3353,7 @@ function tfBtn(a,b){
   if(a==="tf-open"&&tf&&tf.lab)a="tf-lab"; /* Riprova, se le immagini non si sono scaricate */
   if(a==="tf-open"||a==="tf-lab"){if(tf)tfClose();a==="tf-lab"?tfLab():tfOpen();}else if(a==="tf-x")tfClose();else if(!tf)return;
   else if(a==="tf-p")tfBack();else if(a==="tf-go"){tfAsk();tfStart();}
-  else if(a==="tf-sl"){tf.sl=+b.dataset.k;for(const x of b.parentNode.children)x.setAttribute("aria-pressed",x===b);play("blip",8);}
+  else if(a==="tf-sl"){const i=(TF_SL.findIndex(x=>x[0]===tf.sl)+1)%3;tf.sl=TF_SL[i][0];b.textContent="Velocità "+TF_SL[i][1];play("blip",8);}
   else if(a==="tf-res"){tf.ph=tf.was;tfCard();}
   else if(a==="tf-menu"){tf.wide=false;tf.ph="menu";tf.S=tfNew();tfLay();tfHud(true);tfCard("menu");}
   else if(a==="tf-d"){tf.o.d=b.dataset.k;const P=pgOf(),ar=P.ar||(P.ar={b:0,n:0,w:0});ar.tf={d:tf.o.d};saveState();play("blip",8);tf.S=tfNew();tfHud(true);tfCard("menu");const x=$(`#gf-m [data-k="${tf.o.d}"]`);if(x)x.focus({preventScroll:true});}
