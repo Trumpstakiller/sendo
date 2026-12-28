@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.28.1", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.28.2", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -3107,8 +3107,8 @@ function tbUp(e){
   tbN("Segno non riconosciuto","no");
 }
 function tbN(t,c){const e=$("#gf-pn");if(e.textContent===t&&!c)return;e.textContent=t;e.className=c||"";}
-/* ---- calcio girato: 12 pose e 31 disegni di passaggio; millesimi da cui parte ognuno. A segno la gamba si richiude e torna in guardia; a vuoto lo slancio lo sbilancia ---- */
-const TB_CG=[[0,0],[33,1],[83,2],[117,3],[150,4],[183,5],[217,6],[250,7],[283,8],[317,9],[350,10],[367,11],[383,12],[417,13],[433,14],[450,15],[533,16],[583,17],[617,18],[650,19],[683,20],[717,21],[750,22]],TB_OK=[[783,23],[833,24]],TB_VU=[[783,25],[817,26],[850,27],[867,28],[917,29],[950,30],[983,31],[1017,32],[1067,33],[1133,34],[1200,35],[1267,36],[1300,37],[1350,38],[1400,39],[1433,40],[1483,41],[1517,42]],TB_FI=[900,1567],TB_IM=450,TB_OM=[[0,62],[8,62],[16,52],[16,52],[16,52],[16,52],[12,56],[50,38],[52,38],[55,38],[58,38],[60,38],[60,38],[56,38],[50,38],[47,38],[50,38],[52,38],[52,38],[52,38],[50,38],[46,38],[34,38],[19,55],[6,62],[24,50],[12,62],[6,62],[4,62],[4,62],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-39,38],[-39,38],[0,60],[6,62],[5,62],[4,62],[0,62]],TB_AR=172,TB_GX=900; /* quando colpisce, fin dove arriva, dove sta G */
+/* ---- calcio girato: 45 disegni, il colpo ripreso da un 4 dan; millesimi da cui parte ognuno. A segno la gamba si richiude e torna in guardia; a vuoto lo slancio lo sbilancia ---- */
+const TB_CG=[[0,0],[33,1],[83,2],[117,3],[150,4],[183,5],[217,6],[250,7],[283,8],[317,9],[350,10],[383,11],[400,12],[417,13],[433,14],[450,15],[533,16],[567,17],[600,18],[633,19],[667,20],[700,21],[733,22],[767,23],[800,24]],TB_OK=[[833,25],[883,26]],TB_VU=[[833,27],[867,28],[900,29],[917,30],[967,31],[1000,32],[1033,33],[1067,34],[1117,35],[1183,36],[1250,37],[1317,38],[1350,39],[1400,40],[1450,41],[1483,42],[1533,43],[1567,44]],TB_FI=[950,1617],TB_IM=450,TB_OM=[[0,62],[8,62],[16,52],[16,52],[16,52],[16,52],[12,56],[50,38],[52,38],[55,38],[54,38],[52,38],[50,38],[50,38],[49,38],[50,38],[51,38],[53,38],[54,38],[56,38],[52,38],[52,38],[50,38],[46,38],[34,38],[19,55],[6,62],[24,50],[12,62],[6,62],[4,62],[4,62],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-39,38],[-39,38],[0,60],[6,62],[5,62],[4,62],[0,62]],TB_AR=172,TB_GX=900; /* quando colpisce, fin dove arriva, dove sta G */
 function tbCalcio(){const f=tf,p=f.S.p;if(f.mk||p.m)return false;f.mk={t:0,h:null};f.S.mv=0;f.wm=false;play("blip",3);return true;}
 function tbMossa(dt){
   const f=tf,m=f.mk,S=f.S;if(!m)return;S.mv=0;if(f.hs>0){f.hs-=dt;return;}m.t+=dt*1000;
