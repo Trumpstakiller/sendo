@@ -15,7 +15,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<script>window.SENDO_APP={"v": "2026.12.28.3", "ch": "prova"};</script>
+<script>window.SENDO_APP={"v": "2026.12.28.4", "ch": "prova"};</script>
 <style>
 :root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
@@ -3107,12 +3107,12 @@ function tbUp(e){
   tbN("Segno non riconosciuto","no");
 }
 function tbN(t,c){const e=$("#gf-pn");if(e.textContent===t&&!c)return;e.textContent=t;e.className=c||"";}
-/* ---- calcio girato: 45 disegni, il colpo ripreso da un 4 dan; millesimi da cui parte ognuno. A segno la gamba si richiude e torna in guardia; a vuoto lo slancio lo sbilancia ---- */
-const TB_CG=[[0,0],[33,1],[83,2],[117,3],[150,4],[183,5],[217,6],[250,7],[283,8],[317,9],[350,10],[383,11],[400,12],[417,13],[433,14],[450,15],[533,16],[567,17],[600,18],[633,19],[667,20],[700,21],[733,22],[767,23],[800,24]],TB_OK=[[833,25],[883,26]],TB_VU=[[833,27],[867,28],[900,29],[917,30],[967,31],[1000,32],[1033,33],[1067,34],[1117,35],[1183,36],[1250,37],[1317,38],[1350,39],[1400,40],[1450,41],[1483,42],[1533,43],[1567,44]],TB_FI=[950,1617],TB_IM=450,TB_OM=[[0,62],[8,62],[16,52],[16,52],[16,52],[16,52],[12,56],[50,38],[52,38],[55,38],[54,38],[52,38],[50,38],[50,38],[49,38],[48,38],[48,38],[49,38],[50,38],[52,38],[52,38],[52,38],[50,38],[46,38],[34,38],[19,55],[6,62],[24,50],[12,62],[6,62],[4,62],[4,62],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-39,38],[-39,38],[0,60],[6,62],[5,62],[4,62],[0,62]],TB_AR=172,TB_GX=900; /* quando colpisce, fin dove arriva, dove sta G */
+/* ---- calcio girato: 45 disegni, il colpo ripreso da un 4 dan; millesimi da cui parte ognuno. A segno la gamba si richiude e torna in guardia; a vuoto la gamba attraversa il punto del bersaglio senza rallentare, lui prova a frenarla quando è già oltre e lo slancio lo sbilancia ---- */
+const TB_CG=[[0,0],[29,1],[79,2],[113,3],[146,4],[179,5],[213,6],[246,7],[279,8],[313,9],[346,10],[379,11],[396,12],[413,13],[429,14]],TB_OK=[[446,15],[529,16],[563,17],[596,18],[629,19],[663,20],[696,21],[729,22],[763,23],[796,24],[829,25],[879,26]],TB_VU=[[446,15],[463,17],[479,21],[496,22],[513,23],[529,24],[546,27],[579,28],[613,29],[646,30],[679,45],[729,31],[763,32],[813,33],[846,34],[913,35],[979,36],[1046,37],[1113,38],[1146,39],[1196,40],[1246,41],[1279,42],[1329,43],[1363,44]],TB_FI=[950,1417],TB_IM=446,TB_SC={"15":46,"17":47,"21":48,"22":49},TB_OM=[[0,62],[8,62],[16,52],[16,52],[16,52],[16,52],[12,56],[50,38],[52,38],[55,38],[54,38],[52,38],[50,38],[50,38],[49,38],[48,38],[48,38],[49,38],[50,38],[52,38],[52,38],[52,38],[50,38],[46,38],[34,38],[19,55],[6,62],[24,50],[12,62],[6,62],[4,62],[4,62],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-39,38],[-39,38],[0,60],[6,62],[5,62],[4,62],[0,62],[4,62]],TB_AR=172,TB_GX=900; /* quando colpisce, fin dove arriva, dove sta G */
 function tbCalcio(){const f=tf,p=f.S.p;if(f.mk||p.m)return false;f.mk={t:0,h:null};f.S.mv=0;f.wm=false;play("blip",3);return true;}
 function tbMossa(dt){
   const f=tf,m=f.mk,S=f.S;if(!m)return;S.mv=0;if(f.hs>0){f.hs-=dt;return;}m.t+=dt*1000;
-  if(m.h===null&&m.t>=TB_IM){m.t=TB_IM;const e=S.e;m.h=e.x-S.p.x<=TB_AR;if(m.h){f.hs=calm()?0:.16;f.sh=calm()?0:7;e.stun=e.sk=.9;f.wf=[1,.09];f.sp={x:Math.min(e.x-6,S.p.x+150),y:TC.F-186,t:0,b:1};play("punch");buzz([50,30,60]);}else play("blip",9);}
+  if(m.h===null&&m.t>=TB_IM){const e=S.e;m.h=e.x-S.p.x<=TB_AR;if(m.h){m.t=TB_IM;f.hs=calm()?0:.16;f.sh=calm()?0:7;e.stun=e.sk=.9;f.wf=[1,.09];f.sp={x:Math.min(e.x-6,S.p.x+150),y:TC.F-186,t:0,b:1};play("punch");buzz([50,30,60]);}else{SND.vento=SND.vento||(()=>{noise(.17,{vol:.08});tone(460,.17,{to:120,vol:.02});});play("vento");buzz(12);}}
   if(m.t>=TB_FI[m.h?0:1])f.mk=null;
 }
 /* G colpita arretra di mezzo corpo subito dopo il fermo immagine, poi torna piano al suo posto */
@@ -3292,7 +3292,7 @@ function tfDraw(){
   const f=tf,A=tfA,c=$("#gf-c");if(!A||!f.S||!c.width||!f.vw)return;const g=c.getContext("2d"),S=f.S,p=S.p,e=S.e,W=f.vw,H=f.vh,q=calm(),cine=f.ph==="cine",t=f.pt;
   const mid=f.ph==="play"&&p.m==="mo"?p.x+(p.t<1.04?32:44):(p.x+(f.pe||0)+e.x-(f.ek||0))/2-(f.gv>.44||p.stun?10:4)-(p.m==="hv"?12:0),want=Math.max(0,Math.min(TC.W-W,mid-W/2));f.cx=f.cx===null||f.cx===undefined?want:f.hs>0&&f.ph==="play"?f.cx:f.cx+(want-f.cx)*(cine?.12:.16);
   /* al banco la telecamera segue solo il giocatore: lo scarto cambia piano, così lui sullo schermo non trema */
-  if(f.lab){const o=p.x-Math.max(0,Math.min(TC.W-W,p.x+((D,M)=>Math.min(D/2,Math.max(16,M-Math.max(0,D-2*M-24)*.35)))(e.x-p.x,W/2-66)*(f.mk&&f.mk.h===false&&f.mk.t>640?.4:1)-W/2));f.co=f.co===undefined?o:f.co+(o-f.co)*(1-Math.exp(-(f.dr||0)*7));f.cx=Math.max(0,Math.min(TC.W-W,Math.round(p.x)-Math.round(f.co)));}
+  if(f.lab){const o=p.x-Math.max(0,Math.min(TC.W-W,p.x+((D,M)=>Math.min(D/2,Math.max(16,M-Math.max(0,D-2*M-24)*.35)))(e.x-p.x,W/2-66)*(f.mk&&f.mk.h===false&&f.mk.t>TB_IM+20?.4:1)-W/2));f.co=f.co===undefined?o:f.co+(o-f.co)*(1-Math.exp(-(f.dr||0)*7));f.cx=Math.max(0,Math.min(TC.W-W,Math.round(p.x)-Math.round(f.co)));}
   const cx=Math.round(f.cx),cy=tfCy();
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
   const sx=f.sh?Math.round((Math.floor(f.at*30)%2?1:-1)*f.sh):0;let z=1;
@@ -3305,7 +3305,7 @@ function tfDraw(){
   /* posa del giocatore: foglio, fotogramma, spostamento, vibrazione, scia */
   const Y=A.H,mine=()=>{
     const m=p.m,T=p.t,o={s:Y.me,i:0,x:0,y:0,l:0,r:0,v:0,ar:-1,gh:0};
-    if(f.mk&&Y.cg){const k=f.mk;o.s=Y.cg;o.i=tfAt(TB_CG.concat(k.h===null?[]:k.h?TB_OK:TB_VU),k.t);o.om=TB_OM[o.i];return o;}
+    if(f.mk&&Y.cg){const k=f.mk;o.s=Y.cg;o.i=tfAt(TB_CG.concat(k.h===null?[]:k.h?TB_OK:TB_VU),k.t);o.om=TB_OM[o.i];if(k.h===false)o.sc=TB_SC[o.i];return o;}
     if(cine){if(t>=.5&&t<1.05){o.s=Y.pj;o.i=t<.64?0:1;o.gh=t<.9;}else if(t<.5)o.r=-.07;return o;}
     if(f.ph==="turn"||m==="mo"){ /* montante caricato */
       const n=f.ph==="turn"?f.mn:T*1000,k=tfAt(TF_MO,n),u=Math.max(0,Math.min(1,(n-1110)/485)),L=24*Math.max(0,Math.min(1,(n-1040)/57));
@@ -3344,7 +3344,7 @@ function tfDraw(){
     /* scia della borsetta mentre schiocca */
     if(w&&P.s===Y.gb&&P.i>16&&P.i<21&&f.gv<.46&&!q){const L=TF_GP.slice(Math.max(0,P.i-18),P.i-15).map(c=>[x-c[0],by+c[1]]),n=12,up=[],dn=[];for(let j=0;j<=n;j++){const u=j/n*(L.length-1),k=Math.min(L.length-2,Math.floor(u)),v=u-k,A0=L[k],B0=L[k+1],X=A0[0]+(B0[0]-A0[0])*v,Z=A0[1]+(B0[1]-A0[1])*v,dx=B0[0]-A0[0],dy=B0[1]-A0[1],h=Math.hypot(dx,dy)||1,W2=1+10*j/n;up.push([X-dy/h*W2,Z+dx/h*W2]);dn.unshift([X+dy/h*W2,Z-dx/h*W2]);}
       g.fillStyle="rgba(226,232,246,.34)";g.beginPath();[...up,...dn].forEach((c,j)=>j?g.lineTo(c[0],c[1]):g.moveTo(c[0],c[1]));g.fill();}
-    if(P.ar>=0&&!q)cel(Y.ar,P.ar,x,y,0);
+    if(P.ar>=0&&!q)cel(Y.ar,P.ar,x,y,0);if(P.sc&&!q)cel(Y.cg,P.sc,x,y,0); /* scia della gamba che passa oltre il bersaglio */
     if(P.gh&&!q)for(let i=3;i>0;i--)cel(P.s,P.i,x-(w?-1:1)*i*(cine?26:9),y,r,.13*(4-i));
     if(P.v)trema(P.s,P.i,x,y,P.v);else cel(P.s,P.i,x,y,r);
     if(f.wf&&f.wf[0]===w&&!q){if(w)cel(A.gw,0,x,y,r,.75);else if(P.s===Y.me)cel(A.mw,P.i,x,y,r,f.wf[2]||.75);}
