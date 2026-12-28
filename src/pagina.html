@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__NOME__</title>
+<meta name="description" content="App gratuita per la palestra: stima il recupero muscolo per muscolo, consiglia la seduta di oggi e registra scheda, serie e progressi. I dati restano sul telefono.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1538d6">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="__NOME__">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>window.SENDO_APP=__APP__;</script>
+<style>
+:root{color-scheme:light;--bg:#1538d6;--panel:#ffffff;--ink:#0b0b12;--mut:#4b5068;--line:#0b0b1229;--yel:#ffd000;--red:#ff2a2a;--blue:#1538d6;--ok:#ffd000;--mid:#ff8a00;--low:#ff2a2a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body::before{content:"";position:fixed;inset:-45px 0 0 -45px;z-index:-1;pointer-events:none;background:linear-gradient(135deg,#ffffff14 25%,#fff0 25% 50%,#ffffff14 50% 75%,#fff0 75%) 0 0/45px 45px;animation:bgmove 2.4s linear infinite;will-change:transform}
+@keyframes bgmove{to{transform:translate3d(45px,45px,0)}}
+:root[data-still] body::before{animation:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Chakra Petch",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:Bungee,"Chakra Petch",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ok{--c:var(--ok)}.mid{--c:var(--mid)}.low{--c:var(--low)}
+</style>
+<script>try{if(localStorage.getItem("kaifuku.skin")==="lilla")document.documentElement.dataset.skin="lilla";if(localStorage.getItem("kaifuku.still")==="1")document.documentElement.dataset.still=""}catch(e){}</script>
+</head>
+<body>
+<div id="boot" class="boot" role="status"><b>Sendō</b><span>Carico i tuoi dati…</span><i></i></div>
+
+<style>
+main.wrap{padding-top:env(safe-area-inset-top,0px)}
+.htop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brand{font:400 26px/1 Bungee,sans-serif;color:var(--yel);text-shadow:3px 3px 0 var(--ink)}
+.sync{margin-left:auto;font-size:12px;font-weight:700;color:#fff;text-align:right;text-shadow:1px 1px 0 var(--ink)}
+</style>
+
+<main class="wrap">
+
+<style>
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#a80c19,#ff3b2f 72%);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px 16px 78px;margin:20px 0 28px}
+.hero::before{content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:76px;background:repeating-linear-gradient(90deg,#0b0b12 0 30px,#272742 30px 60px);border-top:4px solid var(--ink);transform:perspective(150px) rotateX(40deg);transform-origin:bottom}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#00000033 0 1px,#0000 1px 4px);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hud{display:flex;align-items:center;gap:8px}
+.p1{font:400 13px/1 "Press Start 2P",monospace;background:var(--yel);color:var(--ink);border:3px solid var(--ink);padding:6px}
+.life{flex:1;height:26px;border:3px solid var(--ink);background:#3b0a10;box-shadow:inset 0 -7px 0 #00000059}
+.life i,.bar i{display:block;height:100%;background:var(--c);-webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,#0000 14px 17px);mask:repeating-linear-gradient(90deg,#000 0 14px,#0000 14px 17px)}
+.kanji{font:400 20px/1 "Dela Gothic One",sans-serif;background:var(--yel);color:var(--ink);border:3px solid var(--ink);padding:6px 5px}
+.lab{margin:0;font-size:13px;font-weight:700;color:var(--mut)}
+.hero .lab{color:#fff;margin-top:18px;font-family:"Press Start 2P",monospace;text-shadow:2px 2px 0 var(--ink)}
+.num{font:400 clamp(44px,15vw,76px)/1 "Press Start 2P",monospace;margin:16px 0;text-shadow:5px 5px 0 var(--ink)}
+.num small{font-size:.4em;margin-left:6px}
+.verdict{display:inline-block;margin:0 0 0 4px;padding:7px 16px;border:3px solid var(--ink);font:400 18px/1.1 Bungee,sans-serif;background:var(--c);color:var(--ink);transform:skewX(-10deg);box-shadow:4px 4px 0 var(--ink)}
+.verdict.low{color:#fff}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.parts span{font-size:13px;font-weight:700;padding:3px 10px;background:var(--ink);color:#fff}
+.panel{background:var(--panel);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:16px;margin:0 0 28px}
+.panel h2{font-size:24px;margin-bottom:6px}
+.mut{color:var(--mut);font-size:14px;margin:8px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.fld{display:grid;gap:4px;margin-top:12px}
+.fld label,.fld>span{font-size:13px;font-weight:700;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:0;padding:7px 10px;min-height:44px;width:100%}
+textarea{min-height:150px;font-size:14px;font-family:ui-monospace,monospace}
+.btn{min-height:44px;padding:8px 16px;border:3px solid var(--ink);background:#fff;font-weight:700;box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--yel);width:100%;margin-top:18px;padding:14px;font:400 17px/1 Bungee,sans-serif}
+.btn.sm{padding:6px 12px;font-size:14px}
+.btn.warn{color:#c40f1e}
+.tog{min-height:44px;padding:6px 14px;border:3px solid var(--ink);background:#fff;font-weight:700}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border:3px solid var(--ink);background:#fff;font-size:22px;font-weight:700;line-height:1}
+.step output{min-width:2.6em;text-align:center;font:400 18px/1 "Press Start 2P",monospace}
+.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:4px}
+.seg button,.doms button{min-height:44px;border:3px solid var(--ink);background:#fff;font:400 13px/1 "Press Start 2P",monospace}
+.seg button[aria-pressed=true],.doms button[aria-pressed=true]{background:var(--ink);color:var(--yel)}
+#stress{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stress button{font:800 14px/1.15 inherit;font-family:inherit;padding:4px 2px;white-space:normal}
+:root[data-skin=lilla] #stress button{font-size:14px;font-weight:600}
+#calc-r{margin:8px 0 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.todo h2{font-size:clamp(21px,6vw,28px);margin-top:6px}
+.todo p{margin:8px 0 0}
+.queue{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.q{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:0 12px;align-items:center;min-height:58px;padding:0 12px 0 0;border:3px solid var(--ink);background:#eef1ff}
+.q>i{align-self:stretch;background:var(--c);border-right:3px solid var(--ink)}
+.q b{display:block;font-weight:700;line-height:1.2;padding-top:8px}
+.q small{display:block;font-size:13px;color:var(--mut);padding-bottom:8px}
+.q em{font:400 11px/1 "Press Start 2P",monospace;font-style:normal;color:#fff;background:var(--red);padding:3px 5px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.q .w{font:400 12px/1 "Press Start 2P",monospace;text-align:right}
+.q.nx{outline:4px solid var(--red);outline-offset:-1px}
+.q.done{--c:var(--line);background:transparent;border-style:dashed}
+.q.done b,.q.done .w{color:var(--mut)}
+@keyframes blink{50%{opacity:0}}
+.mu{border-top:2px dashed var(--line)}
+.mu summary{display:grid;grid-template-columns:8.6em minmax(0,1fr) 4.4em;gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}
+.mu summary::-webkit-details-marker{display:none}
+.mn{font-weight:700;line-height:1.2}
+.mn small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.bar{height:20px;border:3px solid var(--ink);background:#3b0a10}
+.mp{font:400 13px/1 "Press Start 2P",monospace;text-align:right}
+.doms{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:5px;align-items:center;padding:0 0 4px}
+.doms.c5{grid-template-columns:repeat(5,minmax(0,1fr));padding:0}
+.dlg{margin:2px 0 6px;font-size:13px}
+.cdr{padding:8px 0;border-top:2px dashed var(--line)}
+.cdr p{margin:0 0 6px;font-size:15px}
+.cdr small{display:block;font-size:13px;color:var(--mut)}
+.dl{margin:0 0 12px;font-size:13px;color:var(--mut);line-height:1.35}
+.doms span{font-size:13px;font-weight:700;color:var(--mut)}
+/* Home compatta */
+#v-oggi .hero{padding:10px 14px 14px;margin:12px 0 16px}
+#v-oggi .hero::before{display:none}
+#v-oggi .hero .lab{margin-top:8px}
+#v-oggi .srow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:4px}
+#v-oggi .num{margin:0;font-size:clamp(38px,11vw,54px)}
+#v-oggi .verdict{font-size:16px;padding:6px 14px;margin:0}
+#v-oggi .parts{margin-top:10px}
+.parts .eta{background:var(--yel);color:var(--ink)}
+:root[data-skin=lilla] .parts .eta{background:var(--red);color:#fff}
+#v-oggi .panel{padding:12px 14px;margin:0 0 16px}
+#v-oggi .panel h2{font-size:20px;margin:2px 0 0}
+#v-oggi .todo p{margin:4px 0 0;font-size:15px;line-height:1.4}
+#v-oggi .queue{margin-top:10px;gap:6px}
+#v-oggi .q{min-height:44px}
+#v-oggi .q b{padding-top:5px}
+#v-oggi .q small{padding-bottom:5px}
+.queue:not(.all) .q.hid{display:none}
+#mus:not(.all) .mu.full{display:none}
+#mu-all{margin:8px 0 0}
+.qmore{display:flex;align-items:center;gap:8px;min-height:36px;margin-top:6px;padding:0;border:0;background:none;color:var(--mut);font-family:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer}
+.qmore::before{content:"▸";font-size:12px}
+.qmore[aria-expanded=true]::before{content:"▾"}
+#v-oggi .rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#v-oggi .rh-l{min-width:0}
+.hbox{flex:none;margin:4px 3px 0 0;padding:8px 10px;border:3px solid var(--ink);background:var(--c);color:var(--ink);font:700 14px/1.1 "Chakra Petch",sans-serif;white-space:nowrap;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.hbox.low{color:#fff}
+.hdet{margin-top:10px;padding:8px 10px;border:2px dashed var(--line);background:#f6f7ff}
+#v-oggi .hdet p{font-size:14px;margin:4px 0 0}
+#v-oggi .hdet p:first-child{margin-top:0}
+#v-oggi .more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mut);padding-top:6px;min-height:30px}
+#check>summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;min-height:38px}
+#check>summary::-webkit-details-marker{display:none}
+#check>summary h2{margin:0}
+#check>summary .cs{margin-left:auto;font-size:13px;font-weight:700;color:var(--mut);text-align:right;line-height:1.25}
+#check>summary::after{content:"+";font:400 13px/1 "Press Start 2P",monospace;border:3px solid var(--ink);background:var(--yel);padding:5px 6px}
+#check[open]>summary::after{content:"−"}
+#v-oggi #check .fld{margin-top:8px}
+#v-oggi .slp{display:flex;align-items:center;gap:12px}
+.cyl{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.cyl b{color:var(--ink)}
+#pl-cyc .stp{margin-top:4px}
+#pl-cyc .stp button,.cdm .stp button{width:44px;height:44px;font-size:20px}
+#pl-cyc .stp button:disabled,.cdm .stp button:disabled{opacity:.35}
+#pl-cyc .stp output,.cdm .stp output{min-width:5.5em;font-size:16px;font-weight:700}
+.cyh{display:block;margin-top:4px;font-size:13px;line-height:1.4;color:var(--mut)}
+.nap{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.nap span{margin-right:4px}
+.nap button{width:36px;height:36px;border:2px solid var(--ink);background:#fff;font-size:18px;font-weight:700;line-height:1;color:var(--ink)}
+.nap output{min-width:4.2em;text-align:center;font-size:14px;color:var(--ink)}
+:root[data-skin=lilla] .nap button{border:1px solid var(--line);border-radius:10px}
+#v-oggi .slp .mut{margin:0;font-size:13px;line-height:1.3}
+#v-oggi #check .btn.pri{margin-top:12px;padding:11px}
+#v-oggi .mu summary{grid-template-columns:minmax(0,var(--mn,8.5em)) minmax(36px,1fr) 46px;gap:8px;padding:5px 0;min-height:34px}
+#v-oggi .mn{font-size:13.5px;min-width:0}
+#v-oggi .mnl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-oggi .mn small{font-size:11px;font-weight:700;color:var(--low);line-height:1.2}
+#v-oggi .bar{height:12px;border-width:2px}
+#v-oggi .bar i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,#0000 8px 10px);mask:repeating-linear-gradient(90deg,#000 0 8px,#0000 8px 10px)}
+#v-oggi .mp{line-height:1.1;font-size:11px}
+#v-oggi .mu summary{grid-template-columns:minmax(0,var(--mn,8.5em)) minmax(0,1fr)}
+#v-oggi .bar.rb{position:relative;height:20px}
+.bar.rb .bt{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;padding:0 6px;font:400 10px/1 "Press Start 2P",monospace;color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:nowrap;pointer-events:none}
+:root[data-skin=lilla] #v-oggi .bar.rb{height:20px;border-radius:99px}
+:root[data-skin=lilla] .bar.rb .bt{font-family:inherit;font-weight:700;font-size:12px;line-height:1;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+#v-oggi .mp small{display:block;font:700 11px/1.2 "Chakra Petch",sans-serif;color:var(--mut);margin-top:2px}
+#v-oggi .doms{padding:2px 0 8px}
+</style>
+
+<section id="v-oggi" class="view">
+  <div class="hero" id="hero">
+    <div class="emb" aria-hidden="true"></div>
+    <div class="htop"><h1 class="brand">Sendō</h1><button id="pchip" class="pchip" data-a="pf-open" aria-label="Il tuo profilo"><b id="pnum">1P</b><span id="pname">Giocatore 1</span></button></div>
+    <div class="hud"><span class="p1">1P</span><button id="lv" class="lv" data-a="go-xp" aria-label="Livello ed esperienza">LV 1</button><div class="life" aria-hidden="true"><i id="life" class="ok" style="width:100%"></i></div><span class="kanji" aria-hidden="true">回復</span></div>
+    <div class="xpb" aria-hidden="true"><i id="xpb-i"></i></div><p id="xp-t" class="xpt"></p>
+    <p class="lab">Prontezza generale</p>
+    <div class="srow"><p class="num"><span id="score">100</span><small>%</small><b id="sc-d" class="scd" aria-hidden="true"></b></p><p id="verdict" class="verdict ok">Pronto</p></div>
+    <div id="parts" class="parts"></div>
+    <div id="tick" class="tick" aria-hidden="true"></div>
+  </div>
+
+  <div class="panel todo">
+    <div class="rhead">
+      <div class="rh-l"><p class="lab">Prossimo round</p><h2 id="rec-t"></h2></div>
+      <button id="hiit-v" class="hbox ok" data-a="hiit-more" aria-controls="hiit-d" aria-expanded="false">Cardio</button>
+    </div>
+    <div id="hiit-d" class="hdet" hidden></div>
+    <div id="inst-o"></div>
+    <div id="live-o"></div>
+    <div id="noplan" hidden><button class="btn pri" data-a="go-plan">Crea la tua scheda</button></div>
+    <div id="rec-d"></div>
+    <ol id="queue" class="queue" aria-label="Sedute in ordine di coda"></ol>
+    <button id="q-more" class="qmore" data-a="q-more" aria-controls="queue" aria-expanded="false" hidden></button>
+  </div>
+
+  <details class="panel" id="check" open>
+    <summary><h2>Come stai oggi</h2><span id="chk-sum" class="cs"></span></summary>
+    <div class="grid2">
+      <div class="fld"><label for="bed">A letto alle</label><input id="bed" type="time"></div>
+      <div class="fld"><label for="wake">Sveglio dalle</label><input id="wake" type="time" value="07:00"></div>
+    </div>
+    <div class="fld"><span>Ore dormite</span>
+      <div class="slp"><div class="step"><button data-a="sl-" aria-label="Meno mezz'ora">−</button><output id="sleep">7</output><button data-a="sl+" aria-label="Più mezz'ora">+</button></div><p id="calc-r" class="mut"></p></div>
+      <div class="nap"><span>Pisolino</span><button data-a="nap-" aria-label="Pisolino: meno 15 minuti">−</button><output id="nap">0 min</output><button data-a="nap+" aria-label="Pisolino: più 15 minuti">+</button></div>
+    </div>
+    <div class="fld"><span>Stress di oggi</span>
+      <div class="seg" id="stress" role="group" aria-label="Stress"></div>
+      <p class="mut dlg">Conta anche la media degli ultimi 7 giorni: una settimana stressante rallenta il recupero dei muscoli.</p>
+    </div>
+    <div class="fld" id="chk-doms" hidden><span>DOMS dei muscoli allenati di recente</span>
+      <p class="mut dlg">1 niente · 2 solo se premi o allunghi · 3 nei movimenti normali · 4 limita i movimenti · 5 forte anche da fermo</p>
+      <div id="chk-dl"></div>
+    </div>
+    <button class="btn pri" data-a="chk-save">Salva il controllo di oggi</button>
+  </details>
+
+  <div class="panel">
+    <h2>Recupero muscoli</h2>
+    <p id="mu-sf" class="sfn" hidden></p>
+    <p id="full" class="full" role="status" hidden></p>
+    <p class="mut">Tocca un muscolo per segnare i DOMS: da 1 (niente) a 5 (forte anche da fermo).</p>
+    <div id="mus"></div>
+    <p id="mu-all" class="mut" hidden>Tutti i muscoli sono al 100%.</p>
+    <button id="mu-more" class="qmore" data-a="mu-more" aria-controls="mus" aria-expanded="false" hidden></button>
+  </div>
+</section>
+
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--bg);color:var(--ink)}
+.boot[hidden]{display:none}
+.boot b{font:400 30px/1 Bungee,"Chakra Petch",sans-serif;color:var(--yel);text-shadow:3px 3px 0 var(--ink)}
+.boot span{font-size:14px;font-weight:700;color:#fff;text-shadow:1px 1px 0 var(--ink)}
+.boot i{width:120px;height:6px;background:#ffffff40;overflow:hidden;position:relative}
+.boot i::after{content:"";position:absolute;inset:0;width:40%;background:var(--yel);animation:bootb 1s ease-in-out infinite alternate}
+@keyframes bootb{to{transform:translateX(150%)}}
+:root[data-skin=lilla] .boot b{font-family:inherit;font-weight:800;color:var(--red);text-shadow:none}
+:root[data-skin=lilla] .boot span{color:var(--mut);text-shadow:none}
+:root[data-skin=lilla] .boot i{background:var(--soft);border-radius:9px}
+:root[data-skin=lilla] .boot i::after{background:var(--red);border-radius:9px}
+@media (prefers-reduced-motion:reduce){.boot i::after{animation:none;width:100%}}
+.obn{margin:8px 0;padding:8px 10px;border:2px solid var(--red);font-size:15px;line-height:1.4}
+.disc{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--mut)}
+.disc b{color:var(--ink)}
+.app-r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.app-r+.mut{margin-top:10px}
+#app-b textarea{margin-top:10px;font-size:16px}
+.impm{min-height:1.4em;font-size:14px;line-height:1.4}
+.impm.bad{color:var(--red);font-weight:700}
+#ob .lnk{display:block;margin:6px auto 0}
+#ob .lnk[hidden]{display:none}
+.upd{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:40;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:3px solid var(--ink);background:var(--yel);box-shadow:4px 4px 0 var(--ink);font-size:14px;font-weight:700;line-height:1.3}
+.upd[hidden]{display:none}
+.upd span{flex:1;min-width:0}
+.upd button{flex:none;min-width:44px;min-height:44px;padding:0 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+.prv{display:inline-block;margin-left:6px;padding:2px 6px;background:var(--red);color:#fff;font-size:12px;font-weight:700}
+:root[data-skin=lilla] .upd{border:0;border-radius:14px;background:var(--ink);color:#fff;box-shadow:0 8px 24px #2a1f4a40}
+:root[data-skin=lilla] .upd button{border:0;border-radius:10px}
+.rst{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:700;color:var(--mut)}
+.rst>span{margin-right:2px;line-height:1.2}
+.rst button:not(.btn){flex:none;width:40px;height:40px;border:2px solid var(--ink);background:#fff;font-size:18px;font-weight:700;line-height:1;color:var(--ink)}
+.rst output{min-width:3em;text-align:center;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.rst .btn{margin-left:auto;flex:none}
+.rsh{margin:4px 0 0;font-size:12px;line-height:1.35}
+.tbar{position:fixed;left:10px;right:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:7;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:6px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.tbar[hidden]{display:none}
+.tbar>i{position:absolute;left:0;top:0;bottom:0;width:0;background:#dfe5ff;transition:width .25s linear}
+.tbar>:not(i){position:relative}
+.tbc small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);line-height:1.2}
+#tb-t{display:block;font:400 20px/1.2 "Press Start 2P",monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.tbj{display:flex;gap:6px}
+.tbar button{min-width:44px;height:44px;padding:0 6px;border:2px solid var(--ink);background:#fff;font-weight:700;font-size:14px;color:var(--ink)}
+.tbar.end{background:var(--yel)}
+.tbar.end>i,.tbar.end .tbj,.tbar.end #tb-o{display:none}
+.tbar.end{grid-template-columns:minmax(0,1fr) auto;padding-left:12px}
+.tbar button svg{display:block;margin:auto}
+/* timer a tutto schermo */
+body.tfs-on{overflow:hidden}
+body.tfs-on #toast{z-index:46;bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.tfs{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(26px + env(safe-area-inset-bottom,0px));color:#fff;background:repeating-linear-gradient(0deg,#0000 0 3px,#00000024 3px 5px),repeating-linear-gradient(118deg,#1538d6 0 46px,#1b41e6 46px 92px)}
+.tfs[hidden]{display:none}
+.tfm{align-self:flex-start;width:52px;height:52px;display:grid;place-items:center;padding:0;border:3px solid #0b0b12;background:#fff;color:#0b0b12;box-shadow:4px 4px 0 #0b0b12;cursor:pointer}
+.tfc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
+.tfl{margin:0 0 18px;font:400 14px/1 "Press Start 2P",monospace;color:#ffd000;text-shadow:3px 3px 0 #0b0b12}
+.tft{font:400 min(21vw,15vh,132px)/1 "Press Start 2P",monospace;text-shadow:6px 6px 0 #0b0b12;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:-.12em}
+.tfs.low .tft{color:#ffd000}
+.tfb{width:min(100%,420px);height:30px;margin-top:34px;border:4px solid #0b0b12;background:#fff;box-shadow:5px 5px 0 #0b0b12}
+.tfb i{display:block;height:100%;width:0;background:linear-gradient(#ff6a5a,#ff2a2a 45%,#c90f0f);transition:width .25s linear}
+.tfs.low .tfb i{background:linear-gradient(#ffe46b,#ffd000 45%,#d9a900)}
+.tfn{margin:34px 0 0;font-size:19px;line-height:1.3;max-width:24em}
+.tfn[hidden]{display:none}
+.tfn b{text-wrap:balance}
+.tfn small{display:block;font-size:14px;opacity:.85}
+.tfj{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;width:min(100%,460px);margin:0 auto}
+.tfj button{min-height:60px;border:3px solid #0b0b12;background:#fff;color:#0b0b12;box-shadow:4px 4px 0 #0b0b12;font:700 19px/1 "Chakra Petch",system-ui,sans-serif;cursor:pointer}
+.tfj .tfx{background:#ffd000}
+.tfs button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0b0b12}
+.tfs button:focus-visible{outline:3px solid #ffd000;outline-offset:3px}
+/* fine recupero: FIGHT! */
+.fgt{position:fixed;inset:0;z-index:47;overflow:hidden;display:grid;place-items:center;align-content:center;gap:26px;padding:20px;background:#0b0b12f0;cursor:pointer;color:#fff;text-align:center}
+.fgt[hidden]{display:none}
+.fgr{position:absolute;left:50%;top:46%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(#ff2a2a 0 7deg,#c20d14 7deg 15deg);animation:fgRay 14s linear infinite}
+.fgt::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 3px,#0000002e 3px 5px)}
+.fgt::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:#fff;opacity:0;animation:fgFlash .26s linear .3s}
+.fgt.lite::before{display:none}
+.fgw{position:relative;font:400 min(24vw,170px)/1 Bungee,sans-serif;color:#ffd000;-webkit-text-stroke:.09em #0b0b12;paint-order:stroke fill;text-shadow:.05em .06em 0 #0b0b12,.09em .1em 0 #0b0b12;transform:rotate(-5deg);animation:fgIn .32s cubic-bezier(.5,0,.9,.6) both,fgShake .4s .32s linear,fgPulse .9s .9s steps(2) infinite}
+.fgn{position:relative;margin:0;font-size:19px;font-weight:700;line-height:1.35;text-shadow:2px 2px 0 #0b0b12;animation:fgSub .2s .75s both}
+.fgn span{display:block;text-wrap:balance}
+.fgn small{display:block;margin-top:10px;font-size:15px}
+.fgt.lite{pointer-events:none;background:none;animation:fgOut .3s 1.35s forwards}
+.fgt.lite .fgn{display:none}
+.fgt.lite .fgr{opacity:.88}
+@keyframes fgIn{from{transform:rotate(-14deg) scale(5);opacity:0}60%{opacity:1}to{transform:rotate(-5deg) scale(1)}}
+@keyframes fgShake{0%,100%{translate:0 0}20%{translate:-12px 7px}40%{translate:10px -8px}60%{translate:-7px -4px}80%{translate:5px 4px}}
+@keyframes fgPulse{50%{filter:brightness(1.25) saturate(.6)}}
+@keyframes fgFlash{from{opacity:.85}to{opacity:0}}
+@keyframes fgSub{from{opacity:0}}
+@keyframes fgOut{to{opacity:0}}
+@keyframes fgRay{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.fgr,.fgw,.fgn,.fgt.lite{animation:none}.fgt::before{display:none}}
+:root[data-skin=lilla] .tfs{background:linear-gradient(170deg,#f8f4fe,#e9e0fa);color:var(--ink)}
+:root[data-skin=lilla] .tfm,:root[data-skin=lilla] .tfj button{border:1px solid var(--bd);border-radius:16px;box-shadow:none;color:var(--ink);font-family:inherit}
+:root[data-skin=lilla] .tfj .tfx{background:var(--red);border-color:var(--red);color:#fff}
+:root[data-skin=lilla] .tfl{font:700 17px/1 inherit;font-family:inherit;color:var(--mut);text-shadow:none}
+:root[data-skin=lilla] .tft{font-family:inherit;font-weight:700;font-size:min(34vw,24vh,190px);letter-spacing:-.03em;text-shadow:none;margin:0}
+:root[data-skin=lilla] .tfs.low .tft{color:var(--red)}
+:root[data-skin=lilla] .tfb{height:14px;border:0;border-radius:99px;box-shadow:none;overflow:hidden;background:#fff}
+:root[data-skin=lilla] .tfb i,:root[data-skin=lilla] .tfs.low .tfb i{background:var(--red);border-radius:99px}
+:root[data-skin=lilla] .tfs button:focus-visible{outline-color:var(--blue)}
+:root[data-skin=lilla] .fgr{background:repeating-conic-gradient(#7c5cc4 0 7deg,#6a4bb0 7deg 15deg)}
+:root[data-skin=lilla] body #fgt .fgw{font-family:Bungee,sans-serif!important;font-weight:400;color:#fff;-webkit-text-stroke-color:#2b2340;text-shadow:.05em .06em 0 #2b2340!important}
+:root[data-skin=lilla] .fgn{text-shadow:none}
+
+.tbar.end #tb-t{font-size:13px}
+body.tmr-on{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}
+body.tmr-on #toast{bottom:calc(158px + env(safe-area-inset-bottom,0px))}
+:root[data-skin=lilla] .rst button:not(.btn),:root[data-skin=lilla] .tbar button{border:1px solid var(--bd);border-radius:10px}
+:root[data-skin=lilla] .tbar{border:1px solid var(--bd);border-radius:16px;box-shadow:0 8px 24px #2a1f4a2e}
+:root[data-skin=lilla] .tbar>i{background:var(--soft)}
+:root[data-skin=lilla] #tb-t{font-family:inherit;font-weight:700;font-size:22px}
+:root[data-skin=lilla] .tbar.end{background:var(--red)}
+:root[data-skin=lilla] .tbar.end #tb-t,:root[data-skin=lilla] .tbar.end small{color:#fff}
+:root[data-skin=lilla] .tbar.end #tb-t{font-size:18px}
+.lgh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px}
+.lgh[hidden]{display:none}
+.lgs b{display:block;font-size:20px;line-height:1.15}
+.lgs small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.lgc{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:13px;font-weight:700;white-space:nowrap;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.lgw{position:relative;display:inline-flex}
+#lg-sel{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.lgw:focus-within .lgc{outline:3px solid var(--blue);outline-offset:2px}
+.lgx{margin-top:10px;padding:10px 12px;border:2px dashed var(--red);font-size:14px;line-height:1.4}
+.lgx .row{margin-top:8px}
+#lg-when{margin-top:14px}
+:root[data-skin=lilla] .lgc{border:1px solid var(--bd);border-radius:10px;background:var(--panel)}
+:root[data-skin=lilla] .lgx{border:1px solid var(--red);border-radius:12px}
+.ex{padding:14px 0 4px;border-top:2px dashed var(--line);margin-top:12px}
+.exn{margin:0;font-weight:700}
+.exn small{display:block;font-weight:500;color:var(--mut);font-size:13px}
+.exr{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:8px}
+.exr .fld{margin:0;flex:1 1 7em}
+.exr .lbl{font-size:13px;font-weight:700;color:var(--mut)}
+.rir{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:6px}
+.rir .tog{padding:6px 0;font:400 13px/1 "Press Start 2P",monospace}
+#lg-msg{font-weight:700;margin:12px 0 0}
+#lg-car{margin:12px 0 4px}
+#lg-car .cdt{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+#lg-car .cd2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+#lg-car .seg button{font:700 15px/1.15 inherit;font-family:inherit;padding:6px 4px;white-space:normal}
+.cdm{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:12px;font-weight:700}
+.cdm .stp{flex:0 0 auto;margin:0}
+#lg-car .cde{margin-top:12px}
+.cdv{margin:14px 0 0;padding:10px 12px;border:3px solid var(--ink);background:var(--yel);color:#0b0b12}
+.cdh{margin:16px 0 0;font-size:16px}
+:root[data-skin=lilla] .cdv{border:0;border-radius:12px;background:var(--soft);color:var(--ink)}
+</style>
+<section id="v-registra" class="view" hidden>
+  <div class="panel">
+    <h2>Registra una seduta</h2>
+    <span id="combo" aria-live="polite" hidden>COMBO ×<b>0</b><small id="combo-xp"></small></span>
+    <div id="lg-head" class="lgh"><div class="lgs"><b id="lg-name"></b><small id="lg-sub"></small></div><span class="lgw"><span class="lgc" aria-hidden="true">Cambia ▾</span><select id="lg-sel" aria-label="Cambia la seduta da registrare"></select></span></div>
+    <div id="lg-rest" class="rst"><span id="rest-l">Recupero tra le serie</span><button data-a="rest" data-d="-1" aria-label="15 secondi in meno">−</button><output id="rest-v" aria-labelledby="rest-l">2:00</output><button data-a="rest" data-d="1" aria-label="15 secondi in più">+</button><button class="btn sm" data-a="tm-go">Avvia</button></div>
+    <p id="rest-h" class="rsh mut">Parte da solo con ✓, tranne dopo l'ultima serie di un esercizio. Compare anche tra le notifiche; mentre corre, la musica di altre app si ferma.</p>
+    <div id="lg-conf" class="lgx" role="alert" hidden></div>
+    <p id="lg-cal" class="mut"></p>
+    <div id="lg-none" hidden><button class="btn pri" data-a="go-plan">Crea la tua scheda</button></div>
+    <div id="lg-live"></div>
+    <div id="lg-car" hidden></div>
+    <div id="lg-ex"></div>
+    <details id="lg-prog" class="xpd"><summary>Come calcolo il prossimo obiettivo</summary><ul>
+      <li>Doppia progressione sulla prima serie: finché non arrivi in cima all'intervallo di ripetizioni tieni il carico e aggiungi una ripetizione; quando ci arrivi alzi il carico e riparti dal basso. Ripetizioni e RIR contano insieme: 8 a RIR 1 valgono come 9 a cedimento.</li>
+      <li>Aumento: 2,5% del carico, 5% se hai superato l'intervallo di 3 ripetizioni o più; nelle prime 4 sedute di un esercizio nuovo o ripreso dopo almeno 3 mesi 5% (7,5% oltre le 3 ripetizioni) e niente avviso di stallo, perché all'inizio la forza sale soprattutto imparando il gesto (anche in chi si allena già, in 4 sedute il massimale è salito del 2–5%: <a href="https://www.scielo.br/j/rbme/a/w3KnY8pk9fQxy7qV5L39jfP/abstract/?lang=en">Ritti-Dias e colleghi</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/27875635/">Dankel e colleghi 2017</a>); almeno 2,5 kg sui multiarticolari pesanti e 1 kg sugli altri. Se il peso suggerito non c'è, usa il più vicino. L'indicazione classica è un aumento del 2–10% quando fai 1–2 ripetizioni oltre l'obiettivo (<a href="https://pubmed.ncbi.nlm.nih.gov/19204579/">ACSM 2009</a>).</li>
+      <li>Aggiungere ripetizioni a parità di carico funziona quanto aggiungere peso per la crescita muscolare, con un piccolo vantaggio del carico sulla forza (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9528903">Plotkin e colleghi 2022</a>).</li>
+      <li>Regolare il carico col RIR dà risultati simili ai programmi a percentuale fissa del massimale (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8762534">Hickmott e colleghi 2022</a>).</li>
+      <li>Se l'ultima volta sei finito sotto l'intervallo, ti suggerisco circa il 5% in meno.</li>
+      <li>Fermo da 3 sedute: il massimale stimato della serie migliore non sale. Opzioni: una serie in più, un altro intervallo di ripetizioni, o un drop set sull'ultima serie, che fa crescere quanto le serie normali in meno tempo (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10390395/">Sødal e colleghi 2023</a>).</li>
+    </ul></details>
+    <p id="lg-quick" class="mut">Spunta ✓ ogni serie mentre ti alleni: i dati restano salvati anche se chiudi l'app. Se non ne spunti nessuna, conto tutte quelle in elenco.</p>
+    <div class="fld" id="lg-when"><label for="lg-time">Quando</label><input id="lg-time" type="datetime-local"></div>
+    <button class="btn pri" data-a="lg-save">Salva la seduta</button>
+    <p id="lg-msg" role="status"></p>
+  </div>
+</section>
+
+<style>
+.ses{border:3px solid var(--ink);padding:0 12px 12px;margin-top:14px;background:#f6f7ff}
+.ses summary{padding:12px 0 0;font-weight:700;cursor:pointer}
+.ses summary small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
+.exe{border-top:2px dashed var(--line);padding:10px 0 4px;margin-top:12px}
+.mh,.mur{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:6px;margin-top:6px}
+.mh{font-size:13px;font-weight:700;color:var(--mut);margin-top:10px}
+.mur select,.mur input{padding:6px}
+.x{border:3px solid var(--ink);background:#fff;min-height:44px;font-weight:700}
+.nar{flex:0 0 6.5em;margin:0}
+#pl-dirty{font:700 13px/1.2 "Chakra Petch",sans-serif;color:var(--mut)}
+#pl-dirty.on{color:#c40f1e}
+#pl-msg{font-weight:700}
+.view>.panel:first-child{margin-top:20px}
+.newb{border:3px solid var(--ink);background:var(--yel);padding:10px 12px 12px;margin-top:12px}
+.newb p{margin:0 0 8px}
+.sv{margin-top:18px}
+.sv:first-of-type{margin-top:8px}
+.svh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding-bottom:8px;border-bottom:4px solid var(--ink)}
+.sn{font:400 13px/1 "Press Start 2P",monospace;background:var(--yel);border:3px solid var(--ink);padding:7px 6px}
+.svh h3{margin:0;font:400 18px/1.15 Bungee,sans-serif}
+.ss{font-size:13px;font-weight:700;color:var(--mut);text-align:right}
+.sv ol{list-style:none;margin:0;padding:0}
+.sv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.sv li:last-child{border-bottom:0}
+.en{font-weight:700;line-height:1.3}
+.en em{font-style:normal;font-size:13px;font-weight:700;color:#fff;background:var(--red);padding:1px 6px;margin-left:8px;white-space:nowrap}
+.es{font:400 13px/1.6 "Press Start 2P",monospace;text-align:right}
+.sv li small{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.edit{padding:0}
+.edit>summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer;list-style:none}
+.edit>summary::-webkit-details-marker{display:none}
+.edit>summary span{font:400 20px/1.1 Bungee,sans-serif}
+.edit>summary::after{content:"+";margin-left:auto;font:400 16px/1 "Press Start 2P",monospace;border:3px solid var(--ink);background:var(--yel);padding:6px 7px}
+.edit[open]>summary{border-bottom:4px solid var(--ink)}
+.edit[open]>summary::after{content:"−"}
+.edit .in{padding:4px 16px 16px}
+.edit h3{margin:24px 0 0;font:400 18px/1.15 Bungee,sans-serif;padding-top:16px;border-top:4px solid var(--ink)}
+</style>
+<section id="v-scheda" class="view" hidden>
+  <div class="panel">
+    <h2>La tua scheda</h2>
+    <p class="mut">Le sedute vanno in coda, in quest'ordine. Sotto ogni esercizio i muscoli che lavora: prima i principali, poi quelli che aiutano.</p>
+    <div id="pl-reps" class="newb" hidden><p><b>Ripetizioni della tua scheda.</b> <span id="pl-reps-n"></span></p><button class="btn sm" data-a="add-reps">Aggiungi le ripetizioni alla mia scheda</button></div>
+    <div id="pl-new" class="newb" hidden><p><b>Nuovo muscolo: grande adduttore.</b> La tua scheda salvata non lo conta ancora.</p><button class="btn sm" data-a="add-mag">Aggiungilo a squat, stacchi e HIIT</button></div>
+    <div id="pl-view"></div>
+  </div>
+  <details class="panel edit" id="pl-edit">
+    <summary><span>Modifica la scheda</span><small id="pl-dirty">Tutto salvato</small></summary>
+    <div class="in">
+      <p class="mut">Per ogni esercizio: quali muscoli lavorano, con che quota (1 principale, 0,5 indiretto) e con che fattore di allungamento (1, 1,15 muscolo allungato, 1,3 biarticolare allungato).</p>
+      <div id="pl-cyc" class="fld"></div>
+      <div id="pl-list"></div>
+      <div class="row"><button class="btn" data-a="ses-add">+ seduta</button></div>
+      <div id="pl-hiit"></div>
+      <button class="btn pri" data-a="plan-save">Salva la scheda</button>
+      <div class="row"><button class="btn sm" data-a="plan-undo">Annulla le modifiche</button><button class="btn sm warn" data-a="plan-reset" data-confirm>Ricomincia da zero</button></div>
+      <p id="pl-msg" role="status"></p>
+      <h3>Importa o esporta</h3>
+      <p class="mut">Copia la scheda come testo per salvarla o passarla a qualcuno, oppure incolla qui una scheda e caricala.</p>
+      <div class="fld"><label for="pl-json">Scheda in formato testo</label><textarea id="pl-json" spellcheck="false"></textarea></div>
+      <div class="row"><button class="btn sm" data-a="plan-copy">Copia la scheda</button><button class="btn sm" data-a="plan-import">Carica dal testo</button></div>
+    </div>
+  </details>
+</section>
+
+<style>
+.edit .in a{color:var(--blue);font-weight:700}
+</style>
+
+<style>
+.kr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:10px;align-items:center;padding:6px 0}
+.kr b{font:400 13px/1 "Press Start 2P",monospace;text-align:right}
+.kr{grid-template-columns:minmax(0,1fr) 4.4em 46px 46px!important;gap:8px!important}
+.kr span small{display:block;font-size:12px;color:var(--mut);font-weight:500}
+.kr .btn.sm{min-height:44px;padding:0;font-size:20px;font-weight:800}
+.bar.kbar{background:#e3e7ff}
+.kbar i{--c:var(--blue);-webkit-mask:none;mask:none}
+.wkn{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:8px}
+.wkb{width:44px;min-height:44px;padding:0;font-size:24px;font-weight:800;line-height:1}
+.wkb:disabled{opacity:.3;box-shadow:none}
+.wkl{text-align:center;min-width:0}
+.wkl b{display:block;font-size:17px;line-height:1.2}
+.wkl small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.wks{margin:8px 0 4px;font-size:13px;color:var(--mut);text-align:center}
+.wk0{display:block;margin:4px auto 6px}
+.wd{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:2px dashed var(--line)}
+.wdd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:48px;border:3px solid var(--ink);background:#fff}
+.wdd small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);line-height:1}
+.wdd b{font:400 17px/1 Bungee,"Chakra Petch",sans-serif}
+.wd.now .wdd{background:var(--yel)}
+.wd.now .wdd small{color:var(--ink)}
+.wd.fut .wdd{border-color:var(--line);background:transparent}
+.wd.fut .wdd b{color:var(--mut)}
+.wds{display:grid;gap:6px;min-width:0;justify-items:start}
+.wds>*{justify-self:stretch}
+.wds>.cyp,.wds>.wdn{justify-self:start}
+.wd.cy{position:relative;--cy:var(--blue)}
+.wd.cy1{--cy:var(--red)}
+.wd.cy::before{content:"";position:absolute;left:-9px;top:0;bottom:0;width:4px;background:var(--cy)}
+.wd.cy.cs::before{top:8px}
+.wd.cy.ce::before{bottom:8px}
+.wd.cy.fut::before{opacity:.45}
+.cyp{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;color:#fff;background:var(--cy)}
+.cyx{margin:0 0 6px;font-size:13px;font-weight:700;text-align:center;color:var(--ink)}
+:root[data-skin=lilla] .wd.cy1{--cy:#b9a3e6}
+:root[data-skin=lilla] .wd.cy::before{border-radius:4px}
+:root[data-skin=lilla] .cyp{border-radius:6px}
+:root[data-skin=lilla] .wd.cy1 .cyp{color:var(--ink)}
+.wdn{font-size:13px;color:var(--mut)}
+.ws{border:3px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink)}
+.ws.hi{background:#fff4c2}
+.ws>summary{list-style:none;cursor:pointer;min-height:44px;padding:6px 10px;display:flex;flex-direction:column;justify-content:center}
+.ws>summary::-webkit-details-marker{display:none}
+.ws>summary b{font-size:15px;line-height:1.2}
+.ws>summary small{font-size:12px;color:var(--mut);margin-top:2px}
+.wsx{padding:0 10px 10px;font-size:13px}
+.wsx p{margin:6px 0 0;color:var(--mut)}
+.wsx .er{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:5px 0;border-top:1px solid var(--line)}
+.wsx .er span{color:var(--mut);text-align:right}
+.wsx .btn{margin-top:10px}
+:root[data-skin=lilla] .wd{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .wdd{border:1px solid var(--bd);border-radius:12px}
+:root[data-skin=lilla] .wdd b{font-family:inherit;font-weight:700;font-size:18px}
+:root[data-skin=lilla] .wd.now .wdd{background:var(--red);border-color:var(--red)}
+:root[data-skin=lilla] .wd.now .wdd b,:root[data-skin=lilla] .wd.now .wdd small{color:#fff}
+:root[data-skin=lilla] .wd.fut .wdd{border-color:var(--line)}
+:root[data-skin=lilla] .ws{border:1px solid var(--bd);border-radius:12px;box-shadow:none;background:var(--soft)}
+:root[data-skin=lilla] .ws.hi{background:#fdf1dc}
+.hl{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-top:2px dashed var(--line)}
+.hl p{margin:0}
+.hl small{color:var(--mut);font-size:13px}
+.how p,.how li{font-size:15px}
+.how summary{font:400 18px/1.2 Bungee,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.how a{color:var(--blue);font-weight:700}
+</style>
+<section id="v-lottatore" class="view" hidden>
+  <div class="panel" id="pg-p">
+    <div class="gh"><h2>Il tuo lottatore</h2><span id="pg-lv" class="lvb"></span></div>
+    <div id="pg-ar" class="pgar"><canvas id="pg-c" data-a="pg-tap" role="img"></canvas><button class="pgtn" data-a="pg-turn">Gira</button><button id="pg-pv" class="pgpv" data-a="pg-back" aria-label="Chiudi l'anteprima e torna al tuo lottatore" hidden>Anteprima ✕</button></div>
+    <p class="pgn"><b id="pg-n"></b><small id="pg-m"></small></p>
+    <button id="pg-ev" class="btn pri evob" data-a="pg-evo" hidden>Evolvi</button>
+    <div id="pg-nx"></div>
+  </div>
+  <div class="panel" id="ar-pn">
+    <h2>Arena</h2>
+    <div id="ar-n"></div>
+    <div id="ar-r">
+    <h3 class="cdh">I tuoi stili</h3>
+    <ul id="ar-s" class="ars"></ul>
+    <details class="xpd"><summary>Tutti gli avversari</summary><ol id="ar-l" class="arl"></ol></details>
+    <details class="xpd"><summary>Come si combatte</summary><ul>
+      <li>A ogni turno vedi cosa sta per fare l'avversario e scegli stile e mossa. Colpisci tu per primo.</li>
+      <li><b>Primate</b> batte Felino, <b>Felino</b> batte Canino, <b>Canino</b> batte Primate: 25% di danni in più. Al contrario, 20% in meno. Conta anche quando li subisci: il tuo stile è quello dell'ultima mossa.</li>
+      <li>La potenza di ogni stile viene dalla sua caratteristica: Forza, Resistenza, Disciplina. Base usa la media. La vita viene dalla massa, l'energia da Recupero.</li>
+      <li>Il primo stile si sblocca quando una caratteristica tocca 20, il secondo quando un'altra tocca 35, il terzo quando l'ultima tocca 50. Poi restano.</li>
+      <li>La guardia riduce i danni del 60% e ridà energia, ma la Presa la rompe.</li>
+    </ul></details>
+    </div>
+    <div id="ar-p" class="arp" hidden></div>
+  </div>
+  <div class="panel" id="pg-evp" hidden>
+    <h2>Prova le taglie</h2>
+    <div id="pg-lab" hidden></div>
+  </div>
+  <div class="panel" id="pg-ob">
+    <h2>Evoluzione</h2>
+    <div id="pg-obl"></div>
+  </div>
+  <div class="panel">
+    <h2>Caratteristiche</h2>
+    <div id="pg-st"></div>
+    <details class="xpd"><summary>Corpo, zona per zona</summary><div id="pg-z"></div></details>
+    <details class="xpd"><summary>Come cresce</summary><ul>
+      <li><b>Massa</b>: ogni zona va da 1 a 100 e il disegno cambia taglia a 20, 50 e 80. Contano le serie: dirette 1, di aiuto 0,5; RIR 0 vale 1, RIR 1 vale 0,9, RIR 2 vale 0,8; se il muscolo non è recuperato valgono meno, fino a metà. Più serie fai in una settimana, meno rende ognuna.</li>
+      <li>La massa di una zona è la media dei suoi muscoli: per le braccia bicipiti e tricipiti, per le spalle i tre deltoidi, per le cosce quadricipiti, femorali e glutei, per la schiena dorsali e centroschiena.</li>
+      <li>Dalla taglia 1 alla 2 soprattutto si definisce, dalla 3 in poi si vede la massa.</li>
+      <li>Dal livello 10 lo sfondo segue ciò che hai allenato di più negli ultimi 60 giorni.</li>
+      <li>Dopo 4 settimane senza allenare un muscolo la massa cala piano, al massimo di una taglia, e quando riprendi torna tre volte più in fretta. Quando sei stanco lo è anche il tuo lottatore, e si riprende con il riposo.</li>
+      <li id="pg-how"></li>
+      <li id="pg-how2"></li>
+      <li id="pg-how3"></li><li id="pg-how4"></li>
+    </ul></details>
+  </div>
+  <details class="panel" id="pg-lk"><summary><h2>Aspetto</h2></summary><div id="pg-lkb"></div></details>
+</section>
+<section id="v-storico" class="view" hidden>
+  <div class="panel" id="wk-p">
+    <h2>Sedute registrate</h2>
+    <div id="wk"></div>
+  </div>
+  <div class="panel" id="xp-p">
+    <div class="gh"><h2>Esperienza</h2><span id="xp-lv" class="lvb"></span></div>
+    <div class="xpbar" id="xp-bar" role="img"><i id="xp-bi"></i><span id="xp-bt" class="xbt" aria-hidden="true"></span></div>
+    <details class="xpd"><summary>Come si guadagna</summary>
+    <p id="xp-next" class="mut"></p>
+    <div id="xp-parts"></div>
+    <p class="ah">Regole</p><ul>
+      <li>Ogni serie: 10 XP a RIR 0, 7 a RIR 1, 5 a RIR 2.</li>
+      <li>Serie oltre quelle previste in scheda: metà.</li>
+      <li>Seduta fatta con i muscoli principali sotto il 75%: metà XP delle serie.</li>
+      <li>Hai fatto la seduta che l'app consigliava: +15.</li>
+      <li>Cardio: fino a +60 a sessione, in base a minuti e intensità; fino a +100 quando completi il cardio del ciclo.</li>
+      <li>Nuovo record: +50; +25 nelle prime 4 sedute di un esercizio nuovo o ripreso dopo almeno 3 mesi, perché lì la forza sale soprattutto imparando il gesto.</li>
+      <li>Medaglie: da 50 a 300, scritte su ognuna.</li>
+      <li>Controllo di Oggi salvato: +10 al giorno, +10 se hai dormito almeno 7 ore.</li>
+      <li>Giorno senza allenamento, col controllo salvato: +20, oppure +40 se l'app consigliava riposo. Conta a giornata finita.</li>
+      <li>Costanza: +50 ogni 7 giorni di fila col controllo salvato.</li>
+      <li>Ciclo al 100%, tutte le sedute e il cardio previsti (parte con la seduta 1 e dura i giorni impostati nella scheda): +150.</li>
+      <li>Livelli senza tetto: dal livello L al successivo servono 200 + 100 × (L − 1) XP.</li>
+    </ul></details>
+  </div>
+  <div class="panel" id="md-p">
+    <div class="gh"><h2>Medaglie</h2><span id="md-n"></span></div>
+    <div id="md-next"></div>
+    <details class="xpd"><summary>Tutte le medaglie</summary><div id="medals" class="medals"></div></details>
+  </div>
+  <div class="panel">
+    <h2>Hall of fame</h2>
+    <p class="mut">Il tuo miglior set per esercizio, misurato col massimale stimato da kg, ripetizioni e RIR.</p>
+    <div id="hof"></div>
+  </div>
+  <div class="panel" id="ana-p" hidden>
+    <h2>Analisi</h2>
+    <p class="mut">Descrive i tuoi dati e non cambia i calcoli del recupero. Una tendenza compare solo quando una situazione si è ripetuta più di 6 volte.</p>
+    <div id="ana"></div>
+    <details class="xpd"><summary>Come legge i dati</summary><ul>
+      <li>Ogni esercizio si confronta con la media delle sue 3 sedute precedenti, usando il massimale stimato del set migliore (kg, ripetizioni e RIR).</li>
+      <li>Calo: almeno il 5% sotto quella media, oppure 2 ripetizioni in meno allo stesso carico della volta prima. Sotto queste soglie è variabilità normale: in uno studio sulla panca le ripetizioni a cedimento cambiavano del 4,8% da un giorno all'altro e serviva una differenza di circa 2 ripetizioni per parlare di un cambiamento reale (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7739404/">studio</a>); il massimale misurato due volte varia in media del 4,2% (<a href="https://pubmed.ncbi.nlm.nih.gov/32681399/">Grgic e colleghi 2020</a>).</li>
+      <li>Una seduta è in calo se almeno metà dei suoi esercizi confrontabili è calata.</li>
+      <li>Andamento di un esercizio: una retta sulle ultime 10 sedute, a partire da 7. È in crescita o in calo solo se la pendenza resta dello stesso segno anche tenendo conto di quanto le sedute si discostano dalla retta (intervallo al 95%); altrimenti è stabile.</li>
+      <li>Situazioni come sonno, prontezza od orario: il rendimento si confronta solo quando sia le sedute in quella situazione sia le altre sono più di 6. È una tendenza se la differenza supera il doppio del suo margine di errore.</li>
+      <li>Restano fuori dai confronti le prime 4 sedute di un esercizio nuovo o ripreso dopo almeno 3 mesi e i dati da ricontrollare.</li>
+      <li>Dati da ricontrollare: massimale stimato più alto del 15% rispetto alla media delle 3 sedute precedenti (30% per un esercizio che stai ancora imparando) o più basso del 30%.</li>
+      <li>Recupero e prontezza sono quelli che l'app mostrava quando hai salvato la seduta. Per le sedute salvate prima di questa versione il recupero viene ricalcolato e la prontezza manca. Il sonno è quello del controllo di quel giorno; per le sedute tra mezzanotte e le 5, del giorno prima.</li>
+      <li>Serie a settimana: ultime 4 settimane. Una serie conta 1 per i muscoli principali e la sua quota, per esempio 0,5, per i secondari.</li>
+    </ul></details>
+  </div>
+  <div class="panel" id="app-p">
+    <h2 id="app-h">I tuoi dati</h2>
+    <div id="app-b"></div>
+  </div>
+  <div class="panel">
+    <h2>Tema</h2>
+    <p class="mut">Cambia solo l'aspetto: dati e calcoli restano uguali.</p>
+    <div class="skins" role="group" aria-label="Tema dell'app">
+      <button class="skin" data-a="skin" data-s="arcade" aria-pressed="true"><span class="sw sw-arcade" aria-hidden="true"><i></i><i></i><i></i></span>Arcade<small>Picchiaduro anni '90</small></button>
+      <button class="skin" data-a="skin" data-s="lilla" aria-pressed="false"><span class="sw sw-lilla" aria-hidden="true"><i></i><i></i><i></i></span>Lilla<small>Semplice e chiaro</small></button>
+    </div>
+    <div class="mrow"><span>Animazioni<small>Sfondo e home. Si fermano da sole se sul telefono è attivo "Riduci movimento".</small></span><button id="motion" class="tog" data-a="motion" aria-pressed="true">Sì</button></div>
+    <div class="mrow"><span>Suoni 8-bit<small>Anche la vibrazione, dove il telefono la permette.</small></span><button id="sfx" class="tog" data-a="sfx" aria-pressed="true">Sì</button></div>
+  </div>
+  <div class="panel" id="k-p">
+    <h2>Coefficienti personali</h2>
+    <p id="k-sum" class="mdn"></p>
+    <details class="xpd"><summary>Vedi e modifica</summary>
+    <p class="mut">k moltiplica le ore di recupero di ogni muscolo e parte dai valori degli studi. Sale da solo di 0,05 se segni DOMS 3 o più quando il muscolo è già al 100% e sono passate almeno 72 ore; scende di 0,02 verso il valore degli studi se in quel momento segni 1 o 2. Con + e − lo correggi tu: + allunga il recupero, − lo accorcia.</p>
+    <div id="k-list" style="margin-top:10px"></div>
+    <div class="row"><button class="btn sm warn" data-a="k-reset" data-confirm>Riporta k ai valori iniziali</button></div>
+    </details>
+  </div>
+  <div class="panel how">
+    <p class="disc"><b>Sono stime, non un parere medico.</b> Sendō fa calcoli generali basati su studi e su quello che scrivi tu. Se hai dolore, un infortunio o un problema di salute, chiedi a un medico o a un fisioterapista.</p>
+    <details>
+      <summary>Come fa i conti</summary>
+      <p><b>Carico</b> di un muscolo in una seduta = somma di serie × quota × vicinanza al cedimento (RIR 0, cioè cedimento: 1; RIR 1: 0,9; RIR 2: 0,7, perché a RIR 3 il giorno dopo il muscolo è già recuperato e chi dichiara RIR 2 spesso ha in realtà una ripetizione in più; sedute vecchie senza RIR: sì 1, no 0,7) × allungamento (1 / 1,15 / 1,3) × novità (per gli esercizi segnati come nuovi: 1,3 la prima volta, 1,15 la seconda, poi 1; un esercizio ripreso dopo almeno 3 mesi vale 1,15 la prima volta, dopo almeno 9 mesi torna nuovo del tutto, 1,3 e poi 1,15, perché con la pausa si perdono tecnica e protezione dal danno, che negli studi dura da qualche settimana a 9–12 mesi a seconda di quanto è stata intensa la prima seduta) × stress della settimana (con almeno 3 controlli salvati negli ultimi 7 giorni, la media dello stress da 1 a 3 allunga le ore del 10% per ogni punto sopra 1: media 2 +10%, media 3 +20%; negli studi lo stress cronico peggiora il recupero di forza ed energia nei 4 giorni dopo la seduta) × ripetizioni per serie (6 o meno: 0,9; da 7 a 12: 1; 13 o più: 1,1; se non le segni conta il minimo dell'intervallo in scheda; per gli esercizi a tempo 1), perché a parità di cedimento le serie lunghe lasciano più fatica × multiarticolare pesante (1,15, solo per i muscoli principali dell'esercizio: sui muscoli di supporto gli studi non trovano più fatica che con gli esercizi monoarticolari).</p>
+      <p><b>Ore di recupero</b> = k × (24 + 6 × carico), con il termine tra parentesi al massimo a 96. Sotto una serie piena anche le 24 ore di base scendono in proporzione (mezza serie indiretta: 15 ore). Se rialleni un muscolo prima che abbia recuperato, ogni seduta tiene il suo conteggio e vale quello che finisce più tardi: la fatica rimasta non si somma, perché negli studi le sedute ravvicinate non hanno aumentato il danno né rallentato il recupero.</p>
+      <p><b>Recupero</b> (la barra) = stima della forza recuperata: sale in fretta all'inizio e piano alla fine, perché negli studi a metà del tempo manca in media circa una ripetizione su dieci (a metà del tempo la barra segna 83%, ai tre quarti 94%). Il tempo che serve è quello della seduta più pesante ancora in recupero. I colori seguono il tempo, non la percentuale: dal rosso si passa gradualmente all'arancione ai tre quarti del tempo (barra a 94%) e al verde quando il tempo è finito; sono queste le soglie che decidono i consigli. DOMS da 1 a 5 (1 niente; 2 solo se premi o allunghi il muscolo; 3 nei movimenti normali; 4 limita i movimenti; 5 forte anche da fermo): 1 e 2 non cambiano nulla, 3 toglie 10 punti, 4 ne toglie 20 e tiene il muscolo al massimo all'84%, 5 ne toglie 30 e lo tiene al massimo al 74%. Vale solo per quel giorno: allenare un muscolo indolenzito non aumenta il danno, ma il dolore riduce le ripetizioni che riesci a fare.</p>
+      <p><b>Prontezza generale</b> parte da 100: con 6 ore di sonno o meno nelle ultime 24 ore, pisolino compreso (la soglia usata negli studi), meno 4 e meno 0,4 per ogni ora da sveglio; se anche le 24 ore prima avevi dormito 6 ore o meno, altri 4. Le ore da sveglio si contano dall'ora in cui hai segnato di esserti svegliato e non si azzerano a mezzanotte: ripartono solo quando salvi il controllo dopo aver dormito. Oltre le 16 ore da sveglio la prontezza cala anche se avevi dormito abbastanza, sempre più in fretta, fino ad arrivare a 24 ore allo stesso valore di una notte in bianco (meno 4, meno 0,4 per ogni ora); stress del giorno: Normale 0, Stressato −3, Al limite −6 (per la fatica mentale gli studi non trovano effetti sulla forza massima, ma lo sforzo viene percepito più alto). <b>Fatica da allenamento</b>: ogni seduta toglie 1,7 punti per ogni unità di dose (carico di ogni muscolo × la sua massa: 1 per dorsali, quadricipiti, glutei e femorali; 0,7 per centroschiena, petto, grande adduttore e lombari; 0,35 per gli altri), un HIIT conta 15. La penalità si dimezza ogni 12 ore, quindi a 24 ore ne resta un quarto e a 48 quasi niente; più sedute si sommano, al massimo 40. Esempio: Solo dorso tutto a cedimento toglie circa 31 punti appena finito, 15 dopo 12 ore, 8 dopo 24. I multiarticolari pesanti aggiungono una piccola quota nervosa: il 15% della loro fatica, che si dimezza ogni 24 ore invece che ogni 12, perché negli studi il comando nervoso ai muscoli è rimasto ridotto fino a 48 ore dopo squat pesanti (circa −2 punti subito e −1 dopo 24 ore per trazioni, rematori o stacco rumeno a cedimento). Quando è questa fatica a tenerti sotto 85, il riquadro dice tra quante ore ci torni. Le sedute in lista prendono il colore peggiore tra i loro muscoli e la prontezza generale: con prontezza tra 75 e 84 una seduta coi muscoli pronti è arancione. Da 85 seduta normale, tra 75 e 84 una serie in meno per esercizio, sotto 75 seduta leggera o riposo.</p>
+      <p><b>HIIT</b>: guarda i muscoli che carica (polpacci, quadricipiti, femorali, glutei) e la prontezza generale. Gambe sotto 75% o prontezza sotto 75: non oggi. Gambe tra 75% e 99% o prontezza tra 75 e 84: versione ridotta. Pesi finiti da meno di 3 ore: aspetta. Prima di consigliarlo simula l'HIIT e dice fra quante ore tornerebbe pronta la prossima seduta di gambe. Vale anche per il cardio breve intenso.</p>
+      <p><b>LISS e cardio breve</b> a ritmo facile affaticano meno le gambe: il muscolo non riparte da zero ma scende in proporzione al carico, e sotto un quarto di serie equivalente non conta. La stima dipende da minuti e attrezzo, più alta per la corsa, più bassa per bici e camminata. Per questo si possono fare anche nei giorni di riposo. Nei giorni di gambe meglio dopo i pesi: il cardio fatto prima abbassa per un po' la forza (<a href="https://pubmed.ncbi.nlm.nih.gov/34878640/">Markov e colleghi 2022</a>).</p>
+      <p><b>k personale</b>: parte dai valori degli studi. Per ogni seduta che allena un muscolo come principale, se nei giorni dopo segni DOMS 3 o più quando il muscolo è già al 100% e sono passate almeno 72 ore (oltre il picco normale dei DOMS), k sale di 0,05; se in quel momento segni 1 o 2 (o salvi il controllo senza segnarli), scende di 0,02 verso il valore degli studi, mai sotto. Conta il valore più alto segnato in quell'episodio; nello stesso giorno vale l'ultima scelta. Non conta la seduta in cui hai fatto un esercizio nuovo per quel muscolo. Dai DOMS k sale al massimo di 0,3; a mano lo sposti di 0,1 alla volta (fino a ±0,4); in totale resta tra 0,6 e 1,6. Le ripetizioni non cambiano più k: da un giorno all'altro variano più del calo che dovrebbero misurare.</p>
+      <p>Studi su cui poggiano i numeri:</p>
+      <ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/30663816/">Chen e colleghi 2019, danno muscolare in nove muscoli</a></li>
+        <li><a href="https://www.springermedizin.de/time-course-of-recovery-following-resistance-training-leading-or/15095268">Morán-Navarro e colleghi 2017, recupero con e senza cedimento</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/8112265/">Reilly e Piercy 1994, 3 notti da 3 ore: calano i sollevamenti submassimali dalla seconda notte</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/36690376/">Meta-analisi sui pisolini: 30–60 minuti migliorano prestazione e stanchezza</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/12453160/">Nosaka e colleghi 2002, i DOMS non misurano l'entità del danno</a></li>
+        <li><a href="https://doi.org/10.1519/JSC.0000000000000899">Soares e colleghi 2015, flessori del gomito: più fatica dopo il curl che dopo il multiarticolare</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/30036284/">Pareja-Blanco e colleghi 2020, serie a cedimento con molte ripetizioni: più fatica fino a 48 ore</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/28447186/">Bartolomei e colleghi 2017, 8×10 contro 8×3: più calo e più danno</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/11528337/">Nosaka e colleghi 2001, la protezione dal danno dura almeno 6 mesi e sparisce tra 9 e 12</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/21611825/">Chen e colleghi 2012, dopo sedute leggere la protezione dura 2 settimane</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/12665973/">Chen 2003, una seconda seduta a 3 giorni non aggiunge danno</a></li>
+        <li><a href="https://periodicos.ufsc.br/index.php/rbcdh/article/view/85848">Lopes e colleghi 2023, 24 o 72 ore tra le sedute: risposte simili</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/11834116/">Nosaka e Newton 2002, allenarsi con muscoli danneggiati non aumenta il danno</a></li>
+        <li><a href="https://doi.org/10.1007/s00421-020-04425-2">Smith e colleghi 2020, il dolore muscolare accorcia il tempo a cedimento</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7739404/">Ripetizioni a cedimento in panca: quanto variano da un giorno all'altro</a></li>
+        <li><a href="https://nrl.northumbria.ac.uk/id/eprint/35205">Thomas e colleghi 2018, fatica dopo squat pesanti: fino a 72 ore, non soprattutto nel sistema nervoso centrale</a></li>
+        <li><a href="https://www.frontiersin.org/articles/10.3389/fphys.2022.911009/full">Deely e colleghi 2022, energia percepita tornata in 24 ore, stanchezza in 48</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9908800">Refalo e colleghi 2023, fatica a cedimento, RIR 1 e RIR 3</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/34542869/">Halperin e colleghi 2022, precisione nello stimare il RIR</a></li>
+        <li><a href="https://digitalcommons.wku.edu/ijes/vol8/iss1/10">Korak e colleghi, recupero per esercizio</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/">Craven e colleghi 2022, sonno e prestazione</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/12683469/">Van Dongen e colleghi 2003, il costo delle ore da sveglio oltre le 16</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/24343323/">Stults-Kolehmainen e colleghi 2014, lo stress cronico peggiora il recupero nelle 96 ore</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/18545186/">Bartholomew e colleghi 2008, con molto stress si guadagna meno forza in 12 settimane</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/28044281/">Van Cutsem e colleghi 2017, la fatica mentale non tocca la forza massima</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/31230110/">Kubo e colleghi 2019, squat e grande adduttore</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/33009197/">Maeo e colleghi 2021, femorali a muscolo allungato</a></li>
+        <li><a href="https://link.springer.com/article/10.1007/s40279-021-01587-7">Schumann e colleghi 2022, cardio e pesi nello stesso giorno</a></li>
+        <li><a href="https://link.springer.com/article/10.1007/s40279-018-1015-0">Stutz e colleghi 2019, allenamento serale e sonno</a></li>
+      </ul>
+      <p class="mut">Gli altri coefficienti sono ipotesi di partenza: la taratura serve proprio a correggerli.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);border-top:4px solid var(--yel);padding:8px max(8px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px))}
+.tabs .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.tabs button{min-height:50px;padding:0;border:2px solid #ffffff40;background:transparent;color:#fff;font:700 13px/1 "Chakra Petch",sans-serif;white-space:nowrap;overflow:hidden}
+.tabs button[aria-current=page]{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--yel);color:var(--ink);border:3px solid var(--ink);padding:10px 16px;font-weight:700;width:max-content;max-width:min(92vw,520px);z-index:7;box-shadow:4px 4px 0 var(--ink)}
+#toast:empty{display:none}
+</style>
+<style>
+.skins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.skin{display:grid;gap:8px;justify-items:start;align-content:start;padding:10px 12px 12px;border:3px solid var(--ink);background:#fff;font-weight:700;text-align:left}
+.skin[aria-pressed=true]{outline:4px solid var(--red)}
+.skin small{font-size:13px;font-weight:500;color:var(--mut)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-weight:700}
+.mrow small{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.mrow .tog{min-width:64px}
+.sw{display:flex;width:100%;height:28px;border:2px solid var(--ink)}
+.sw i{flex:1}
+.sw-arcade i:nth-child(1){background:#1538d6}.sw-arcade i:nth-child(2){background:#ffd000}.sw-arcade i:nth-child(3){background:#ff2a2a}
+.sw-lilla i:nth-child(1){background:#f6f2fc}.sw-lilla i:nth-child(2){background:#b49ae3}.sw-lilla i:nth-child(3){background:#7c5cc4}
+
+/* Tema Lilla: semplice, chiaro, senza effetti arcade */
+:root[data-skin=lilla]{--bg:#f6f2fc;--panel:#fff;--ink:#2b2340;--mut:#6e6585;--line:#ece5f7;--yel:#b49ae3;--red:#7c5cc4;--blue:#6a4fb3;--ok:#a58ae0;--mid:#e9a948;--low:#de5f6f;--bd:#e4dcf2;--soft:#f1ebfb}
+:root[data-skin=lilla] body{background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-skin=lilla] body::before{inset:-25%;background:radial-gradient(38% 32% at 22% 28%,#e2d3fa 0,#e2d3fa00 70%),radial-gradient(34% 30% at 78% 68%,#f4e1f6 0,#f4e1f600 70%),radial-gradient(30% 28% at 62% 18%,#dde2fb 0,#dde2fb00 70%);animation:bgdrift 22s ease-in-out infinite alternate}
+@keyframes bgdrift{to{transform:translate3d(7%,-6%,0) rotate(10deg) scale(1.06)}}
+:root[data-skin=lilla] body *{font-family:inherit!important;text-shadow:none!important;box-shadow:none!important}
+:root[data-skin=lilla] :is(h1,h2,h3,.brand,.verdict,.btn.pri,.edit>summary span,.how summary,.svh h3){font-weight:650}
+:root[data-skin=lilla] :is(.panel,.btn,.tog,.step button,.seg button,.doms button,input,select,textarea,.q,.ses,.x,.newb,.skin,#toast){border:1px solid var(--bd);border-radius:12px}
+:root[data-skin=lilla] .btn:active{transform:none;background:var(--soft)}
+:root[data-skin=lilla] .btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-size:16px}
+:root[data-skin=lilla] :is(.tog,.seg button,.doms button)[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+:root[data-skin=lilla] .step output{font-size:20px;font-weight:600}
+:root[data-skin=lilla] .rir .tog{font-size:16px;font-weight:600}
+:root[data-skin=lilla] :is(.mp,.kr b,.es,.q){font-size:14px;font-weight:600}
+:root[data-skin=lilla] .seg button,:root[data-skin=lilla] .doms button{font-size:15px;font-weight:600}
+:root[data-skin=lilla] .brand{color:var(--red);font-size:22px}
+:root[data-skin=lilla] .sync{color:var(--mut)}
+:root[data-skin=lilla] .hero{background:var(--panel);color:var(--ink);border:1px solid var(--bd);border-radius:16px;padding:16px}
+:root[data-skin=lilla] .hero::before,:root[data-skin=lilla] .hero::after,:root[data-skin=lilla] .p1,:root[data-skin=lilla] .kanji,:root[data-skin=lilla] .q.nx::before{display:none}
+:root[data-skin=lilla] .hero .lab{color:var(--mut);margin-top:14px}
+:root[data-skin=lilla] .num{font-weight:700;margin:10px 0 14px}
+:root[data-skin=lilla] .verdict{transform:none;border:0;border-radius:99px;padding:6px 14px;margin:0;font-size:16px}
+:root[data-skin=lilla] .parts span{background:var(--soft);color:var(--ink);border-radius:99px;font-weight:600}
+:root[data-skin=lilla] :is(.life,.bar,.bar.kbar){border:0;border-radius:99px;background:var(--soft);overflow:hidden}
+:root[data-skin=lilla] .life{height:12px}
+:root[data-skin=lilla] .bar{height:10px}
+:root[data-skin=lilla] :is(.life i,.bar i){-webkit-mask:none;mask:none;border-radius:99px}
+:root[data-skin=lilla] .q{background:#fbf9fe;overflow:hidden}
+:root[data-skin=lilla] .q>i{border-right:0}
+:root[data-skin=lilla] .q em{border-radius:6px;font-size:12px;font-weight:600}
+:root[data-skin=lilla] .q .w{font-size:14px;font-weight:600;color:var(--mut)}
+:root[data-skin=lilla] .q.nx{outline:2px solid var(--red)}
+:root[data-skin=lilla] :is(.mu,.ex,.exe,.hl){border-top:1px solid var(--line)}
+:root[data-skin=lilla] .sv li{border-bottom:1px solid var(--line)}
+:root[data-skin=lilla] .sv li:last-child{border-bottom:0}
+:root[data-skin=lilla] .svh,:root[data-skin=lilla] .edit[open]>summary{border-bottom:1px solid var(--bd)}
+:root[data-skin=lilla] .edit h3{border-top:1px solid var(--bd)}
+:root[data-skin=lilla] .ses{background:#fbf9fe}
+:root[data-skin=lilla] .sn{background:var(--soft);color:var(--red);border:0;border-radius:8px}
+:root[data-skin=lilla] .newb{background:var(--soft)}
+:root[data-skin=lilla] .edit>summary::after{background:var(--soft);border:0;border-radius:8px}
+:root[data-skin=lilla] .en em{background:var(--red);border-radius:6px}
+:root[data-skin=lilla] .tabs{background:#fff;border-top:1px solid var(--bd)}
+:root[data-skin=lilla] .tabs button{border:0;border-radius:12px;color:var(--mut);font-size:14px;font-weight:600}
+:root[data-skin=lilla] .tabs button[aria-current=page]{background:var(--soft);color:var(--red)}
+:root[data-skin=lilla] #toast{background:var(--ink);color:#fff;border-color:var(--ink)}
+:root[data-skin=lilla] .skin[aria-pressed=true]{outline:2px solid var(--red)}
+:root[data-skin=lilla] #v-oggi .hero{padding:12px 14px}
+:root[data-skin=lilla] #v-oggi .bar{height:10px}
+:root[data-skin=lilla] #v-oggi .bar i{-webkit-mask:none;mask:none}
+:root[data-skin=lilla] #v-oggi .mp{font-size:13px}
+:root[data-skin=lilla] .hbox{border:0;border-radius:10px;font-weight:600;margin-right:0}
+:root[data-skin=lilla] .hdet{border:1px solid var(--bd);border-radius:10px;background:#fbf9fe}
+:root[data-skin=lilla] #check>summary::after{border:0;border-radius:8px;background:var(--soft);font-size:16px;font-weight:600;padding:5px 9px}
+:root[data-skin=lilla] #v-oggi .mn em{border-radius:6px}
+:root[data-skin=lilla] .sw{border:0;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--bd)!important}
+</style>
+<style>
+/* Gioco */
+[hidden]{display:none!important}
+#combo{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:7;font:400 11px/1 "Press Start 2P",monospace;background:var(--red);color:#fff;border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:8px 9px;white-space:nowrap}
+#combo b{font-weight:400;font-size:15px;margin-left:4px}
+#combo.pop{animation:pop .32s}
+@keyframes pop{40%{transform:scale(1.3) rotate(-5deg)}}
+.sets{margin-top:8px}
+.sh,.set{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr) 50px 48px;gap:6px;align-items:center}
+.sh{font-size:12px;font-weight:700;color:var(--mut)}
+.sh span{text-align:center}
+.set{margin-top:6px;position:relative}
+.set input{min-width:0;text-align:center;padding:6px 4px}
+.sn2{font:400 11px/1 "Press Start 2P",monospace;text-align:center;color:var(--mut)}
+.set .tog{padding:0;min-height:44px}
+.rirb{font:400 13px/1 "Press Start 2P",monospace}
+.chk{font-size:20px}
+.set.done input{background:#fff7cc}
+.set.rec::after{content:"★ RECORD";position:absolute;left:30px;top:-8px;font:400 8px/1 "Press Start 2P",monospace;background:var(--red);color:#fff;padding:3px 4px;pointer-events:none}
+.set.flash{animation:recflash 1s}
+@keyframes recflash{0%,100%{transform:none}15%{transform:scale(1.06)}30%{transform:scale(.98)}45%{transform:scale(1.03)}}
+.live{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;font-size:13px;color:var(--mut);font-weight:700}
+.liveo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:8px 10px;border:3px solid var(--ink);background:var(--yel);font-size:14px;font-weight:700}
+.liveo .btn{flex:none;box-shadow:none;min-height:38px;padding:4px 12px}
+.full{margin:8px 0 0;padding:8px 10px;border:3px solid var(--ink);background:var(--yel);font-weight:700;font-size:14px}
+.full b{font:400 13px/1 "Press Start 2P",monospace;color:var(--red);margin-right:6px}
+.full.go{animation:fullIn .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fullIn{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+#v-oggi .bar i,#life{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ko{position:fixed;inset:0;z-index:60;display:grid;place-items:center;align-content:center;gap:22px;padding:20px;background:#0b0b12e0}
+.ko-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.ko.go .ko-flash{animation:flash .4s ease-out}
+@keyframes flash{0%{opacity:.95}100%{opacity:0}}
+.ko-t{position:relative;margin:0;font:400 clamp(56px,20vw,112px)/1 Bungee,sans-serif;color:var(--yel);text-shadow:5px 5px 0 var(--red),10px 10px 0 #000;text-align:center;opacity:0}
+.ko-t.long{font-size:clamp(34px,11vw,72px)}
+.ko.go .ko-t{animation:koIn .5s cubic-bezier(.2,1.7,.4,1) forwards,shake .45s .5s}
+@keyframes koIn{0%{transform:scale(3.2) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+@keyframes shake{0%,100%{transform:rotate(-6deg)}20%{transform:translate(-9px,5px) rotate(-6deg)}40%{transform:translate(8px,-5px) rotate(-6deg)}60%{transform:translate(-5px,3px) rotate(-6deg)}80%{transform:translate(3px,-2px) rotate(-6deg)}}
+.ko-card{position:relative;width:min(100%,420px);background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--red);padding:14px 16px 16px;opacity:0;transform:translateY(24px)}
+.ko.go .ko-card{animation:cardIn .35s ease-out .9s forwards}
+@keyframes cardIn{to{opacity:1;transform:none}}
+.ko-card h2{margin:0;font:400 20px/1.15 Bungee,sans-serif}
+.ko-card ul{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:8px}
+.ko-card li{font-size:15px;line-height:1.35}
+.ko-rec{color:#c40f1e;font-weight:700}
+.ko-med i{font-style:normal;color:var(--red)}
+.ko-card .btn{width:100%}
+@media (prefers-reduced-motion:reduce){.ko-t{opacity:1;transform:rotate(-6deg)}.ko-card{opacity:1;transform:none}}
+.medals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.md{display:grid;gap:3px;align-content:start;padding:10px;border:3px solid var(--ink);background:#fff}
+.md i{font-style:normal;font-size:24px;line-height:1;color:var(--yel);text-shadow:2px 2px 0 var(--ink)}
+.md b{font-size:14px;line-height:1.2}
+.md small{font-size:12px;line-height:1.3;color:var(--mut)}
+.md .mdok{color:var(--ink);font-weight:700}
+.md.off{background:#f1f2f7}
+.md.off i{color:#b9bccb;text-shadow:none}
+.md .bar{height:8px;border-width:2px;margin-top:4px;background:#e3e7ff}
+.md .bar i{-webkit-mask:none;mask:none;background:var(--blue)}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:2px dashed var(--line)}
+.hr:first-child{border-top:0}
+.hr b{font-size:14px}
+.hr span{font:400 11px/1.3 "Press Start 2P",monospace;text-align:right;align-self:center}
+.hr small{grid-column:1/-1;font-size:12px;color:var(--mut)}
+.hr em{font:400 8px/1 "Press Start 2P",monospace;font-style:normal;background:var(--red);color:#fff;padding:3px 4px;margin-left:6px;vertical-align:2px}
+#md-n{font-size:14px;font-weight:700;color:var(--mut)}
+.mdn{margin:8px 0 0;font-size:14px;line-height:1.35;color:var(--mut)}
+.mdn b{color:var(--ink)}
+#md-next .xpbar{margin-top:6px}
+.gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lv{font:400 12px/1 "Press Start 2P",monospace;background:var(--ink);color:var(--yel);border:3px solid var(--ink);padding:6px 7px;white-space:nowrap;min-height:0;cursor:pointer}
+.xpb{height:8px;margin-top:6px;border:2px solid var(--ink);background:#3b0a10}
+.xpb i{display:block;height:100%;background:#4df0ff;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.xpt{margin:3px 0 0;font:400 9px/1.2 "Press Start 2P",monospace;color:#fff;text-align:right;text-shadow:1px 1px 0 var(--ink)}
+#combo small{display:block;margin-top:5px;font-size:9px;text-align:right}
+.ko-xp{font-size:16px}
+.sfn{margin:2px 0 8px;font-size:13px;font-weight:700;color:#c40f1e}
+:root[data-skin=lilla] .sfn{color:var(--red)}
+#ana details.ana{border-top:2px dashed var(--line);padding:2px 0}
+#ana details.ana:first-child{border-top:0}
+#ana summary{cursor:pointer;min-height:44px;display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+#ana summary b{font-size:16px}
+#ana summary small{font-size:13px;color:var(--mut);margin-top:2px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ar b{font-size:14px}
+.ar small{grid-column:1/-1;font-size:13px;color:var(--mut);line-height:1.35}
+.ar .btn{grid-column:1/-1;justify-self:start}
+.ah{margin:10px 0 2px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ap{margin:6px 0;font-size:14px;line-height:1.4}
+.tg{font-size:12px;font-weight:700;padding:3px 7px;white-space:nowrap;border:2px solid var(--ink);background:#e3e7ff;color:var(--ink)}
+.tg.up{background:#1f9d55;color:#fff}
+.tg.dn{background:var(--red);color:#fff}
+.tg.few{background:transparent;border-color:var(--line);color:var(--mut)}
+.mw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin:4px 0}
+.mw span{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px solid var(--line)}
+.mw b{font-variant-numeric:tabular-nums}
+:root[data-skin=lilla] #ana details.ana{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .tg{border:0;border-radius:6px;background:var(--soft);color:var(--mut)}
+:root[data-skin=lilla] .tg.up{background:#e3f4e8;color:#2f7a46}
+:root[data-skin=lilla] .tg.dn{background:#fde8ea;color:#b23a4a}
+:root[data-skin=lilla] .tg.few{background:transparent;border:1px solid var(--line)}
+.nxl{margin:4px 0 0;font-size:14px;font-weight:700;line-height:1.35}
+.nxl small{font-weight:500;color:var(--mut)}
+.nxl.up{color:var(--blue)}
+.nxl.down{color:#c40f1e}
+.nxl.st{font-size:13px;font-weight:600;color:var(--mut);border-left:4px solid var(--mid);padding-left:8px}
+#lg-prog{margin-top:12px}
+.ko-xp b{font:400 15px/1 "Press Start 2P",monospace;color:var(--blue)}
+.ko-lv{font-weight:700;color:var(--blue)}
+.ko-rst{font-weight:700;color:#b3121f}
+.lvb{font:400 13px/1 "Press Start 2P",monospace;background:var(--ink);color:var(--yel);padding:6px 8px}
+.xpbar{position:relative;height:22px;margin-top:10px;border:3px solid var(--ink);background:#e3e7ff}
+.xpbar i{display:block;height:100%;background:var(--blue)}
+.xpbar .xbt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 6px;font:400 9px/1 "Press Start 2P",monospace;color:#fff;text-shadow:1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:nowrap}
+#xp-p .xpd,#k-p .xpd{margin-top:6px}
+.xpd>summary::after{content:"+";margin-left:auto;padding-left:12px;font-size:20px;line-height:1;color:var(--mut)}
+.xpd[open]>summary::after{content:"−"}
+@media (max-width:350px){.xpbar .xbt{font-size:8px}}
+#xp-next{margin:2px 0 4px}
+.xr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:2px dashed var(--line);font-size:14px}
+.xr:first-child{border-top:0}
+.xpd{margin-top:10px}
+.xpd summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.xpd ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--mut)}
+.xpd li{margin-top:4px}
+.xpx{font:400 9px/1 "Press Start 2P",monospace;background:var(--blue);color:#fff;padding:3px 5px;vertical-align:2px;margin-left:4px}
+.pchip{margin-left:auto;display:flex;align-items:center;gap:7px;max-width:58%;min-height:38px;padding:4px 9px 4px 5px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.pchip b{flex:none;font:400 10px/1 "Press Start 2P",monospace;background:var(--yel);border:2px solid var(--ink);padding:4px}
+.pchip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pchip::after{content:"▾";font-size:12px}
+.pf{position:fixed;inset:0;z-index:55;display:grid;align-items:end;background:#0b0b12b8}
+.pf-card{width:100%;max-width:620px;margin:0 auto;max-height:88vh;overflow:auto;background:var(--panel);border:3px solid var(--ink);border-bottom:0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.pf-card h2{margin:0;font:400 22px/1.1 Bungee,sans-serif}
+.pr{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:2px dashed var(--line)}
+.pr:first-child{border-top:0}
+.pr.on .pn{background:var(--red);color:#fff}
+.pn{flex:none;font:400 11px/1 "Press Start 2P",monospace;background:var(--yel);border:3px solid var(--ink);padding:6px}
+.pi{flex:1;min-width:0;display:grid}
+.pi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi small{font-size:12px;color:var(--mut)}
+.pr input{flex:1;min-width:0}
+.pr .btn{flex:none;padding:6px 10px;min-height:40px}
+.catf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:8px;margin-top:10px}
+.catf input,.catf select{min-width:0;width:100%}
+.cath{margin:16px 0 4px;font:400 15px/1.2 Bungee,sans-serif}
+.cr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:2px dashed var(--line)}
+.cr>span:first-child{flex:1;min-width:0;display:grid}
+.cr b{font-size:15px}
+.cr small{font-size:12px;color:var(--mut);line-height:1.35}
+.cr .btn{flex:none;box-shadow:2px 2px 0 var(--ink)}
+.exl{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lnk{min-height:40px;padding:0 2px;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+:root[data-skin=lilla] .lnk{color:var(--red)}
+.cin{flex:none;font-size:12px;font-weight:700;color:var(--mut)}
+#cat .pf-card{max-height:92vh}
+.xpd a{color:var(--blue);font-weight:700}
+.pfb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pfh{margin:18px 0 0;padding-top:14px;border-top:3px solid var(--ink);font:400 16px/1.2 Bungee,sans-serif}
+#pf-me .pr{border-top:0;padding-top:12px}
+#pf-ed{width:100%}
+.pf-new{margin-top:14px;padding-top:12px;border-top:3px solid var(--ink);display:grid;gap:10px}
+.pf-new label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.pf-new label input{width:22px;height:22px;min-height:0}
+#sync{display:block;margin:12px 0 0;font-size:13px;color:var(--mut);text-align:left;text-shadow:none;font-weight:500}
+:root[data-skin=lilla] .pchip{border:1px solid var(--bd);border-radius:99px;background:#fff;padding:4px 12px 4px 5px}
+:root[data-skin=lilla] .pchip b{background:var(--red);color:#fff;border:0;border-radius:99px;padding:5px 8px;font-size:12px;font-weight:700}
+:root[data-skin=lilla] .pf{background:#2b234080}
+:root[data-skin=lilla] .pf-card{border:0;border-radius:20px 20px 0 0}
+:root[data-skin=lilla] .pf-card h2{font-weight:650}
+:root[data-skin=lilla] .pr{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .pn{background:var(--soft);color:var(--red);border:0;border-radius:8px;font-size:13px;font-weight:700}
+:root[data-skin=lilla] .pr.on .pn{background:var(--red);color:#fff}
+:root[data-skin=lilla] .pf-new{border-top:1px solid var(--bd)}
+:root[data-skin=lilla] .cath{font-weight:650}
+:root[data-skin=lilla] .cr{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .pfh{border-top:1px solid var(--bd);font-weight:650}
+/* Gioco, tema Lilla */
+:root[data-skin=lilla] .lv{background:var(--red);color:#fff;border:0;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+:root[data-skin=lilla] .xpb{border:0;border-radius:99px;background:var(--soft);overflow:hidden;height:6px}
+:root[data-skin=lilla] .xpb i{background:var(--ok)}
+:root[data-skin=lilla] .xpt{color:var(--mut);font-size:12px;font-weight:600}
+:root[data-skin=lilla] .ko-xp b{color:var(--red);font-size:17px;font-weight:700}
+:root[data-skin=lilla] .ko-lv{color:var(--red)}
+:root[data-skin=lilla] .nxl.up{color:var(--red)}
+:root[data-skin=lilla] .lvb{background:var(--red);color:#fff;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+:root[data-skin=lilla] .xpbar{border:0;border-radius:99px;background:var(--soft);overflow:hidden;height:20px}
+:root[data-skin=lilla] .xpbar .xbt{font-family:inherit;font-weight:700;font-size:12px;color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+:root[data-skin=lilla] .xpbar i{background:var(--red)}
+:root[data-skin=lilla] .xr{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .xpx{background:var(--soft);color:var(--red);border-radius:6px;font-size:11px;font-weight:700}
+:root[data-skin=lilla] #combo small{font-size:11px}
+
+:root[data-skin=lilla] #combo{background:var(--red);border:0;border-radius:99px;padding:8px 12px;font-size:13px;font-weight:600}
+:root[data-skin=lilla] #combo b{font-size:16px}
+:root[data-skin=lilla] .rirb,:root[data-skin=lilla] .sn2{font-size:15px;font-weight:600}
+:root[data-skin=lilla] .set.done input{background:var(--soft)}
+:root[data-skin=lilla] .set.rec::after{border-radius:6px;font-size:10px;font-weight:700}
+:root[data-skin=lilla] :is(.liveo,.full,.md){border:1px solid var(--bd);border-radius:12px;background:var(--soft)}
+:root[data-skin=lilla] .full b{color:var(--red);font-size:15px}
+:root[data-skin=lilla] .md{background:#fff}
+:root[data-skin=lilla] .md.off{background:#faf8fd}
+:root[data-skin=lilla] .md i{color:var(--red)}
+:root[data-skin=lilla] .md.off i{color:#cfc6e0}
+:root[data-skin=lilla] .md .bar i{background:var(--ok)}
+:root[data-skin=lilla] .md .bar{background:var(--soft)}
+:root[data-skin=lilla] .ko.go .ko-t{animation:koIn .5s cubic-bezier(.2,1.7,.4,1) forwards}
+:root[data-skin=lilla] .ko-t{transform:none}
+:root[data-skin=lilla] .hr{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .hr span{font-size:14px;font-weight:600}
+:root[data-skin=lilla] .hr em{border-radius:6px;font-size:10px;font-weight:700}
+:root[data-skin=lilla] .ko{background:#2b234099}
+:root[data-skin=lilla] .ko-t{color:#fff;font-size:clamp(44px,14vw,72px);font-weight:700}
+:root[data-skin=lilla] .ko-t.long{font-size:clamp(32px,9.5vw,60px)}
+:root[data-skin=lilla] .ko-card{border:0;border-radius:18px}
+:root[data-skin=lilla] .ko-card h2{font-size:20px;font-weight:650}
+:root[data-skin=lilla] .ko-rec{color:var(--red)}
+</style>
+<div id="tfs" class="tfs" role="dialog" aria-modal="true" aria-label="Recupero tra le serie" hidden>
+  <button class="tfm" data-a="tm-min" aria-label="Riduci il timer"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  <div class="tfc"><p class="tfl">Recupero</p><div id="tf-t" class="tft" role="timer">2:00</div><div class="tfb" aria-hidden="true"><i id="tf-i"></i></div><p class="tfn" id="tf-n" hidden><small>Dopo</small><b id="tf-l"></b></p></div>
+  <div class="tfj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button class="tfx" data-a="tm-stop">Salta</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></div>
+</div>
+<style>
+/* Home viva: lampeggia solo ciò che c'è da fare adesso. Mai più di 2 lampi al secondo. Tutto fermo con "Riduci movimento" o Animazioni: No */
+#v-oggi>.panel{animation:hmIn .34s cubic-bezier(.2,1.3,.4,1) backwards}
+#v-oggi>.panel:nth-of-type(2){animation-delay:.05s}
+#v-oggi>#check{animation-delay:.1s}
+#v-oggi>.panel:last-child{animation-delay:.15s}
+@keyframes hmIn{from{transform:translateY(26px) scale(.97);opacity:0}}
+.hero>.emb{position:absolute;z-index:0;left:0;right:0;top:0;bottom:-150px;pointer-events:none;opacity:.55;background:linear-gradient(#ffd000 4px,#0000 0) 9% 20px/4px 150px repeat-y,linear-gradient(#ff9b5a 3px,#0000 0) 31% 96px/3px 150px repeat-y,linear-gradient(#ffd000 3px,#0000 0) 52% 58px/3px 150px repeat-y,linear-gradient(#ffb08a 4px,#0000 0) 71% 122px/4px 150px repeat-y,linear-gradient(#ffd000 3px,#0000 0) 86% 40px/3px 150px repeat-y,linear-gradient(#ff9b5a 4px,#0000 0) 96% 104px/4px 150px repeat-y;animation:emb 7s linear infinite}
+@keyframes emb{to{transform:translateY(-150px)}}
+.kanji{animation:neon 5.2s steps(1) infinite}
+@keyframes neon{0%,86%,94%{background:var(--yel);color:var(--ink)}90%,98%{background:var(--ink);color:var(--yel)}}
+.life{position:relative}
+.life.ch::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--w,0)*1%);width:8px;background:var(--yel);animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+.num{position:relative}
+.scd{position:absolute;left:100%;top:0;margin-left:-22px;font:400 20px/1 "Press Start 2P",monospace;color:#7dff9a;text-shadow:2px 2px 0 var(--ink);opacity:0;pointer-events:none;white-space:nowrap}
+.scd.dn{color:#ffd000}
+.scd.go{animation:scd 1.1s ease-out}
+@keyframes scd{0%{opacity:0;transform:translateY(16px) scale(.6)}18%{opacity:1;transform:none}65%{opacity:1}100%{opacity:0;transform:translateY(-9px)}}
+#score.hit{display:inline-block;animation:scHit .3s}
+@keyframes scHit{35%{transform:scale(1.16)}}
+.verdict{position:relative;overflow:hidden}
+.verdict.slam{animation:vSlam .3s .72s cubic-bezier(.5,0,.8,.5) backwards}
+@keyframes vSlam{from{transform:skewX(-10deg) scale(2.6);opacity:0}}
+.verdict.ok::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 35%,#fffffff0 50%,#fff0 65%);transform:translateX(-110%);animation:shine 4.6s 1.6s linear infinite}
+@keyframes shine{0%{transform:translateX(-110%)}16%,100%{transform:translateX(110%)}}
+#hero.hit>:not(.emb){animation:hHit .26s 1s}
+@keyframes hHit{25%{transform:translate(-4px,3px)}50%{transform:translate(4px,-3px)}75%{transform:translate(-2px,-1px)}}
+.lv.near{animation:lvNear 1.1s steps(1) infinite}
+@keyframes lvNear{50%{background:#4df0ff;color:var(--ink)}}
+.xpt.pop{animation:xpPop .5s 2}
+@keyframes xpPop{50%{color:var(--yel);transform:scale(1.12)}}
+.xpt{transform-origin:right center}
+.tick{display:flex;align-items:center;gap:8px;height:30px;margin-top:10px;padding:0 9px;border:3px solid var(--ink);background:#0b0b12;color:#ffd000;font:700 14px/1 "Chakra Petch",system-ui,sans-serif;overflow:hidden}
+.tick:empty{display:none}
+.tick::before{content:"";flex:none;width:8px;height:8px;background:var(--red);animation:blk 1.2s steps(1) infinite}
+.tkw{position:relative;flex:1;min-width:0;height:100%;overflow:hidden}
+.tkw span{position:absolute;inset:0;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkw .o{transform:translateY(-110%);animation:tkO .3s ease-in}
+.tkw .n{animation:tkN .3s ease-out}
+@keyframes tkO{from{transform:none}}
+@keyframes tkN{from{transform:translateY(110%)}}
+/* prossima seduta: luci che corrono e START */
+#v-oggi .q.nx.go{position:relative;margin:9px 8px;outline:0}
+#v-oggi .q.nx.lit::after{content:"";position:absolute;inset:-9px;pointer-events:none;outline:2px solid var(--ink);--g:linear-gradient(90deg,var(--red) 50%,var(--yel) 0);--h:linear-gradient(var(--red) 50%,var(--yel) 0);background:var(--g) 0 0/24px 6px repeat-x,var(--g) 0 100%/24px 6px repeat-x,var(--h) 0 0/6px 24px repeat-y,var(--h) 100% 0/6px 24px repeat-y;animation:bulbs .9s steps(4) infinite}
+@keyframes bulbs{to{background-position:24px 0,-24px 100%,0 -24px,100% 24px}}
+.stb{min-width:84px;min-height:46px;margin:5px 0;padding:0 9px;border:3px solid var(--ink);background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--ink);font:400 12px/1 "Press Start 2P",monospace;cursor:pointer}
+.stb .l{display:none}
+.lit .stb{animation:stb 1.1s steps(1) infinite}
+@keyframes stb{50%{background:var(--yel);color:var(--ink)}}
+.stb:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.stb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hbox.now{animation:hbNow 1.1s steps(1) infinite}
+@keyframes hbNow{50%{background:var(--yel)}}
+.liveo.run{animation:lvRun 1.1s steps(1) infinite}
+@keyframes lvRun{50%{border-color:var(--red)}}
+#check.due{animation:hmIn .34s cubic-bezier(.2,1.3,.4,1) .1s backwards,frm 1.1s .5s steps(1) infinite}
+@keyframes frm{50%{border-color:var(--red);box-shadow:6px 6px 0 var(--red)}}
+#check.due>summary .cs{color:var(--red)}
+/* muscoli in recupero: la barra si sta ricaricando */
+.mu:not(.full) .bar.rb i{position:relative;overflow:hidden}
+.mu:not(.full) .bar.rb i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 25%,#ffffff9e 50%,#fff0 75%);transform:translateX(-105%);animation:swp 2.4s linear infinite}
+.mu:nth-child(2n) .bar.rb i::after{animation-delay:.35s}
+.mu:nth-child(3n) .bar.rb i::after{animation-delay:.7s}
+@keyframes swp{0%{transform:translateX(-105%)}55%,100%{transform:translateX(105%)}}
+/* ROUND n: passa sopra Registra senza bloccare i tocchi */
+.rnd{position:fixed;left:-6%;right:-6%;top:34%;z-index:44;padding:18px 0;text-align:center;pointer-events:none;background:#0b0b12;border:solid var(--yel);border-width:5px 0;transform:rotate(-4deg);animation:rnB 1.05s both}
+.rnd b{display:block;font:400 min(15vw,92px)/1 Bungee,sans-serif;color:var(--yel);text-shadow:4px 4px 0 var(--red);animation:rnT 1.05s both}
+@keyframes rnB{0%{transform:rotate(-4deg) scaleY(0)}14%,82%{transform:rotate(-4deg)}100%{transform:rotate(-4deg) scaleY(0)}}
+@keyframes rnT{0%{transform:translateX(-110%)}22%{transform:translateX(3%)}30%,76%{transform:none}100%{transform:translateX(110%)}}
+/* Lilla: stessi segnali, più morbidi */
+:root[data-skin=lilla] .emb,:root[data-skin=lilla] .life.ch::after{display:none}
+:root[data-skin=lilla] .life.ch i{position:relative;overflow:hidden}
+:root[data-skin=lilla] .life.ch i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 25%,#ffffffa6 50%,#fff0 75%);transform:translateX(-105%);animation:swp 2.8s linear infinite}
+:root[data-skin=lilla] .scd{font-family:inherit;font-weight:700;color:#2f8f5b;text-shadow:none;margin-left:-14px}
+:root[data-skin=lilla] .scd.dn{color:var(--red)}
+:root[data-skin=lilla] .verdict.slam{animation:vPop .4s .72s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes vPop{from{transform:scale(.4);opacity:0}}
+:root[data-skin=lilla] #hero.hit>:not(.emb){animation:none}
+:root[data-skin=lilla] .lv.near{animation:soft 1.8s ease-in-out infinite}
+@keyframes soft{50%{opacity:.55}}
+:root[data-skin=lilla] .xpt.pop{animation:none}
+:root[data-skin=lilla] .tick{height:32px;border:0;border-radius:99px;padding:0 14px;background:var(--soft);color:var(--ink);font-family:inherit;font-weight:600}
+:root[data-skin=lilla] .tick::before{border-radius:50%;animation:soft 1.8s ease-in-out infinite}
+:root[data-skin=lilla] .tkw span{line-height:32px}
+:root[data-skin=lilla] #v-oggi .q.nx.go{margin:4px 0;overflow:visible;outline:2px solid var(--red)}
+:root[data-skin=lilla] .q.nx.go>i{border-radius:11px 0 0 11px}
+:root[data-skin=lilla] #v-oggi .q.nx.lit::after{inset:-2px;outline:0;border-radius:14px;background:none;box-shadow:0 0 0 5px #7c5cc43d,0 6px 22px #7c5cc466;animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+:root[data-skin=lilla] .stb{position:relative;overflow:hidden;border:0;border-radius:99px;box-shadow:none;font-family:inherit;font-weight:700;font-size:15px;padding:0 16px}
+:root[data-skin=lilla] .stb .a{display:none}
+:root[data-skin=lilla] .stb .l{display:inline}
+:root[data-skin=lilla] .lit .stb{animation:none}
+:root[data-skin=lilla] .lit .stb::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#fff0 30%,#ffffff8c 50%,#fff0 70%);transform:translateX(-110%);animation:shine 3.2s linear infinite}
+:root[data-skin=lilla] .stb:active{transform:scale(.95)}
+:root[data-skin=lilla] .hbox.now,:root[data-skin=lilla] .liveo.run{animation:soft2 2s ease-in-out infinite}
+@keyframes soft2{0%,100%{outline:4px solid #7c5cc400}50%{outline:4px solid #7c5cc466}}
+:root[data-skin=lilla] #check.due{animation:hmIn .34s .1s backwards,soft2 2s .5s ease-in-out infinite}
+:root[data-skin=lilla] .rnd{left:50%;right:auto;top:36%;padding:20px 34px;border:0;border-radius:24px;background:var(--red);transform:translateX(-50%);animation:rnL 1.05s both}
+:root[data-skin=lilla] .rnd b{font-family:inherit;font-weight:800;font-size:44px;white-space:nowrap;color:#fff;text-shadow:none;animation:none}
+@keyframes rnL{0%{transform:translateX(-50%) scale(.5);opacity:0}18%{transform:translateX(-50%) scale(1.06);opacity:1}28%,78%{transform:translateX(-50%);opacity:1}100%{transform:translateX(-50%) scale(1.1);opacity:0}}
+:root[data-still] #v-oggi *,:root[data-still] #v-oggi *::before,:root[data-still] #v-oggi *::after{animation:none!important}
+</style>
+<style>
+/* Lottatore */
+.tabs button{font-size:clamp(9.8px,3.1vw,13px);letter-spacing:-.015em}
+#pg-lv{white-space:nowrap;flex:none}
+.tabs button.nw{position:relative;overflow:visible}
+.tabs button.nw::after{content:"";position:absolute;top:-7px;right:-2px;width:14px;height:14px;border:3px solid var(--ink);background:var(--red);animation:blk 1.1s steps(1) infinite}
+.pgar{position:relative;height:356px;margin-top:10px;overflow:hidden;border:4px solid var(--ink);background:#2b1a5e}
+.pgar canvas{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:block;image-rendering:pixelated;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pgtn,.pgpv{position:absolute;z-index:3;border:3px solid var(--ink);font:700 14px/1 "Chakra Petch",system-ui,sans-serif}
+.pgtn{right:8px;top:8px;min-width:58px;min-height:44px;background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.pgtn:active{transform:translate(3px,3px);box-shadow:none}
+.pgpv{left:8px;top:8px;min-height:44px;padding:0 9px;cursor:pointer;background:var(--yel);color:var(--ink)}
+.pgn{margin:12px 0 0}
+.pgn b{display:block;font:400 21px/1.15 Bungee,sans-serif;text-wrap:balance}
+.pgn small{display:block;margin-top:4px;font-size:14px;color:var(--mut)}
+.evob{width:100%;margin-top:12px;animation:stb 1.1s steps(1) infinite}
+.evob:not([hidden]){display:block}
+#pg-nx .xpbar{margin-top:12px}
+#pg-nx p{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.pgr{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:2px 10px;align-items:center;padding:8px 0;border-top:2px dashed var(--line)}
+.pgr:first-child{border-top:0}
+.pgr>b{font-size:15px}
+.pgr>output{font:400 14px/1 "Press Start 2P",monospace;text-align:right}
+.pgr .bar{grid-column:1/-1;height:14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.obh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}
+.obh output{font-weight:700;white-space:nowrap}
+.obl{list-style:none;margin:8px 0 10px;padding:0}
+.obl li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:2px dashed var(--line);font-size:15px;line-height:1.3}
+.obl li:first-child{border-top:0}
+.obl i{width:24px;height:24px;border:3px solid var(--ink);background:#fff;font:700 15px/18px system-ui,sans-serif;text-align:center}
+.obl .ok i{background:var(--yel)}
+.obl .ok b{font-weight:500;color:var(--mut)}
+.obl output{font-weight:700;font-size:14px;white-space:nowrap}
+.obb{grid-column:2/-1;height:10px;border:2px solid var(--ink);background:#fff}
+.obb u{display:block;height:100%;background:var(--blue)}
+.obl small{grid-column:2/-1;font-size:13px;color:var(--mut)}
+.pgr .bar{position:relative}
+.pgr .bar s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--yel) 0 4px,#0000 4px 8px);opacity:.75}
+.pgr .bar s+i{position:relative}
+.pgr small.pgw{color:var(--ink);font-weight:700}
+.pgr small{grid-column:1/-1;font-size:13px;color:var(--mut);line-height:1.35}
+#pg-z .pgr{padding:6px 0}
+.pgr .bar.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:14px;border:0;background:none;-webkit-mask:none;mask:none;overflow:visible}
+.pgr .tg u{position:relative;display:block;overflow:hidden;border:2px solid var(--ink);background:#fff;text-decoration:none}
+.pgr .tg u::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--q,0%);background:var(--blue)}
+.pgr>output.sm{font:700 14px/1 "Chakra Petch",system-ui,sans-serif;white-space:nowrap}
+#pg-z .pgr{grid-template-columns:minmax(0,1fr) auto}
+#pg-lab{margin-top:8px}
+#pg-lab p{margin:0 0 6px;font-size:14px}
+.pgo{display:flex;flex-wrap:wrap;gap:6px}
+.pgo+.pgo{margin-top:6px}
+#pg-lab .pgo button{min-width:42px;padding:0 7px}
+.pgo button{min-width:44px;min-height:44px;padding:0 10px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 14px/1 "Chakra Petch",system-ui,sans-serif;cursor:pointer}
+.pgo button[aria-pressed=true]{background:var(--yel);outline:3px solid var(--ink);outline-offset:-6px}
+.pgo button.sw2{background:var(--k)}
+.pgo button.sw2[aria-pressed=true]{background:var(--k);outline:4px solid #fff;outline-offset:-8px;box-shadow:0 0 0 3px var(--red)}
+#pg-lk>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none}
+#pg-lk>summary::-webkit-details-marker{display:none}
+#pg-lk>summary h2{margin:0}
+#pg-lk>summary::after{content:"+";font:400 13px/1 "Press Start 2P",monospace;border:3px solid var(--ink);background:var(--yel);padding:5px 6px}
+#pg-lk[open]>summary::after{content:"−"}
+#pg-lkb h3{margin:14px 0 6px;font-size:14px;color:var(--mut)}
+/* evoluzione a tutto schermo */
+/* ---------- Arena e incontri ---------- */
+.arc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.arc canvas{width:129px;height:117px;border:3px solid var(--ink);image-rendering:pixelated;background:#2b1a5e}
+.arc>div{display:grid;gap:5px;justify-items:start;font-size:15px}
+.arc>div>b{font:400 19px/1.15 Bungee,sans-serif}
+.arc small{font-size:13px;color:var(--mut)}
+.sch{display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 7px;border:2px solid var(--ink);background:#fff;color:#0b0b12;font-size:13px;font-weight:700;line-height:1.3}
+.sch i{font-style:normal;color:var(--s);-webkit-text-stroke:1px #0b0b12;font-size:13px}
+.ars,.arl{list-style:none;margin:6px 0 0;padding:0}
+.ars li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding:7px 0;border-top:2px dashed var(--line)}
+.ars li:first-child,.arl li:first-child{border-top:0}
+.ars small{font-size:13px;color:var(--mut);line-height:1.35}
+.ars .no .sch{background:#d6d9ea;border-style:dashed}
+.ars .no .sch i{color:#8a8fa8}
+.arl li{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 0;border-top:2px dashed var(--line)}
+.arl small{display:block;font-size:13px;color:var(--mut)}
+.arl .no{color:var(--mut)}
+.arp{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.arp p{margin:0 0 8px;font-size:14px}
+.wip{margin:10px 0 12px;padding:8px 10px;border:3px solid var(--ink);background:repeating-linear-gradient(-45deg,#ffd000 0 14px,#0b0b12 14px 28px);text-align:center;line-height:1}
+.wip{color:#0b0b12;font:400 15px/1.2 Bungee,sans-serif}
+.wip span{display:inline-block;padding:5px 12px;background:#ffd000}
+:root[data-skin=lilla] .wip{border:0;border-radius:14px;background:repeating-linear-gradient(-45deg,#b49ae3 0 14px,#e4dcf2 14px 28px);font:700 15px/1.2 inherit;font-family:inherit}
+:root[data-skin=lilla] .wip span{border-radius:99px;background:#fff}
+.cbo{overflow:hidden}
+.cbt{position:fixed;inset:0;z-index:57;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:var(--bg);color:#fff;overflow:auto}
+.cbt[hidden],.cbn[hidden]{display:none}
+.cbt>*{width:100%;max-width:560px;margin-inline:auto;flex:none}
+.cbx{display:flex;justify-content:space-between;align-items:center}
+.cbx b{font:400 15px/1 "Press Start 2P",monospace;color:var(--yel)}
+.cbx button{min-width:44px;min-height:44px;border:3px solid var(--ink);background:#fff;color:var(--ink);font:700 18px/1 inherit}
+.cbh{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cbs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-items:center;min-width:0}
+.cbs>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.cbs .sch{padding:1px 6px 1px 5px;font-size:12px}
+.cbl{grid-column:1/-1;height:18px;border:3px solid var(--ink);background:#3b0a10}
+.cbl i{display:block;height:100%;background:var(--yel);transition:width .2s linear}
+.cbs>small{font-size:13px;font-weight:700}
+.cbe{display:flex;gap:2px;justify-content:flex-end}
+.cbe u{width:7px;height:12px;border:2px solid var(--ink);background:#0b0b1266}
+.cbe u.on{background:#5fe0ff}
+.cbt>.cba{position:relative;flex:1 1 260px;min-height:190px;max-height:460px;border:4px solid var(--ink);background:#2b1a5e;overflow:hidden}
+.cba canvas{position:absolute;left:50%;bottom:0;transform:translateX(-50%);image-rendering:pixelated}
+.cbp{position:absolute;top:26%;transform:translateX(-50%);font:400 22px/1 Bungee,sans-serif;color:#fff;text-shadow:2px 2px 0 #0b0b12,-2px -2px 0 #0b0b12,2px -2px 0 #0b0b12,-2px 2px 0 #0b0b12;white-space:nowrap;animation:cbUp .95s ease-out both;pointer-events:none}
+.cbp.hi{color:#ffd94f;font-size:28px}.cbp.lo{color:#c8d0e8;font-size:18px}.cbp.en{color:#8fe8ff;font-size:16px}
+@keyframes cbUp{from{opacity:1;translate:0 8px}70%{opacity:1}to{opacity:0;translate:0 -46px}}
+.cbi{margin:0;padding:8px 10px;border:3px solid var(--ink);background:#fff;color:#0b0b12;font-size:15px;line-height:1.3;font-weight:500}
+.cbi:empty{visibility:hidden}
+.cbg{margin:0;min-height:2.6em;font-size:14px;line-height:1.3;font-weight:700;white-space:pre-line}
+.cby{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cby button{display:grid;justify-items:center;gap:1px;min-height:54px;padding:5px 2px;border:3px solid var(--ink);background:#fff;color:#0b0b12;font:700 13px/1.15 "Chakra Petch",system-ui,sans-serif}
+.cby button i{font-style:normal;color:var(--s);-webkit-text-stroke:1px #0b0b12;line-height:1}
+.cby button small{font-size:12px;font-weight:500}
+.cby button[aria-pressed=true]{background:var(--yel)}
+.cby button:disabled:not([aria-pressed=true]){background:#c6cbe6;color:#3a3f58}
+.cbm{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cbm button{display:grid;align-content:center;gap:2px;min-height:58px;padding:6px 8px;border:3px solid var(--ink);background:#fff;color:#0b0b12;text-align:left;font:500 14px/1.2 "Chakra Petch",system-ui,sans-serif;box-shadow:3px 3px 0 var(--ink)}
+.cbm button b{font-size:16px}
+.cbm button small{font-size:12.5px}
+.cbm button:last-child:nth-child(odd){grid-column:1/-1}
+.cbm button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.cbm button:disabled{background:#c6cbe6;color:#3a3f58;box-shadow:none}
+.cbt>.cbn{position:absolute;left:0;right:0;bottom:0;max-width:none;display:grid;justify-items:center;gap:10px;padding:22px 18px max(20px,env(safe-area-inset-bottom));border-top:5px solid var(--ink);background:#fff;color:#0b0b12;text-align:center;animation:cbIn .28s ease-out}
+@keyframes cbIn{from{transform:translateY(100%)}}
+.tale :is(.cbh,.cbi,.cbg,.cby,.cbm){display:none}
+.cbt.tale>.cba{max-height:520px}
+.cbd{display:grid;gap:8px;padding:14px 16px 16px;border:4px solid var(--ink);background:#fff;color:#0b0b12;box-shadow:5px 5px 0 var(--ink)}
+.cbd[hidden]{display:none}
+.cbd,.cbd>b{position:relative;z-index:2}
+.cbd>b{justify-self:start;margin-top:-28px;padding:5px 12px;border:3px solid var(--ink);background:var(--yel);font:400 15px/1.1 Bungee,sans-serif}
+.cbd p{margin:0;min-height:5.6em;font-size:17px;line-height:1.4;font-weight:500}
+.cbd>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cbd .btn.pri{width:auto;min-width:150px;margin:0 0 0 auto}
+.cbd .lnk,#ar-n .lnk{min-height:44px;color:inherit}
+#ar-n .lnk{display:block;margin:6px auto 0}
+:is(.cby,.cbm) button.go{background:var(--yel);animation:goP 1s ease-in-out infinite alternate}
+@keyframes goP{from{outline:0 solid #fff}to{outline:4px solid #fff}}
+:root[data-skin=lilla] :is(.cby,.cbm) button.go{background:var(--ok);color:#2b2340}
+:root[data-skin=lilla] .cbd{border:1px solid var(--bd);border-radius:20px;box-shadow:0 10px 30px #2b234022}
+:root[data-skin=lilla] .cbd>b{border:0;border-radius:99px;font-family:inherit;font-weight:700}
+/* combattimento a gesti */
+.gf{position:fixed;inset:0;z-index:58;overflow:hidden;background:#0b0b12;color:#fff;font-family:"Chakra Petch",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+.gf[hidden],.gf [hidden]{display:none!important}
+.gfr{position:absolute;display:flex;flex-direction:column;overflow:hidden;background:#0b0b12;transform-origin:50% 50%}
+.gfh{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 48px;gap:4px 10px;align-items:center;padding:max(8px,env(safe-area-inset-top)) 8px 8px 12px;background:#0b0b12}
+.gfn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;line-height:1.2}
+.gfn+b+.gfn{text-align:right}
+.gfhb{height:16px;border:3px solid #fff;background:#5a0e14;overflow:hidden}
+.gfhb i,.gffb i{display:block;height:100%;background:#ffd000;transform-origin:0 50%;transition:transform .14s linear}
+.gfn+b+.gfn i{transform-origin:100% 50%}
+.gffb{height:8px;margin-top:4px;background:#ffffff33;overflow:hidden}
+.gffb i{background:#5fe0ff}
+#gf-t{min-width:2.4ch;font:400 22px/1 "Press Start 2P",monospace;color:#ffd000;text-align:center}
+.gfx{width:48px;height:48px;position:relative;z-index:4;border:0;background:none;color:#fff;font:700 20px/1 inherit;cursor:pointer}
+.gfa{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#17171f}
+#gf-c{position:absolute;left:50%;bottom:0;transform:translateX(-50%);image-rendering:pixelated}
+.gfz{position:relative;display:grid;align-content:start;gap:10px;padding:10px 14px max(14px,env(safe-area-inset-bottom));background:#1538d6;text-align:center}
+.gfz small{font-size:14px;font-weight:700}
+.gfkk{display:flex;justify-content:center;gap:8px}
+.gfkk i{display:grid;place-items:center;width:40px;height:40px;border:3px solid #0b0b12;background:#ffffff;color:#0b0b12;font:700 18px/1 "Chakra Petch",sans-serif}
+.gfkk i.on{background:#ffd000;transform:scale(1.12)}
+.gfkk.off{opacity:.4}
+.gfzr{display:flex;align-items:center;justify-content:center;gap:12px}
+#gf-i{position:absolute;left:50%;bottom:calc(100% + 8px);width:max-content;max-width:calc(100% - 24px);margin:0;padding:6px 12px;transform:translateX(-50%);background:#0b0b12d9;font-size:15px;line-height:1.3;font-weight:700}
+#gf-i:empty{display:none}
+.gfu{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;height:88px;border:4px solid #0b0b12;background:#0a1f8a;color:#fff;overflow:hidden}
+.gfu i{position:absolute;inset:0;background:#ffd000;transform-origin:0 50%}
+.gfu p{position:relative;margin:0;text-align:left}
+.gfu b{display:block;font:400 29px/1.05 Bungee,sans-serif}
+.gfu span{display:block;margin-top:3px;font-size:16px;line-height:1.15;font-weight:700}
+.gfu svg{position:relative;width:30px;height:43px;flex:none}
+.gfu.u-no{display:none}
+.gfu.u-ok{color:#0b0b12;animation:gfuP 1.1s ease-in-out infinite}
+.gfu.u-ca i{background:#7a5a00}.gfu.u-us i{background:#0a1f8a}
+.gfu:is(.u-su,.u-sw){background:#5a0e14;transform:scale(.97)}
+.gfu:is(.u-su,.u-sw) i{background:#d3122a}
+.gfu.u-su svg{animation:gfuS .22s linear infinite}
+@keyframes gfuP{50%{box-shadow:0 0 0 5px #ffe98a}}
+@keyframes gfuS{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+.gfg{position:absolute;inset:0;z-index:3;touch-action:none}
+.gfp{position:absolute;transform:translateX(-50%);font:400 24px/1 Bungee,sans-serif;color:#fff;text-shadow:2px 2px 0 #0b0b12,-2px -2px 0 #0b0b12,2px -2px 0 #0b0b12,-2px 2px 0 #0b0b12;white-space:nowrap;animation:cbUp .9s ease-out both;pointer-events:none}
+.gfp.hi{color:#ffd000;font-size:32px}.gfp.lo{color:#ff8f88}.gfp.gd{color:#8fe0ff;font-size:19px}.gfp.mx{color:#ffd000;font-size:58px}
+.gfb{position:absolute;inset:auto 0;top:22%;z-index:2;text-align:center;font:400 54px/1 Bungee,sans-serif;color:#ffd000;text-shadow:4px 4px 0 #0b0b12,-2px -2px 0 #0b0b12,2px -2px 0 #0b0b12,-2px 2px 0 #0b0b12;pointer-events:none}
+.gfb.ut{font-size:46px}.gfb.u-sw{font-size:34px}
+.gfb.go{animation:tfB .32s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tfB{from{transform:scale(2.2);opacity:0}}
+.gfq{position:absolute;inset:0;z-index:2;display:grid;align-content:center;justify-items:center;gap:14px;padding:16px;text-align:center;pointer-events:none}
+.gfq b{font:400 34px/1.05 Bungee,sans-serif;color:#ffd000;text-shadow:3px 3px 0 #0b0b12}
+.gfq.nr b{display:none}
+.gfq span{padding:8px 16px;background:#ffd000;color:#0b0b12;font-size:19px;font-weight:700}
+.gfq i{font:400 60px/1 Bungee,sans-serif;font-style:normal;animation:tfS .8s ease-in-out infinite}
+@keyframes tfS{from{transform:translateX(-46px);opacity:.2}60%{opacity:1}to{transform:translateX(46px);opacity:0}}
+.gfm{position:absolute;inset:0;z-index:5;display:grid;align-content:safe center;justify-items:center;gap:10px;padding:16px 20px;overflow:auto;background:#1538d6;touch-action:pan-y;user-select:text}
+.gfm>*{width:100%;max-width:420px;margin:0}
+.gfm h2{font:400 32px/1.05 Bungee,sans-serif;color:#ffd000;text-align:center;text-shadow:3px 3px 0 #0b0b12}
+.gfm h2.lose{color:#fff}
+.gfm p{font-size:16px;line-height:1.4;text-align:center}
+.gfl,.gfs{padding:0;list-style:none;font-size:16px;line-height:1.3}
+.gfl li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;min-height:42px}
+.gfl li+li{margin-top:4px}
+.gfl i,.gfk i{display:grid;place-items:center;width:38px;height:38px;border:3px solid #0b0b12;background:#fff;color:#0b0b12;font:700 18px/1 "Chakra Petch",sans-serif}
+.gfs{text-align:center}.gfs li{padding:4px 0}
+.gfk{padding:10px 12px;background:#0b0b12}
+.gfk>b{color:#ffd000}
+.gfk span{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.gfk i{background:#ffd000}
+.gfd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gfd button{min-height:46px;border:3px solid #0b0b12;background:#fff;color:#0b0b12;font:700 15px/1 "Chakra Petch",sans-serif}
+.gfd button[aria-pressed=true]{background:#ffd000}
+.gfm .btn{min-height:50px;background:#fff;color:#0b0b12;border:3px solid #0b0b12;border-radius:0;box-shadow:4px 4px 0 #0b0b12}
+.gfm .btn.pri{background:#ffd000;color:#0b0b12}
+.gf.wide .gfh{position:absolute;inset:0 0 auto;z-index:1;padding:8px max(8px,env(safe-area-inset-bottom)) 0 max(14px,env(safe-area-inset-top));background:none;text-shadow:1px 1px 0 #0b0b12,-1px -1px 0 #0b0b12,1px -1px 0 #0b0b12,-1px 1px 0 #0b0b12,0 0 5px #0b0b12}
+.gflh,.gfll,.gfsl{display:none}
+.gf.lab :is(.gfn,#gf-t,.gfzr,.gfu,.gfg){display:none}
+.gf.lab .gfh{grid-template-columns:minmax(0,1fr) auto 48px;padding:max(4px,env(safe-area-inset-top)) 6px 4px 16px}
+.gf.lab .gflh{display:block;font:400 19px/1.1 Bungee,sans-serif;color:#ffd000}
+.gf.lab .gfsl{display:block;min-height:44px;padding:0 12px;border:3px solid #fff;background:#0a1f8a;color:#fff;font:700 15px/1 "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums}
+.gf.lab .gfx{font-size:0}.gf.lab .gfx::after{content:"✕";font-size:22px}
+.gf.lab .gfz{flex:1 1 0;min-height:0;padding:12px 18px max(18px,env(safe-area-inset-bottom));align-content:stretch}
+.gf.lab .gfll{display:grid;min-height:0}
+.gfpd{position:relative;display:grid;place-items:center;overflow:hidden;border:4px solid #0b0b12;background:#0a1f8a;touch-action:none}
+#gf-pc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#gf-pn{position:absolute;inset:12px 8px auto;z-index:1;font:400 27px/1.1 Bungee,sans-serif;color:#fff;pointer-events:none}
+#gf-pn.si{color:#ffd000}
+#gf-pn.no{font:700 17px/1.3 "Chakra Petch",sans-serif}
+#gf-pn.go{animation:tfB .2s cubic-bezier(.2,1.4,.4,1) both}
+#gf-ph{margin:0;padding:0 12px;font-size:16px;line-height:1.55;font-weight:700;pointer-events:none;transition:opacity .2s}
+#gf-ph.via{opacity:0}
+:root[data-skin=lilla] :is(#gf-pn,.gflh,.gfb,.gfp,.gfq b,.gfm h2,.gfu b){font-weight:800}
+.gf.wide .gfz{position:absolute;inset:auto 0 0;z-index:1;min-height:0;padding:0 16px 10px;background:none;pointer-events:none}
+.gf.wide :is(.gfz small,.gfkk.off,.gfu){display:none}
+.gf.wide #gf-i{position:static;order:-1;justify-self:center;width:auto;transform:none;padding:5px 12px}
+.gf.wide .gfkk i{width:30px;height:30px;font-size:14px}
+.gf.wide .gfb{top:26%}
+.gf.wide .gfm.end{grid-template-columns:minmax(0,440px) minmax(0,300px);justify-content:center;column-gap:36px}
+.gf.wide .gfm.end>:not(.btn){grid-column:1}
+.gf.wide .gfm.end>.btn{grid-column:2}
+.gf.wide .gfm.end h2{grid-row:1}
+.gf.wide .gfm.end p{grid-row:2}
+.gf.wide .gfm.end .gfs{grid-row:3/span 2}
+.gf.wide .gfm{padding:10px 20px}
+@media (max-height:760px){.gfm{gap:7px;padding:10px 16px}.gfm h2{font-size:25px}.gfl{font-size:15px}.gfl li{min-height:33px;grid-template-columns:32px 1fr}.gfl li+li{margin-top:2px}.gfl i,.gfk i{width:31px;height:31px;font-size:15px}.gfk{padding:7px 10px}.gfm .gfk{font-size:14px}.gfk span{margin:5px 0}.gfd button{min-height:44px}.gfm .btn{min-height:46px}}
+@media (max-height:600px){.gfm.menu{align-content:start}}
+@media (max-height:480px) and (orientation:landscape){.gfm.menu{grid-template-columns:minmax(0,300px) minmax(0,340px);justify-content:center;align-content:safe center;column-gap:32px}.gfm.menu h2{grid-column:1/-1;max-width:none}.gfm.menu .gfl{grid-column:1;grid-row:2/span 4}.gfm.menu>:not(h2,.gfl){grid-column:2}}
+@media (max-height:700px){.gfu{height:72px}.gfu b{font-size:25px}.gfkk i{width:34px;height:34px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.gfu,.gfu svg{animation:none!important}}
+.arb{width:100%;margin-top:12px;min-height:50px}
+.cbo2 p{min-height:0;font-size:16px}
+.cbo2>.btn.pri{width:100%;margin:4px 0 0}
+.sar{display:block!important}
+.sar>span{display:block;margin-bottom:5px;font-size:14px;font-weight:700}
+.cbt-h{display:block;margin-top:5px;padding-top:5px;border-top:2px dashed #0b0b1233;font-weight:700}
+.sal{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.6;text-align:center}
+.cbn>b{font:400 34px/1 Bungee,sans-serif;color:var(--blue)}
+.cbn.lose>b{color:var(--low)}
+.cbn p{margin:0;max-width:34em;font-size:16px;line-height:1.4}
+.cbn>div{display:grid;gap:10px;width:100%;max-width:420px}
+.cbn .btn.pri{margin-top:4px}
+:root[data-skin=lilla] .cbt{color:var(--ink)}
+:root[data-skin=lilla] .cbx b{font:700 17px/1 system-ui,sans-serif;color:var(--ink)}
+:root[data-skin=lilla] :is(.cbx button,.cbi,.cby button,.cbm button){border:1px solid var(--bd);border-radius:14px;box-shadow:none;font-family:inherit}
+:root[data-skin=lilla] .cba,:root[data-skin=lilla] .arc canvas{border:0;border-radius:18px}
+:root[data-skin=lilla] .sch{border:1px solid var(--bd);border-radius:99px}
+:root[data-skin=lilla] .cbl{height:12px;border:0;border-radius:99px;background:#dcd3ee;overflow:hidden}
+:root[data-skin=lilla] .cbl i{background:var(--red)}
+:root[data-skin=lilla] .cbe u{border:0;border-radius:3px;background:#dcd3ee}
+:root[data-skin=lilla] .cbe u.on{background:#6fb8e8}
+:root[data-skin=lilla] .cby button[aria-pressed=true]{background:var(--ok);color:#2b2340}
+:root[data-skin=lilla] :is(.cby,.cbm) button:disabled:not([aria-pressed=true]){background:#e6e0f0;color:#6e6585}
+:root[data-skin=lilla] .cbp{font:800 24px/1 system-ui,sans-serif;text-shadow:0 0 5px #2b2340,0 0 5px #2b2340,0 2px 3px #2b2340!important}
+:root[data-skin=lilla] .cbn{border:0;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px #2b234033}
+:root[data-skin=lilla] :is(.cbn>b,.arc>div>b){font-family:inherit;font-weight:800}
+@media (max-height:700px){.cbt{gap:5px}.cbt>.cba{min-height:150px}.cbm button{min-height:50px;padding:4px 8px}.cby button{min-height:48px}.cbg{min-height:1.3em;max-height:3.9em;overflow:hidden;font-size:13px}.cbi{padding:6px 8px;font-size:14px}}
+@media (max-height:600px){.cbt>.cba{min-height:112px}.cbx button{min-height:44px}.cbd p{min-height:4.2em;font-size:16px}.cbm button{min-height:46px}.cbg{max-height:2.6em}}
+.evo{position:fixed;inset:0;z-index:56;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;overflow:hidden;background:#0b0b12;color:#fff;text-align:center;cursor:pointer}
+.evo[hidden]{display:none}
+.evo .evr{position:absolute;left:50%;top:44%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(var(--e1,#2f60d6) 0 7deg,var(--e0,#12296e) 7deg 15deg);opacity:0;animation:fgRay 18s linear infinite}
+.evo.fin .evr{opacity:1}
+.evo canvas{position:relative;image-rendering:pixelated}
+.evo.run canvas{animation:evB .42s ease-in-out infinite alternate}
+@keyframes evB{to{transform:scale(1.07)}}
+.evo.fin canvas{animation:evP .5s cubic-bezier(.2,1.7,.4,1)}
+@keyframes evP{from{transform:scale(1.7)}}
+.evo::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.evo.fin::after{animation:fgFlash .45s ease-out}
+.evo b{position:relative;font:400 min(9.4vw,46px)/1.05 Bungee,sans-serif;color:#ffd94f;text-shadow:4px 4px 0 var(--ink);text-wrap:balance}
+.evo p{position:relative;margin:0;font-size:17px;font-weight:700;line-height:1.4;text-shadow:2px 2px 0 var(--ink)}
+.evo p small{display:block;margin-top:8px;font-size:14px}
+.evo:not(.fin) :is(b,p){visibility:hidden}
+/* Lilla */
+:root[data-skin=lilla] .pgar{border:0;border-radius:16px}
+:root[data-skin=lilla] .pgtn{border:1px solid var(--bd);border-radius:12px;font-weight:600}
+:root[data-skin=lilla] .pgpv{border:0;border-radius:10px;font-weight:600;color:#fff;background:var(--ink)}
+:root[data-skin=lilla] .pgn b{font-weight:700;font-size:20px}
+:root[data-skin=lilla] .evob{animation:soft2 2s ease-in-out infinite}
+:root[data-skin=lilla] .obl li{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .obl li:first-child{border-top:0}
+:root[data-skin=lilla] .obl i{border:2px solid var(--line);border-radius:99px;line-height:20px;color:#fff}
+:root[data-skin=lilla] .obl .ok i{background:var(--ok);border-color:var(--ok)}
+:root[data-skin=lilla] .obb{border:0;border-radius:99px;height:8px;background:var(--soft)}
+:root[data-skin=lilla] .obb u{border-radius:99px;background:var(--red)}
+:root[data-skin=lilla] .pgr{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .pgr:first-child{border-top:0}
+:root[data-skin=lilla] .pgr>output{font-weight:700;font-size:16px}
+:root[data-skin=lilla] .pgr .bar{height:10px}
+:root[data-skin=lilla] .pgr .tg u{border:0;border-radius:99px;background:var(--soft)}
+:root[data-skin=lilla] .pgr .tg u::before{background:var(--red);border-radius:99px}
+:root[data-skin=lilla] .pgr>output.sm{font-family:inherit;font-weight:600;font-size:14px}
+:root[data-skin=lilla] .pgo button{border:1px solid var(--bd);border-radius:12px;font-weight:600}
+:root[data-skin=lilla] .pgo button[aria-pressed=true]:not(.sw2){background:var(--red);color:#fff;outline:0}
+:root[data-skin=lilla] .pgo button.sw2[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+:root[data-skin=lilla] #pg-lk>summary::after{border:0;border-radius:8px;background:var(--soft);font-size:16px;font-weight:600;padding:5px 9px}
+:root[data-skin=lilla] #pg-lab{border-top:1px solid var(--line)}
+:root[data-skin=lilla] .tabs button{font-size:clamp(10.5px,3.3vw,14px)}
+:root[data-skin=lilla] .tabs button.nw::after{border:2px solid #fff;border-radius:50%;width:13px;height:13px;top:2px;right:4px;animation:soft 1.8s ease-in-out infinite}
+:root[data-skin=lilla] .evo{background:#2b2340}
+:root[data-skin=lilla] .evo b{font-weight:800;color:#fff}
+:root[data-still] #v-lottatore *,:root[data-still] #v-lottatore *::before,:root[data-still] #v-lottatore *::after{animation:none!important}
+@media (max-height:640px){.pgar{height:306px}}
+</style>
+<div id="gf" class="gf" role="dialog" aria-modal="true" aria-label="Combattimento contro G" hidden><div id="gf-r" class="gfr">
+  <div class="gfh"><b class="gflh">Banco di prova</b><button id="gf-sl" class="gfsl" data-a="tf-sl">Velocità 1×</button><div class="gfn"><b id="gf-n0"></b><div class="gfhb"><i id="gf-h0"></i></div><div class="gffb"><i id="gf-e0"></i></div></div><b id="gf-t" aria-label="Secondi rimasti">60</b><div class="gfn"><b>G</b><div class="gfhb"><i id="gf-h1"></i></div><div class="gffb" style="visibility:hidden"></div></div><button class="gfx" data-a="tf-p" aria-label="Pausa">❚❚</button></div>
+  <div id="gf-a" class="gfa"><canvas id="gf-c" aria-hidden="true"></canvas><div id="gf-f" aria-hidden="true"></div><b id="gf-b" class="gfb" hidden></b></div>
+  <div class="gfz"><p id="gf-i" role="status"></p><div id="gf-l" class="gfll"></div><div class="gfzr"><small>Combo</small><div id="gf-k" class="gfkk" aria-hidden="true"></div></div><div id="gf-u" class="gfu u-no"><i></i><svg viewBox="0 0 24 34" aria-hidden="true"><rect x="3" y="2" width="18" height="30" rx="3" fill="#fff" stroke="#0b0b12" stroke-width="3"/><path d="M9 27h6" stroke="#0b0b12" stroke-width="2.6"/></svg><p><b>Ultimate</b><span>Tieni premuto</span></p></div></div>
+  <div id="gf-g" class="gfg"></div>
+  <div id="gf-q" class="gfq" hidden><b>Gira il telefono!</b><i aria-hidden="true">➜</i><span>Striscia verso G: colpo finale</span></div>
+  <div id="gf-m" class="gfm" hidden></div>
+</div></div>
+<div id="evo" class="evo" data-a="evo-x" role="dialog" aria-modal="true" aria-labelledby="evo-t" hidden><div class="evr" aria-hidden="true"></div><canvas id="evo-c" aria-hidden="true"></canvas><b id="evo-t"></b><p><span id="evo-d"></span><small>Tocca per continuare</small></p></div>
+<div id="cbt" class="cbt" role="dialog" aria-modal="true" aria-labelledby="cb-n" hidden>
+  <div class="cbx"><b id="cb-n"></b><button data-a="fi-x" aria-label="Esci dall'incontro">✕</button></div>
+  <div id="cb-h" class="cbh"></div>
+  <div id="cb-a" class="cba"><canvas id="cb-c" aria-hidden="true"></canvas></div>
+  <p id="cb-i" class="cbi"></p>
+  <p id="cb-g" class="cbg" role="status"></p>
+  <div id="cb-y" class="cby" role="group" aria-label="Stile"></div>
+  <div id="cb-m" class="cbm" role="group" aria-label="Mossa"></div>
+  <div id="cb-d" class="cbd" role="group" aria-label="Dialogo" hidden><b id="cb-dn"></b><p id="cb-dt"></p><div><button class="lnk" data-a="ta-skip">Salta</button><button class="btn pri" data-a="ta-next">Avanti</button></div></div>
+  <div id="cb-s" class="cbd cbo2" role="group" aria-label="Impostazioni dell'allenamento" hidden></div>
+  <div id="cb-end" class="cbn" hidden><b id="cb-et"></b><p id="cb-ed"></p><div id="cb-eb"></div></div>
+</div>
+<div id="rnd" class="rnd" aria-hidden="true" hidden><b></b></div>
+<div id="fgt" class="fgt" data-a="tm-stop" role="alert" hidden><div class="fgr" aria-hidden="true"></div><b class="fgw">FIGHT!</b><p class="fgn"><span id="fg-l"></span><small>Tocca per continuare</small></p></div>
+<div id="tbar" class="tbar" role="timer" aria-label="Recupero tra le serie" hidden><i id="tb-i"></i><button id="tb-o" data-a="tm-max" aria-label="Timer a tutto schermo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><span class="tbc"><small id="tb-l">Recupero</small><b id="tb-t">2:00</b></span><span class="tbj"><button data-a="tm-adj" data-d="-15" aria-label="Togli 15 secondi">−15</button><button data-a="tm-adj" data-d="15" aria-label="Aggiungi 15 secondi">+15</button></span><button id="tb-x" data-a="tm-stop" aria-label="Ferma il timer">✕</button></div>
+<nav class="tabs" aria-label="Sezioni"><div class="in">
+  <button data-v="oggi" aria-current="page">Oggi</button>
+  <button data-v="registra" aria-current="false">Registra</button>
+  <button data-v="scheda" aria-current="false">Scheda</button>
+  <button data-v="storico" aria-current="false">Storico</button>
+  <button data-v="lottatore" aria-current="false">Lottatore</button>
+</div></nav>
+<div id="pf" class="pf" role="dialog" aria-modal="true" aria-labelledby="pf-t" hidden><div class="pf-card">
+  <div class="gh"><h2 id="pf-t">Il tuo profilo</h2><button class="btn sm" data-a="pf-close">Chiudi</button></div>
+  <div id="pf-me"></div>
+  <div id="pf-others" hidden>
+    <h3 class="pfh">Altri profili</h3>
+    <p class="mut">Creati con la versione di prima. Ora c'è un solo profilo per persona: puoi passare a uno di questi o eliminarlo.</p>
+    <div id="pf-list"></div>
+  </div>
+  <p id="sync" class="sync">Caricamento…</p>
+</div></div>
+<div id="cat" class="pf" role="dialog" aria-modal="true" aria-labelledby="cat-t" hidden><div class="pf-card">
+  <div class="gh"><h2 id="cat-t">Catalogo esercizi</h2><button class="btn sm" data-a="cat-close">Fatto</button></div>
+  <p id="cat-to" class="mut"></p>
+  <div class="catf"><input id="cat-q" type="search" placeholder="Cerca un esercizio" aria-label="Cerca un esercizio" autocomplete="off"><select id="cat-m" aria-label="Muscolo principale"><option value="">Tutti i muscoli</option><option value="petto">Petto</option><option value="dorsali">Dorsali</option><option value="centro">Centroschiena</option><option value="delt_ant">Deltoide anteriore</option><option value="delt_lat">Deltoide laterale</option><option value="delt_post">Deltoide posteriore</option><option value="bicipiti">Bicipiti</option><option value="tricipiti">Tricipiti</option><option value="quad">Quadricipiti</option><option value="femorali">Femorali</option><option value="glutei">Glutei</option><option value="add_mag">Grande adduttore</option><option value="polpacci">Polpacci</option><option value="addome">Addome</option><option value="lombari">Lombari</option></select></div>
+  <div id="cat-list"></div>
+  <details class="xpd"><summary>Come sono impostati</summary><ul>
+    <li>Quota 1 ai muscoli che spostano il carico e arrivano al cedimento, 0,5 a quelli che aiutano. È il conteggio "frazionario", quello che in una grande meta-regressione descrive meglio la crescita muscolare (<a href="https://sportrxiv.org/index.php/server/preprint/view/460">Pelland e colleghi 2024</a>).</li>
+    <li>Allungamento 1,15: il muscolo è allungato nella parte più dura del movimento, come nelle croci, nel pullover, nelle alzate al cavo e negli stacchi per glutei e grande adduttore.</li>
+    <li>Allungamento 1,3: un muscolo che attraversa due articolazioni è allungato su entrambe, come nel curl su panca inclinata, nelle estensioni sopra la testa, nel leg curl seduto, nello stacco rumeno per i femorali e nel calf in piedi. Lavorare allungati danneggia di più il muscolo e chiede più recupero; per femorali, tricipiti e polpacci porta anche più crescita (<a href="https://pubmed.ncbi.nlm.nih.gov/33009197/">Maeo 2021</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/35819335/">Maeo 2023</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835">Kinoshita 2023</a>).</li>
+    <li>Squat completo: glutei e grande adduttore contano come principali, perché con lo squat profondo sono cresciuti molto (<a href="https://pubmed.ncbi.nlm.nih.gov/31230110/">Kubo 2019</a>).</li>
+    <li>Multiarticolare pesante: esercizi su più articolazioni con carichi alti; il recupero del muscolo principale si allunga un po' (×1,15), quello dei muscoli di supporto no.</li>
+    <li>Sono valori di partenza: dopo averlo aggiunto puoi cambiare tutto nell'esercizio.</li>
+  </ul></details>
+</div></div>
+<div id="ob" class="pf" role="dialog" aria-modal="true" aria-labelledby="ob-t" hidden><div class="pf-card">
+  <h2 id="ob-t">Nuovo giocatore</h2>
+  <p id="ob-p">Con questo account, o su questo telefono, non c'è ancora nessun profilo. Crea il tuo: parti da zero, con una scheda vuota che costruisci tu.</p>
+  <p id="ob-i" class="obn" hidden></p>
+  <p id="ob-a" class="mut" hidden></p>
+  <div class="fld"><label for="ob-name">Il tuo nome</label><input id="ob-name" maxlength="24" autocomplete="nickname" placeholder="Come ti chiami?"></div>
+  <button class="btn pri" data-a="ob-go">Crea il mio profilo</button>
+  <p class="mut" id="ob-m">Sedute, scheda, livelli e medaglie restano tuoi: chi usa l'app da un altro telefono o account non li vede, e tu non vedi i suoi.</p>
+  <p class="mut">Le stime di Sendō non sostituiscono il parere di un medico.</p>
+  <button class="lnk" id="ob-imp" data-a="imp-open" hidden>Ho già i miei dati: li ripristino</button>
+</div></div>
+<div id="imp" class="pf" role="dialog" aria-modal="true" aria-labelledby="imp-h" hidden><div class="pf-card">
+  <h2 id="imp-h">Ripristina i dati</h2>
+  <div class="fld"><label for="imp-f">Scegli il file di backup</label><input id="imp-f" type="file"></div>
+  <div class="fld"><label for="imp-t">Oppure incolla i dati copiati</label><textarea id="imp-t" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></div>
+  <p id="imp-m" class="impm" role="status"></p>
+  <div class="row"><button id="imp-go" class="btn pri" data-a="imp-go" disabled>Ripristina</button><button class="btn" data-a="imp-x">Annulla</button></div>
+</div></div>
+<div id="upd" class="upd" role="status" hidden><span id="upd-t"></span><button data-a="upd-go">Aggiorna</button><button data-a="upd-x" aria-label="Più tardi">✕</button></div>
+<div id="ko" class="ko" role="dialog" aria-modal="true" aria-labelledby="ko-t" hidden><div class="ko-flash"></div><p id="ko-t" class="ko-t">K.O.!</p><div class="ko-card"><h2 id="ko-h"></h2><ul id="ko-l"></ul><button id="ko-ok" class="btn pri" data-a="ko-close">Continua</button></div></div>
+<div id="toast" role="status"></div>
+
+<!--JS-->
+</body>
+</html>
