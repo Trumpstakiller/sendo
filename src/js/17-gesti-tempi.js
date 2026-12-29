@@ -4,10 +4,10 @@ const TF_ON=!!APP; /* versioni installate, ufficiale e di prova: le immagini sta
 let tf=null,tfA=null;const tfP=new Map();
 const TF_SEQ=[[0,0,120],[1,0,80],[2,0,50],[2,4,50],[2,6,60],[3,6,50],[3,3,50],[4,0,90],[5,0,120]],TF_LEN=TF_SEQ.reduce((a,x)=>a+x[2],0),TF_ST=["●","●","●","→","↑"];
 function tfLoad(){
-  if(tfA&&(!tf||!tf.lab||tfA.H.cg))return Promise.resolve(tfA);const im=n=>new Promise((y,n2)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n2;i.src="lotta/"+n+".webp";});
+  if(tfA&&(!tf||!tf.lab||tfA.H.dd))return Promise.resolve(tfA);const im=n=>new Promise((y,n2)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n2;i.src="lotta/"+n+".webp";});
   const cv=(w,h,f)=>{const c=document.createElement("canvas");c.width=w;c.height=h;f(c.getContext("2d"),c);return c;},wh=c=>cv(c.width,c.height,g=>{g.drawImage(c,0,0);g.globalCompositeOperation="source-in";g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);});
   /* fogli: nome, larghezza di un fotogramma, dove sta il lottatore dentro il fotogramma */
-  const F={me:["saltello",126,61],pj:["pugno",176,73],kc:["calcio2",204,101],gu:["guardia",128,63],wa:["camminata",148,71],mo:["montante",162,95],sc:["schivata",150,73],ar:["scia",68,-7],gb:["borsettata",199,145],...(tf&&tf.lab?{cg:["calciogirato",284,112]}:{})},K=Object.keys(F);
+  const F={me:["saltello",126,61],pj:["pugno",176,73],kc:["calcio2",204,101],gu:["guardia",128,63],wa:["camminata",148,71],mo:["montante",162,95],sc:["schivata",150,73],ar:["scia",68,-7],gb:["borsettata",199,145],...(tf&&tf.lab?{cg:["calciogirato",284,112],dd:["diretto",172,64]}:{})},K=Object.keys(F);
   return Promise.all([im("palestra"),im("poltrona"),...K.map(k=>im(F[k][0]))]).then(([bg,fg,...L])=>{
     const H={};K.forEach((k,i)=>H[k]={im:L[i],w:F[k][1],a:F[k][2],h:240});H.gb.c=8;if(H.cg)H.cg.c=12;
     const me=H.me,mw={im:wh(cv(me.im.width,240,g=>g.drawImage(me.im,0,0))),w:me.w,a:me.a,h:240},

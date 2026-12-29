@@ -47,18 +47,35 @@ function tbUp(e){
   tbN("Segno non riconosciuto","no");
 }
 function tbN(t,c){const e=$("#gf-pn");if(e.textContent===t&&!c)return;e.textContent=t;e.className=c||"";}
-/* ---- calcio girato: 45 disegni, il colpo ripreso da un 4 dan; millesimi da cui parte ognuno. A segno la gamba si richiude e torna in guardia; a vuoto la gamba attraversa il punto del bersaglio senza rallentare, lui prova a frenarla quando è già oltre e lo slancio lo sbilancia ---- */
-const TB_CG=[[0,0],[29,1],[79,2],[113,3],[146,4],[179,5],[213,6],[246,7],[279,8],[313,9],[346,10],[379,11],[396,12],[413,13],[429,14]],TB_OK=[[446,15],[529,16],[563,17],[596,18],[629,19],[663,20],[696,21],[729,22],[763,23],[796,24],[829,25],[879,26]],TB_VU=[[446,15],[463,17],[479,21],[496,22],[513,23],[529,24],[546,27],[579,28],[613,29],[646,30],[679,45],[729,31],[763,32],[813,33],[846,34],[913,35],[979,36],[1046,37],[1113,38],[1146,39],[1196,40],[1246,41],[1279,42],[1329,43],[1363,44]],TB_FI=[950,1417],TB_IM=446,TB_SC={"15":46,"17":47,"21":48,"22":49},TB_OM=[[0,62],[8,62],[16,52],[16,52],[16,52],[16,52],[12,56],[50,38],[52,38],[55,38],[54,38],[52,38],[50,38],[50,38],[49,38],[48,38],[48,38],[49,38],[50,38],[52,38],[52,38],[52,38],[50,38],[46,38],[34,38],[19,55],[6,62],[24,50],[12,62],[6,62],[4,62],[4,62],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-39,38],[-39,38],[0,60],[6,62],[5,62],[4,62],[0,62],[4,62]],TB_AR=172,TB_GX=900; /* quando colpisce, fin dove arriva, dove sta G */
-function tbCalcio(){const f=tf,p=f.S.p;if(f.mk||p.m)return false;f.mk={t:0,h:null};f.S.mv=0;f.wm=false;play("blip",3);return true;}
+/* ---- mosse del banco ----
+   n nome; at disegni prima del colpo, ok dopo un colpo a segno, vu dopo uno a vuoto: [millesimi da cui parte, disegno]; im quando colpisce; fi quando finisce, a segno e a vuoto;
+   ar fin dove arriva; sp dove scoppia la scintilla, avanti e in alto; hs fermo immagine; gi di quanto arretra G; st per quanto resta colpita; om ombra di ogni disegno: spostamento e mezza larghezza; sc disegni con la scia, solo a vuoto; cv quanto la telecamera si riavvicina a lui dopo un colpo a vuoto. */
+const TB_GX=900, /* dove sta G */
+TB_MO={
+  /* 45 disegni, il colpo ripreso da un 4 dan. A segno la gamba si richiude e torna in guardia; a vuoto la gamba attraversa il punto del bersaglio senza rallentare, lui prova a frenarla quando è già oltre e lo slancio lo sbilancia */
+  cg:{n:"Calcio girato",im:446,fi:[950,1417],ar:172,sp:[150,186],hs:.16,gi:46,st:.9,cv:.4,
+    at:[[0,0],[29,1],[79,2],[113,3],[146,4],[179,5],[213,6],[246,7],[279,8],[313,9],[346,10],[379,11],[396,12],[413,13],[429,14]],
+    ok:[[446,15],[529,16],[563,17],[596,18],[629,19],[663,20],[696,21],[729,22],[763,23],[796,24],[829,25],[879,26]],
+    vu:[[446,15],[463,17],[479,21],[496,22],[513,23],[529,24],[546,27],[579,28],[613,29],[646,30],[679,45],[729,31],[763,32],[813,33],[846,34],[913,35],[979,36],[1046,37],[1113,38],[1146,39],[1196,40],[1246,41],[1279,42],[1329,43],[1363,44]],
+    sc:{"15":46,"17":47,"21":48,"22":49},om:[[0,62],[8,62],[16,52],[16,52],[16,52],[16,52],[12,56],[50,38],[52,38],[55,38],[54,38],[52,38],[50,38],[50,38],[49,38],[48,38],[48,38],[49,38],[50,38],[52,38],[52,38],[52,38],[50,38],[46,38],[34,38],[19,55],[6,62],[24,50],[12,62],[6,62],[4,62],[4,62],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-40,38],[-39,38],[-39,38],[0,60],[6,62],[5,62],[4,62],[0,62],[4,62]]},
+  /* 8 disegni: carica, spinta, mezzo colpo, il gomito si apre in due tempi, contatto, rientro. I piedi non si muovono. A vuoto per ora usa gli stessi disegni, senza fermo immagine: manca lo sbilanciamento */
+  dd:{n:"Diretto destro",im:182,fi:[449,449],ar:118,sp:[104,157],hs:.12,gi:12,st:.5,
+    at:[[0,1],[82,2],[115,3],[149,4],[165,5],[182,6]],
+    ok:[[182,6],[232,7],[282,4],[332,3],[382,2]],
+    vu:[[182,6],[232,7],[282,4],[332,3],[382,2]],
+    sc:{},om:[[0,67],[0,67],[0,67],[0,67],[0,68],[0,68],[-1,69],[-1,69]]}
+};
+function tbVia(k){const f=tf,p=f.S.p;if(f.mk||p.m)return false;f.mk={k,t:0,h:null};f.S.mv=0;f.wm=false;play("blip",3);return true;}
 function tbMossa(dt){
-  const f=tf,m=f.mk,S=f.S;if(!m)return;S.mv=0;if(f.hs>0){f.hs-=dt;return;}m.t+=dt*1000;
-  if(m.h===null&&m.t>=TB_IM){const e=S.e;m.h=e.x-S.p.x<=TB_AR;if(m.h){m.t=TB_IM;f.hs=calm()?0:.16;f.sh=calm()?0:7;e.stun=e.sk=.9;f.wf=[1,.09];f.sp={x:Math.min(e.x-6,S.p.x+150),y:TC.F-186,t:0,b:1};play("punch");buzz([50,30,60]);}else{SND.vento=SND.vento||(()=>{noise(.17,{vol:.08});tone(460,.17,{to:120,vol:.02});});play("vento");buzz(12);}}
-  if(m.t>=TB_FI[m.h?0:1])f.mk=null;
+  const f=tf,m=f.mk,S=f.S;if(!m)return;const M=TB_MO[m.k];S.mv=0;if(f.hs>0){f.hs-=dt;return;}m.t+=dt*1000;
+  if(m.h===null&&m.t>=M.im){const e=S.e;m.h=e.x-S.p.x<=M.ar;if(m.h){m.t=M.im;f.hs=calm()?0:M.hs;f.sh=calm()?0:7;f.gi=M.gi;e.stun=e.sk=M.st;f.wf=[1,.09];f.sp={x:Math.min(e.x-6,S.p.x+M.sp[0]),y:TC.F-M.sp[1],t:0,b:1};play("punch");buzz([50,30,60]);}else{SND.vento=SND.vento||(()=>{noise(.17,{vol:.08});tone(460,.17,{to:120,vol:.02});});play("vento");buzz(12);}}
+  if(m.t>=M.fi[m.h?0:1])f.mk=null;
 }
-/* G colpita arretra di mezzo corpo subito dopo il fermo immagine, poi torna piano al suo posto */
-function tbG(dt){const f=tf,S=f.S,e=S.e;if(f.hs>0)return;if(e.stun>0)e.x+=(TB_GX+46-e.x)*(1-Math.exp(-dt*16));else if(e.x>TB_GX)e.x=Math.max(TB_GX,e.x-70*dt);}
+/* G colpita arretra subito dopo il fermo immagine (mezzo corpo per un calcio, un passo corto per un pugno), poi torna piano al suo posto */
+function tbG(dt){const f=tf,S=f.S,e=S.e;if(f.hs>0)return;if(e.stun>0)e.x+=(TB_GX+(f.gi||0)-e.x)*(1-Math.exp(-dt*16));else if(e.x>TB_GX)e.x=Math.max(TB_GX,e.x-70*dt);}
 /* segno riconosciuto: dice il suo nome e, se c'è già una mossa, la fa partire */
-function tbDi(k){if(k==="O"&&tbCalcio()){tf.segno=k;tbN("Calcio girato","si");reGo($("#gf-pn"),"go");buzz(16);return;}tf.segno=k;tbN(SG_NOMI[k],"si");reGo($("#gf-pn"),"go");play("blip",k==="tap"?6:12);buzz(k==="tap"?8:16);}
+const TB_SG={O:"cg",tap:"dd"}; /* quale segno fa partire quale mossa */
+function tbDi(k){const m=TB_SG[k];if(m&&tbVia(m)){tf.segno=k;tbN(TB_MO[m].n,"si");reGo($("#gf-pn"),"go");buzz(k==="tap"?8:16);return;}tf.segno=k;tbN(SG_NOMI[k],"si");reGo($("#gf-pn"),"go");play("blip",k==="tap"?6:12);buzz(k==="tap"?8:16);}
 /* scia del dito */
 function tbDraw(dt){
   const f=tf,c=$("#gf-pc");if(!c||!f.tr)return;const g=c.getContext("2d"),dp=devicePixelRatio||1;g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,c.width,c.height);

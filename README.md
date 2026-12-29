@@ -32,7 +32,7 @@ App gratuita per la palestra: stima il recupero muscolo per muscolo, consiglia l
 | `15-gesti-regole` | regole del combattimento a gesti |
 | `16-segni` | riconoscimento dei segni tracciati col dito |
 | `17-gesti-tempi` | immagini e tempi delle mosse |
-| `18-banco` | banco di prova, calcio girato |
+| `18-banco` | banco di prova: riquadro dei segni, calcio girato, diretto destro |
 | `19-gesti-schermo` | combattimento a gesti: scena, combo, ultimate, comandi |
 | `20-gioco` | suoni, record, medaglie, esperienza e livelli |
 | `21-seduta` | seduta dal vivo, K.O., progressione |

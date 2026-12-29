@@ -162,7 +162,7 @@ function tfDraw(){
   const f=tf,A=tfA,c=$("#gf-c");if(!A||!f.S||!c.width||!f.vw)return;const g=c.getContext("2d"),S=f.S,p=S.p,e=S.e,W=f.vw,H=f.vh,q=calm(),cine=f.ph==="cine",t=f.pt;
   const mid=f.ph==="play"&&p.m==="mo"?p.x+(p.t<1.04?32:44):(p.x+(f.pe||0)+e.x-(f.ek||0))/2-(f.gv>.44||p.stun?10:4)-(p.m==="hv"?12:0),want=Math.max(0,Math.min(TC.W-W,mid-W/2));f.cx=f.cx===null||f.cx===undefined?want:f.hs>0&&f.ph==="play"?f.cx:f.cx+(want-f.cx)*(cine?.12:.16);
   /* al banco la telecamera segue solo il giocatore: lo scarto cambia piano, così lui sullo schermo non trema */
-  if(f.lab){const o=p.x-Math.max(0,Math.min(TC.W-W,p.x+((D,M)=>Math.min(D/2,Math.max(16,M-Math.max(0,D-2*M-24)*.35)))(e.x-p.x,W/2-66)*(f.mk&&f.mk.h===false&&f.mk.t>TB_IM+20?.4:1)-W/2));f.co=f.co===undefined?o:f.co+(o-f.co)*(1-Math.exp(-(f.dr||0)*7));f.cx=Math.max(0,Math.min(TC.W-W,Math.round(p.x)-Math.round(f.co)));}
+  if(f.lab){const o=p.x-Math.max(0,Math.min(TC.W-W,p.x+((D,M)=>Math.min(D/2,Math.max(16,M-Math.max(0,D-2*M-24)*.35)))(e.x-p.x,W/2-66)*(f.mk&&f.mk.h===false&&f.mk.t>TB_MO[f.mk.k].im+20?TB_MO[f.mk.k].cv||1:1)-W/2));f.co=f.co===undefined?o:f.co+(o-f.co)*(1-Math.exp(-(f.dr||0)*7));f.cx=Math.max(0,Math.min(TC.W-W,Math.round(p.x)-Math.round(f.co)));}
   const cx=Math.round(f.cx),cy=tfCy();
   g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;
   const sx=f.sh?Math.round((Math.floor(f.at*30)%2?1:-1)*f.sh):0;let z=1;
@@ -175,7 +175,7 @@ function tfDraw(){
   /* posa del giocatore: foglio, fotogramma, spostamento, vibrazione, scia */
   const Y=A.H,mine=()=>{
     const m=p.m,T=p.t,o={s:Y.me,i:0,x:0,y:0,l:0,r:0,v:0,ar:-1,gh:0};
-    if(f.mk&&Y.cg){const k=f.mk;o.s=Y.cg;o.i=tfAt(TB_CG.concat(k.h===null?[]:k.h?TB_OK:TB_VU),k.t);o.om=TB_OM[o.i];if(k.h===false)o.sc=TB_SC[o.i];return o;}
+    if(f.mk&&Y[f.mk.k]){const k=f.mk,M=TB_MO[k.k];o.s=Y[k.k];o.i=tfAt(M.at.concat(k.h===null?[]:k.h?M.ok:M.vu),k.t);o.om=M.om[o.i];if(k.h===false)o.sc=M.sc[o.i];return o;}
     if(cine){if(t>=.5&&t<1.05){o.s=Y.pj;o.i=t<.64?0:1;o.gh=t<.9;}else if(t<.5)o.r=-.07;return o;}
     if(f.ph==="turn"||m==="mo"){ /* montante caricato */
       const n=f.ph==="turn"?f.mn:T*1000,k=tfAt(TF_MO,n),u=Math.max(0,Math.min(1,(n-1110)/485)),L=24*Math.max(0,Math.min(1,(n-1040)/57));
